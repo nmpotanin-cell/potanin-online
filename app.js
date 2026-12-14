@@ -710,6 +710,198 @@ function initShotLightbox() {
   });
 }
 
+function initLeadModal() {
+  const LEAD_API_URL = "https://api.potanin.online/lead.php";
+  const SERVICE_OPTIONS = [
+    { key: "kp", label: "Расчёт заявок и черновик КП — 19 000 ₽" },
+    { key: "legal-personal", label: "Юристам: ПО «АСТРЕЯ» (персональная установка) — 7 900 ₽" },
+    { key: "legal-office", label: "Юристам: ПО «АСТРЕЯ» для кабинета / бюро — от 19 000 ₽" },
+    { key: "setup", label: "Настройка нейросети / Claude Code с нуля — 4 900 ₽" },
+    { key: "inbox", label: "Помощник для входящих обращений" },
+    { key: "assistant", label: "Личный ИИ-ассистент / автоматизация под ключ" },
+  ];
+
+  const backdrop = document.createElement("div");
+  backdrop.className = "lead-modal-backdrop";
+  backdrop.id = "leadModalBackdrop";
+  backdrop.setAttribute("aria-hidden", "true");
+  backdrop.innerHTML = `
+    <div class="lead-modal" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+      <button type="button" class="lead-modal-close" id="leadModalClose" aria-label="Закрыть окно">×</button>
+      <div id="leadFormView">
+        <div class="lead-modal-badge">Быстрая заявка · ответ за 15-30 мин</div>
+        <h2 class="lead-modal-title" id="leadModalTitle">Обсудить задачу</h2>
+        <p class="lead-modal-sub">Оставьте контакт и пару слов о задаче - отвечу лично и сразу скажу, как лучше реализовать.</p>
+        <form id="leadModalForm" novalidate>
+          <input type="text" name="website" class="lead-hp" tabindex="-1" autocomplete="off" />
+          <div class="form-group">
+            <label class="form-label" for="leadService">Направление</label>
+            <select class="form-select" id="leadService" name="service">
+              ${SERVICE_OPTIONS.map((o) => `<option value="${o.label}">${o.label}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Куда вам ответить?</label>
+            <div class="lead-channel-pills" role="group" aria-label="Способ связи">
+              <button type="button" class="lead-channel-pill active" data-channel="Telegram">Telegram</button>
+              <button type="button" class="lead-channel-pill" data-channel="MAX">MAX</button>
+              <button type="button" class="lead-channel-pill" data-channel="Телефон">Телефон</button>
+            </div>
+            <input class="form-input" id="leadContact" name="contact" type="text" required maxlength="150" placeholder="@username или +7 999 000-00-00" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="leadName">Как к вам обращаться? <span style="color:var(--text-muted);font-weight:400;">(необязательно)</span></label>
+            <input class="form-input" id="leadName" name="name" type="text" maxlength="100" placeholder="Имя" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="leadMessage">Коротко о задаче <span style="color:var(--text-muted);font-weight:400;">(необязательно)</span></label>
+            <textarea class="form-textarea" id="leadMessage" name="message" maxlength="1500" placeholder="Например: нужен ИИ-агент под расчёт заявок из прайса или настройка Claude Code на MacBook..."></textarea>
+          </div>
+          <div class="lead-error" id="leadError" role="alert"></div>
+          <button type="submit" class="btn btn-primary" id="leadSubmitBtn" style="width:100%;">Отправить заявку →</button>
+          <p class="lead-modal-foot">Заявка улетает напрямую мне в Telegram. Без спама и менеджеров.</p>
+        </form>
+      </div>
+      <div class="lead-success" id="leadSuccessView">
+        <div class="lead-success-icon">✓</div>
+        <h3>Заявка отправлена</h3>
+        <p>Уведомление уже у меня в Telegram. Отвечу вам в выбранный мессенджер в ближайшее время.</p>
+        <div class="lead-success-actions">
+          <button type="button" class="btn btn-primary" id="leadDoneBtn">Вернуться на сайт</button>
+          <a href="https://t.me/potanin_ai" target="_blank" rel="noopener" class="btn btn-ghost">Написать сразу в Telegram ↗</a>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+
+  const formView = backdrop.querySelector("#leadFormView");
+  const successView = backdrop.querySelector("#leadSuccessView");
+  const form = backdrop.querySelector("#leadModalForm");
+  const closeBtn = backdrop.querySelector("#leadModalClose");
+  const doneBtn = backdrop.querySelector("#leadDoneBtn");
+  const serviceSel = backdrop.querySelector("#leadService");
+  const contactInput = backdrop.querySelector("#leadContact");
+  const nameInput = backdrop.querySelector("#leadName");
+  const messageInput = backdrop.querySelector("#leadMessage");
+  const errorBox = backdrop.querySelector("#leadError");
+  const submitBtn = backdrop.querySelector("#leadSubmitBtn");
+  const channelBtns = Array.from(backdrop.querySelectorAll(".lead-channel-pill"));
+  let activeChannel = "Telegram";
+
+  const placeholders = {
+    Telegram: "@username или +7 999 000-00-00",
+    MAX: "+7 999 000-00-00 (номер в MAX)",
+    "Телефон": "+7 999 000-00-00",
+  };
+
+  channelBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeChannel = btn.dataset.channel || "Telegram";
+      channelBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      contactInput.placeholder = placeholders[activeChannel] || "@username или телефон";
+      contactInput.focus();
+    });
+  });
+
+  function detectService(href) {
+    try {
+      const url = new URL(href || window.location.href, window.location.origin);
+      const q = (url.searchParams.get("service") || "").toLowerCase();
+      if (q === "setup") return SERVICE_OPTIONS[3].label;
+      if (q === "legal-personal" || q === "legal") return SERVICE_OPTIONS[1].label;
+      if (q === "legal-office") return SERVICE_OPTIONS[2].label;
+      if (q === "kp") return SERVICE_OPTIONS[0].label;
+      if (q === "inbox") return SERVICE_OPTIONS[4].label;
+      if (q === "assistant") return SERVICE_OPTIONS[5].label;
+    } catch (_) {}
+    const p = window.location.pathname;
+    if (p.startsWith("/setup")) return SERVICE_OPTIONS[3].label;
+    if (p.startsWith("/legal")) return SERVICE_OPTIONS[1].label;
+    return SERVICE_OPTIONS[0].label;
+  }
+
+  function openModal(sourceHref) {
+    errorBox.classList.remove("visible");
+    errorBox.textContent = "";
+    formView.style.display = "";
+    successView.classList.remove("visible");
+    serviceSel.value = detectService(sourceHref);
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => contactInput.focus(), 80);
+  }
+
+  function closeModal() {
+    backdrop.classList.remove("open");
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  closeBtn.addEventListener("click", closeModal);
+  doneBtn.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && backdrop.classList.contains("open")) closeModal();
+  });
+
+  // Intercept CTA buttons pointing to /contact/ across all pages (nav "Контакты" stays a normal link)
+  document.querySelectorAll('a.btn[href^="/contact"], a.header-cta[href^="/contact"], [data-open-lead]').forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal(el.getAttribute("href") || el.dataset.service || "");
+    });
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorBox.classList.remove("visible");
+    const contact = contactInput.value.trim();
+    if (!contact) {
+      errorBox.textContent = "Укажите контакт (Telegram, MAX или телефон), чтобы я мог ответить.";
+      errorBox.classList.add("visible");
+      contactInput.focus();
+      return;
+    }
+
+    const origText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Отправляю...";
+
+    try {
+      const resp = await fetch(LEAD_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: nameInput.value.trim(),
+          contact,
+          channel: activeChannel,
+          service: serviceSel.value,
+          message: messageInput.value.trim(),
+          page: window.location.pathname + window.location.search,
+          website: form.querySelector('input[name="website"]').value,
+        }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.error || "Не удалось отправить заявку. Напишите напрямую в Telegram @potanin_ai.");
+      }
+      form.reset();
+      formView.style.display = "none";
+      successView.classList.add("visible");
+    } catch (err) {
+      errorBox.textContent = err.message || "Ошибка отправки. Напишите в Telegram @potanin_ai.";
+      errorBox.classList.add("visible");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origText;
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initContacts();
   initDemo();
@@ -720,4 +912,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initFaq();
   initNav();
   initReveal();
+  initLeadModal();
 });

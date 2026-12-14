@@ -3065,3 +3065,234 @@ html:not(.faq-js) .faq-icon { display: none; }
     padding: 18px 16px;
   }
 }
+
+
+/* ==========================================================================
+   Lead Capture Modal (potanin.online -> Telegram + Avito Dashboard)
+   ========================================================================== */
+.lead-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 6, 9, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s var(--ease), visibility 0.22s var(--ease);
+}
+
+.lead-modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lead-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: linear-gradient(180deg, #12151d 0%, #0b0d12 100%);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: 28px 26px 24px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(214, 185, 140, 0.08);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.24s var(--ease);
+}
+
+.lead-modal-backdrop.open .lead-modal {
+  transform: translateY(0) scale(1);
+}
+
+.lead-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.lead-modal-close:hover {
+  background: rgba(214, 185, 140, 0.12);
+  border-color: var(--border-accent);
+  color: var(--text);
+}
+
+.lead-modal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin-bottom: 12px;
+}
+
+.lead-modal-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--text);
+}
+
+.lead-modal-sub {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.lead-channel-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lead-channel-pill {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.lead-channel-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.lead-channel-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--border-accent);
+  color: var(--accent);
+}
+
+.lead-modal .form-group {
+  margin-bottom: 14px;
+}
+
+.lead-modal .form-textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.lead-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
+}
+
+.lead-error {
+  display: none;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.lead-error.visible {
+  display: block;
+}
+
+.lead-modal-foot {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.lead-success {
+  display: none;
+  text-align: center;
+  padding: 14px 4px 6px;
+}
+
+.lead-success.visible {
+  display: block;
+}
+
+.lead-success-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-border);
+  color: var(--ok);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+}
+
+.lead-success h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.lead-success p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.lead-success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .lead-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .lead-modal {
+    max-width: 100%;
+    border-radius: 20px 20px 0 0;
+    padding: 24px 18px 26px;
+  }
+  .lead-modal-title {
+    font-size: 26px;
+  }
+}
