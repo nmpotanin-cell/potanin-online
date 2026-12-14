@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Никита Потанин — ИИ-инженер: автоматизация для бизнеса и юристов</title>
+  <meta name="description" content="Настраиваю ИИ-помощников для расчёта заявок и КП (19 000 ₽) и адаптированные рабочие среды на базе Claude для юристов и адвокатов (7 900 ₽). Санкт-Петербург и удалённо по РФ." />
+  <link rel="canonical" href="https://potanin.online/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Никита Потанин — ИИ для бизнеса и юридической практики" />
+  <meta property="og:description" content="Расчёт заявок и КП за 19 000 ₽. Адаптированный ИИ для юристов и адвокатов за 7 900 ₽." />
+  <meta property="og:image" content="https://potanin.online/assets/og-main.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Никита Потанин — ИИ-инженер. Автоматизация для бизнеса и юридической практики." />
+  <meta property="og:url" content="https://potanin.online/" />
+  <meta property="og:site_name" content="Никита Потанин · ИИ-инженер" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Никита Потанин — ИИ для бизнеса и юридической практики" />
+  <meta name="twitter:description" content="Расчёт заявок и КП за 19 000 ₽. Адаптированный ИИ для юристов и адвокатов за 7 900 ₽." />
+  <meta name="twitter:image" content="https://potanin.online/assets/og-main.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=20261214sw2" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://potanin.online/#nikita",
+      "name": "Никита Потанин",
+      "jobTitle": "ИИ-инженер",
+      "sameAs": [
+        "https://t.me/potanin_ai"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://potanin.online/services/#pilot-service",
+      "name": "Расчёт заявок и подготовка черновика коммерческого предложения",
+      "provider": {
+        "@id": "https://potanin.online/#nikita"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "description": "Настройка для одного типа заявок, одного готового прайса, одного шаблона и одного канала.",
+      "offers": {
+        "@type": "Offer",
+        "price": "19000",
+        "priceCurrency": "RUB"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://potanin.online/legal/#legal-claude-setup",
+      "name": "Адаптированное рабочее место с Claude для юристов и адвокатов",
+      "provider": {
+        "@id": "https://potanin.online/#nikita"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "description": "Настройка Claude Pro или Claude Code под юридическую практику, параметры конфиденциальности, памятка по обезличиванию и рабочие инструкции по УПК, ГК и АПК.",
+      "offers": {
+        "@type": "Offer",
+        "price": "7900",
+        "priceCurrency": "RUB"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Перейти к содержимому</a>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="Никита Потанин — на главную">
+        <span class="brand-name">Никита Потанин</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-role">ИИ-инженер</span>
+      </a>
+
+      <nav class="nav" id="siteNav" aria-label="Основная навигация">
+        <a href="/" class="active" aria-current="page">Главная</a>
+        <a href="/legal/">Юристам</a>
+        <a href="/setup/">Настройка ИИ</a>
+        <a href="/services/">Услуги и цены</a>
+        <a href="/process/">Как работаю</a>
+        <a href="/contact/">Контакты</a>
+      </nav>
+
+      <a href="/contact/" class="btn btn-primary btn-sm header-cta">Обсудить задачу</a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Санкт-Петербург · Удалённо по РФ</span>
+          </div>
+
+          <h1 class="hero-title">
+            Настрою ИИ-помощника для <span class="serif-italic">бизнеса и юридической практики</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Автоматизирую расчёт заявок по прайсу и подготовку коммерческих предложений, а также настраиваю рабочую среду на базе Claude для юристов и адвокатов. Итоговые цифры, документы и нормы проверяете вы.
+          </p>
+
+          <p class="hero-price-line">
+            Нишевая настройка от <strong class="mono">7 900 ₽</strong> · расчёт заявок и КП за <strong class="mono">19 000 ₽</strong>
+          </p>
+
+          <div class="hero-actions">
+            <a href="/legal/" class="btn btn-primary">Решение для юристов →</a>
+            <a href="#demo" class="btn btn-ghost">Попробовать демо КП</a>
+          </div>
+        </div>
+
+        <div class="portrait-frame">
+          <div class="portrait-media">
+            <img
+              src="/assets/nikita-editorial.webp"
+              onerror="this.onerror=null;this.src='/assets/nikita-original.jpg';"
+              alt="Никита Потанин — частный ИИ-инженер"
+            />
+            <div class="portrait-caption">
+              <div>
+                <div class="portrait-name">Никита Потанин</div>
+                <div class="portrait-meta">Частный ИИ-инженер · СПб и РФ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Two Flagship Directions with Editorial Illustrations -->
+    <section class="section" id="directions">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Основные направления</div>
+            <h2 class="section-title">
+              Выберите <span class="serif-italic">свою задачу</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Два отработанных направления с понятной ценой, договором и проверкой на ваших реальных файлах до запуска.
+          </p>
+        </div>
+
+        <div class="hub-grid reveal">
+          <!-- Legal Vertical Card -->
+          <article class="hub-card is-featured">
+            <a href="/legal/" class="hub-media-link" aria-label="Перейти к презентации ПО АСТРЕЯ для юристов и адвокатов">
+              <div class="illus-frame ratio-4-3 is-app-preview">
+                <img
+                  src="/assets/astraea-audit.webp?v=2"
+                  alt="Интерфейс программы АСТРЕЯ: аудит договоров с подсветкой рисков и локальным обезличиванием"
+                  loading="lazy"
+                />
+                <span class="illus-badge">ПО · Windows и macOS</span>
+              </div>
+            </a>
+            <div class="hub-body">
+              <div class="service-top">
+                <span class="service-index">01 / ЮРИСПРУДЕНЦИЯ И АДВОКАТУРА</span>
+                <span class="service-badge">АСТРЕЯ · УПК · ГК · АПК</span>
+              </div>
+              <h3 class="hub-title">ПО «АСТРЕЯ» — рабочее место юриста на базе ИИ</h3>
+              <p class="hub-desc">
+                Настольное приложение для аудита договоров, сверки многотомных дел, оформления документов по ГОСТ Р 7.0.97-2016 и судебной практики. Работает с ChatGPT, Claude, Antigravity, Kimi, Qwen — движок можно менять без потери файлов.
+              </p>
+              <div class="hub-foot">
+                <div>
+                  <div class="service-price">от 7 900 ₽</div>
+                  <div class="service-price-note">установка за 1 день · версия для бюро от 19 000 ₽</div>
+                </div>
+                <a href="/legal/" class="btn btn-primary btn-sm">Смотреть презентацию →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Business Quote & KP Card -->
+          <article class="hub-card">
+            <a href="/services/" class="hub-media-link" aria-label="Перейти в раздел Услуги и цены">
+              <div class="illus-frame ratio-4-3">
+                <img
+                  src="/assets/illus-business-kp.webp"
+                  alt="Архитектурная иллюстрация: обработка входящих заявок и сборка коммерческого предложения"
+                  loading="lazy"
+                />
+                <span class="illus-badge">Автоматизация продаж</span>
+              </div>
+            </a>
+            <div class="hub-body">
+              <div class="service-top">
+                <span class="service-index">02 / БИЗНЕС И ПРОДАЖИ</span>
+                <span class="service-badge">Прайс · КП · CRM</span>
+              </div>
+              <h3 class="hub-title">Расчёт заявок, КП и обработка обращений</h3>
+              <p class="hub-desc">
+                Заявка приходит в мессенджер, а помощник считает её по вашему прайсу и собирает черновик КП на фирменном бланке. Также настраиваю помощников для входящих обращений и интеграции с CRM.
+              </p>
+              <div class="hub-foot">
+                <div>
+                  <div class="service-price">19 000 ₽</div>
+                  <div class="service-price-note">фиксированная цена за базовый пилот</div>
+                </div>
+                <a href="/services/" class="btn btn-ghost btn-sm">Услуги и цены →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="cross-funnel-bar reveal" style="margin-top: 24px;">
+          <div>
+            <div class="cross-funnel-k">Нужна просто базовая настройка нейросети?</div>
+            <p>Если нужна не программа и не внедрение в бизнес, а просто стабильный доступ к ChatGPT, Claude, Antigravity, Kimi или Qwen с минимальным риском блокировки аккаунта — перейдите на отдельную страницу.</p>
+          </div>
+          <a href="/setup/" class="btn btn-ghost btn-sm">Настройка с минимальным риском блокировки (4 900 ₽) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Demo -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Интерактивный пример · Бизнес</div>
+            <h2 class="section-title">
+              Заявка → расчёт по прайсу → <span class="serif-italic">черновик КП</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Измените количество и посмотрите, как меняется черновик КП. Все суммы в демо условные: это пример заказа, а не цена моих услуг.
+          </p>
+        </div>
+
+        <div class="demo-shell reveal">
+          <div class="demo-toolbar">
+            <div class="demo-toolbar-top">
+              <span class="demo-badge">Демо · условные суммы</span>
+              <div class="mode-switch" role="group" aria-label="Формат примера заявки">
+                <button class="mode-btn active" type="button" data-mode="text" aria-pressed="true">Текст заявки</button>
+                <button class="mode-btn" type="button" data-mode="voice" aria-pressed="false">Пример расшифровки голосового</button>
+              </div>
+            </div>
+
+            <div class="demo-tabs" role="tablist" aria-label="Примеры сценариев">
+              <button class="demo-tab active" type="button" data-scenario="montage" role="tab" aria-selected="true">01. Поставка и монтаж</button>
+              <button class="demo-tab" type="button" data-scenario="wholesale" role="tab" aria-selected="false">02. Оптовый заказ</button>
+              <button class="demo-tab" type="button" data-scenario="rent" role="tab" aria-selected="false">03. Техника и логистика</button>
+              <button class="demo-tab" type="button" data-scenario="incomplete" role="tab" aria-selected="false">04. Неполная заявка</button>
+            </div>
+          </div>
+
+          <div class="demo-split-note">
+            <strong>В демо черновик обновляется сразу.</strong> В вашей системе документ формируется после того, как вы проверите позиции.
+          </div>
+
+          <div class="demo-grid">
+            <!-- Step 1 -->
+            <div class="demo-col">
+              <div>
+                <div class="demo-step-head">
+                  <div>
+                    <div class="demo-step-num">Шаг 01 · Входящее</div>
+                    <div class="demo-step-title">Заявка от клиента</div>
+                  </div>
+                </div>
+
+                <div class="voice-chip" id="demoVoiceChip" aria-live="polite">
+                  <span>Пример расшифровки голосового сообщения</span>
+                </div>
+
+                <div class="msg-bubble" id="demoRawMessage"></div>
+              </div>
+
+              <div class="demo-note">
+                Если в заявке не хватает количества, размеров или условий доставки, помощник запрашивает уточнение и не подставляет числа сам.
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="demo-col">
+              <div>
+                <div class="demo-step-head">
+                  <div>
+                    <div class="demo-step-num">Шаг 02 · Разбор и расчёт</div>
+                    <div class="demo-step-title">Проверка позиций по прайсу</div>
+                  </div>
+                </div>
+
+                <div class="missing-alert" id="demoMissingAlert" role="status" aria-live="polite"></div>
+
+                <div class="calc-list" id="demoCalcList"></div>
+
+                <div class="calc-total-bar" id="demoTotalBar">
+                  <span class="calc-total-label" id="demoTotalLabel">Сумма заказа в примере</span>
+                  <span class="calc-total-val" id="demoTotalVal">0 у. е.</span>
+                </div>
+
+                <div class="verify-box" id="demoVerifyBox">
+                  <span>✓</span>
+                  <span id="demoVerifyText">Во внедрении вы проверяете эти позиции и количества до сборки документа</span>
+                </div>
+              </div>
+
+              <div class="demo-note" id="demoStep2Note">
+                Нажимайте «−» и «+», чтобы проверить пересчёт. Цены берутся из прайса, итог считает программа по заданным правилам.
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="demo-col">
+              <div>
+                <div class="demo-step-head">
+                  <div>
+                    <div class="demo-step-num">Шаг 03 · Результат</div>
+                    <div class="demo-step-title">Предпросмотр черновика КП</div>
+                  </div>
+                </div>
+
+                <div class="kp-sheet" id="demoKpSheet">
+                  <div class="kp-top">
+                    <div>
+                      <div class="kp-brand">ООО «Пример»</div>
+                      <div class="kp-sub">Предпросмотр черновика КП</div>
+                    </div>
+                    <span class="kp-stamp">Образец · не к оплате</span>
+                  </div>
+                  <div class="kp-heading" id="demoKpTitle">Коммерческое предложение</div>
+                  <div class="kp-lines" id="demoKpLines"></div>
+                  <div class="kp-total" id="demoKpTotalRow">
+                    <span>Сумма заказа в примере</span>
+                    <span id="demoKpTotal">0 у. е.</span>
+                  </div>
+                  <div class="kp-footer" id="demoKpFooter">
+                    <span>Суммы в условных единицах</span>
+                    <span>Макет без скачивания</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="safety-lock">
+                <span>🔒</span>
+                <span>Это предпросмотр. Ничего не отправляется.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-followup reveal">
+          <div>
+            <h3>Нужен такой же расчёт на вашем прайсе или юридический разбор?</h3>
+            <p>Первый разбор задачи бесплатный. Подробный состав работ и цены — в разделах <a href="/services/"><strong>«Услуги и цены»</strong></a> и <a href="/legal/"><strong>«Юристам»</strong></a>.</p>
+          </div>
+          <a class="btn btn-primary" href="/contact/?service=kp">Проверить на вашем прайсе <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Compact Principles & Next Steps -->
+    <section class="section">
+      <div class="container">
+        <div class="pillars-grid reveal">
+          <div class="pillar-card">
+            <div class="fact-k">Контроль результата</div>
+            <h3 class="pillar-title">Человек проверяет до отправки</h3>
+            <p>ИИ готовит черновики, сводки и расчёты, а финальные цифры, формулировки и отправку клиенту всегда подтверждаете вы.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="fact-k">Прозрачность</div>
+            <h3 class="pillar-title">Официально по договору</h3>
+            <p>До старта фиксируем объём работ, стоимость, сроки и контур передачи данных. После оплаты выдаю чек.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="fact-k">Без лишней сложности</div>
+            <h3 class="pillar-title">Прямая работа с инженером</h3>
+            <p>Задачу обсуждаете и принимаете напрямую со мной. Если процесс проще решить таблицей без ИИ — скажу сразу.</p>
+          </div>
+        </div>
+
+        <div class="cta-banner reveal">
+          <div>
+            <div class="eyebrow">Следующий шаг</div>
+            <h2 class="cta-banner-title">Посмотрите этапы запуска или напишите задачу напрямую</h2>
+            <p class="cta-banner-sub">Созвон для первого разбора не обязателен — достаточно описать задачу в Telegram, MAX или собрать короткий бриф.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="/process/" class="btn btn-ghost">Как работаю и FAQ</a>
+            <a href="/contact/" class="btn btn-primary">Обсудить задачу →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Никита Потанин · Частный ИИ-инженер · Санкт-Петербург</div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="/">Главная</a>
+        <a href="/legal/">Юристам</a>
+        <a href="/setup/">Настройка ИИ</a>
+        <a href="/services/">Услуги и цены</a>
+        <a href="/process/">Как работаю</a>
+        <a href="/contact/">Контакты</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/app.js?v=20261214sw2"></script>
+</body>
+</html>

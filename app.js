@@ -1,0 +1,723 @@
+/* ==========================================================================
+   CONTACT_CONFIG — рабочие контакты Telegram и MAX.
+   Все кнопки и ссылки на сайте обновятся автоматически.
+   ========================================================================== */
+const CONTACT_CONFIG = {
+  telegramHandle: "@potanin_ai",
+  telegramUrl: "https://t.me/potanin_ai",
+  maxLabel: "Написать в MAX",
+  maxUrl: "https://max.ru/u/f9LHodD0cOLuT9rNGoTNhNN-uaWO8J7-sayhrx4tjIe-8b6UZPeOKhPGd38",
+};
+
+/* ==========================================================================
+   Демо-сценарии (вымышленные данные для наглядного интерактива)
+   ========================================================================== */
+const DEMO_SCENARIOS = {
+  montage: {
+    kpTitle: "Коммерческое предложение № Д-104",
+    rawText:
+      "«Добрый день! Посчитайте, пожалуйста, комплект профиля А — 4 штуки, блок крепления Б — 2 штуки, плюс монтаж на объекте и доставку по городу».",
+    rawVoice:
+      "«Алло, добрый день, надиктую быстро: нужен комплект профиля А четыре штуки, блок крепления Б две штуки, ещё монтаж посчитайте и доставку по городу. Жду КП».",
+    items: [
+      { id: "m1", name: "Комплект профиля А", unit: "шт.", price: 6500, qty: 4 },
+      { id: "m2", name: "Блок крепления Б", unit: "шт.", price: 3200, qty: 2 },
+      { id: "m3", name: "Монтаж базовый", unit: "усл.", price: 8500, qty: 1 },
+      { id: "m4", name: "Доставка по городу", unit: "рейс", price: 2200, qty: 1 },
+    ],
+  },
+  wholesale: {
+    kpTitle: "Коммерческое предложение № Д-219",
+    rawText:
+      "«Нужна партия на склад: короб упаковочный М (паллета) — 3 шт., лента усиленная (короб) — 5 шт. и поддон возвратный — 3 шт. Соберите счёт-КП на организацию».",
+    rawVoice:
+      "«Привет, скиньте расчёт на склад: упаковочный короб М три паллеты, усиленной ленты пять коробов и три поддона к ним. На бланке, как обычно».",
+    items: [
+      { id: "w1", name: "Короб упаковочный М (паллета)", unit: "шт.", price: 11400, qty: 3 },
+      { id: "w2", name: "Лента усиленная (короб)", unit: "шт.", price: 2400, qty: 5 },
+      { id: "w3", name: "Поддон складской", unit: "шт.", price: 950, qty: 3 },
+    ],
+  },
+  rent: {
+    kpTitle: "Коммерческое предложение № Д-308",
+    rawText:
+      "«На завтра нужна машина с манипулятором на 2 смены, подача за КАД 15 км и такелажная оснастка — 1 комплект. Посчитайте по стандартному тарифу».",
+    rawVoice:
+      "«На завтра надо манипулятор на две смены, ехать пятнадцать километров за КАД, и оснастку такелажную один комплект накиньте. Сколько выйдет?»",
+    items: [
+      { id: "r1", name: "Смена базового тарифа", unit: "смена", price: 16500, qty: 2 },
+      { id: "r2", name: "Подача за пределы города", unit: "км", price: 140, qty: 15 },
+      { id: "r3", name: "Дополнительная оснастка", unit: "компл.", price: 3000, qty: 1 },
+    ],
+  },
+  incomplete: {
+    kpTitle: "Коммерческое предложение № Д-412",
+    rawText:
+      "«Добрый день! Нужен комплект профиля А и доставка по городу. Посчитайте, пожалуйста, сколько выйдет».",
+    rawVoice:
+      "«Добрый день, подскажите по цене: нужен комплект профиля А с доставкой по городу. Жду расчёт».",
+    missingItemId: "i1",
+    items: [
+      { id: "i1", name: "Комплект профиля А", unit: "шт.", price: 6500, qty: null },
+      { id: "i2", name: "Доставка по городу", unit: "рейс", price: 2200, qty: 1 },
+    ],
+  },
+};
+
+const state = {
+  scenarioKey: "montage",
+  mode: "text",
+  quantities: {},
+};
+
+function formatDemoAmount(num) {
+  return new Intl.NumberFormat("ru-RU").format(num) + "\u00A0у. е.";
+}
+
+function getScenarioState(key) {
+  if (!state.quantities[key]) {
+    state.quantities[key] = {};
+    DEMO_SCENARIOS[key].items.forEach((item) => {
+      state.quantities[key][item.id] = item.qty;
+    });
+  }
+  return state.quantities[key];
+}
+
+function renderDemo() {
+  const scenario = DEMO_SCENARIOS[state.scenarioKey];
+  const qtyMap = getScenarioState(state.scenarioKey);
+
+  // Step 1: raw message & voice transcript label
+  const voiceChip = document.getElementById("demoVoiceChip");
+  const rawEl = document.getElementById("demoRawMessage");
+  if (state.mode === "voice") {
+    voiceChip.classList.add("visible");
+    rawEl.textContent = scenario.rawVoice;
+  } else {
+    voiceChip.classList.remove("visible");
+    rawEl.textContent = scenario.rawText;
+  }
+
+  const missingItems = scenario.items.filter((item) => qtyMap[item.id] === null);
+  const hasMissing = missingItems.length > 0;
+
+  // Missing quantity alert in Step 2
+  const missingAlert = document.getElementById("demoMissingAlert");
+  if (hasMissing) {
+    const firstMissing = missingItems[0];
+    missingAlert.classList.add("visible");
+    missingAlert.innerHTML = `
+      <div><strong>Не указано количество.</strong> Уточните, сколько единиц нужно по позиции «${firstMissing.name}».</div>
+      <div class="missing-alert-actions">
+        <button type="button" class="quick-qty-btn" data-set-qty="1" data-id="${firstMissing.id}">Указать 1 шт.</button>
+        <button type="button" class="quick-qty-btn" data-set-qty="3" data-id="${firstMissing.id}">Указать 3 шт.</button>
+        <button type="button" class="quick-qty-btn" data-set-qty="5" data-id="${firstMissing.id}">Указать 5 шт.</button>
+      </div>
+    `;
+  } else {
+    missingAlert.classList.remove("visible");
+    missingAlert.innerHTML = "";
+  }
+
+  // Step 2 & Step 3 rendering
+  const calcList = document.getElementById("demoCalcList");
+  const kpLines = document.getElementById("demoKpLines");
+  const totalBar = document.getElementById("demoTotalBar");
+  const totalLabel = document.getElementById("demoTotalLabel");
+  const totalVal = document.getElementById("demoTotalVal");
+  const verifyBox = document.getElementById("demoVerifyBox");
+  const verifyText = document.getElementById("demoVerifyText");
+  const kpTotalRow = document.getElementById("demoKpTotalRow");
+  const kpTotal = document.getElementById("demoKpTotal");
+  const kpTitle = document.getElementById("demoKpTitle");
+
+  calcList.innerHTML = "";
+  kpLines.innerHTML = "";
+  kpTitle.textContent = scenario.kpTitle;
+
+  let total = 0;
+
+  scenario.items.forEach((item) => {
+    const qty = qtyMap[item.id];
+    const isMissing = qty === null;
+    const rowSum = isMissing ? null : qty * item.price;
+    if (!isMissing) total += rowSum;
+
+    const row = document.createElement("div");
+    row.className = isMissing ? "calc-row is-missing" : "calc-row";
+    row.innerHTML = `
+      <div class="calc-item-info">
+        <div class="calc-item-name">${item.name}</div>
+        <div class="calc-item-rate">${formatDemoAmount(item.price)} / ${item.unit}</div>
+      </div>
+      <div class="stepper" aria-label="Количество для ${item.name}">
+        <button type="button" data-action="dec" data-id="${item.id}" aria-label="Уменьшить количество ${item.name}">−</button>
+        <span class="${isMissing ? "missing-val" : ""}">${isMissing ? "—" : qty}</span>
+        <button type="button" data-action="inc" data-id="${item.id}" aria-label="Увеличить количество ${item.name}">+</button>
+      </div>
+      <div class="calc-row-sum ${isMissing ? "is-pending" : ""}">${isMissing ? "не указано" : formatDemoAmount(rowSum)}</div>
+    `;
+    calcList.appendChild(row);
+  });
+
+  // Optional reset button for incomplete scenario after user fills quantity
+  if (scenario.missingItemId && !hasMissing) {
+    const resetWrap = document.createElement("div");
+    resetWrap.className = "reset-missing-wrap";
+    resetWrap.innerHTML = `<button type="button" class="reset-missing-btn" data-reset-missing="${scenario.missingItemId}">Вернуть состояние без количества</button>`;
+    calcList.appendChild(resetWrap);
+  }
+
+  if (hasMissing) {
+    totalBar.classList.add("is-pending");
+    totalLabel.textContent = "Итог не рассчитан";
+    totalVal.textContent = "До уточнения количества";
+
+    verifyBox.classList.add("is-pending");
+    verifyBox.firstElementChild.textContent = "!";
+    verifyText.textContent =
+      "Не указано количество. Уточните, сколько единиц нужно — до этого итоговая сумма и черновик не формируются.";
+
+    kpTotalRow.classList.add("is-hidden");
+    const pendingBox = document.createElement("div");
+    pendingBox.className = "kp-pending-box";
+    pendingBox.innerHTML =
+      "<strong>Черновик КП ожидает уточнения.</strong><br/>Не указано количество. Уточните, сколько единиц нужно в шаге 02, чтобы рассчитать итог и показать предпросмотр КП.";
+    kpLines.appendChild(pendingBox);
+  } else {
+    totalBar.classList.remove("is-pending");
+    totalLabel.textContent = "Сумма заказа в примере";
+    totalVal.textContent = formatDemoAmount(total);
+
+    verifyBox.classList.remove("is-pending");
+    verifyBox.firstElementChild.textContent = "✓";
+    verifyText.textContent =
+      "Во внедрении вы проверяете эти позиции и количества до сборки документа";
+
+    kpTotalRow.classList.remove("is-hidden");
+
+    scenario.items.forEach((item) => {
+      const qty = qtyMap[item.id];
+      if (qty > 0) {
+        const kpRow = document.createElement("div");
+        kpRow.className = "kp-line";
+        kpRow.innerHTML = `
+          <span>${item.name} (${qty} ${item.unit})</span>
+          <span class="kp-line-sum">${formatDemoAmount(qty * item.price)}</span>
+        `;
+        kpLines.appendChild(kpRow);
+      }
+    });
+
+    if (kpLines.children.length === 0) {
+      const emptyLine = document.createElement("div");
+      emptyLine.className = "kp-line";
+      emptyLine.innerHTML = `<span>Добавьте хотя бы одну позицию в расчёт</span><span class="kp-line-sum">0 у. е.</span>`;
+      kpLines.appendChild(emptyLine);
+    }
+
+    kpTotal.textContent = formatDemoAmount(total);
+  }
+}
+
+function initDemo() {
+  if (!document.getElementById("demoCalcList")) return;
+  renderDemo();
+
+  document.querySelectorAll(".demo-tab[data-scenario]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".demo-tab").forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      state.scenarioKey = tab.dataset.scenario;
+      renderDemo();
+    });
+  });
+
+  document.querySelectorAll(".mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".mode-btn").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      state.mode = btn.dataset.mode;
+      renderDemo();
+    });
+  });
+
+  document.getElementById("demoMissingAlert").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-set-qty]");
+    if (!btn) return;
+    const id = btn.dataset.id;
+    const val = Number(btn.dataset.setQty);
+    const qtyMap = getScenarioState(state.scenarioKey);
+    qtyMap[id] = val;
+    renderDemo();
+  });
+
+  document.getElementById("demoCalcList").addEventListener("click", (e) => {
+    const resetBtn = e.target.closest("button[data-reset-missing]");
+    if (resetBtn) {
+      const id = resetBtn.dataset.resetMissing;
+      const qtyMap = getScenarioState(state.scenarioKey);
+      qtyMap[id] = null;
+      renderDemo();
+      return;
+    }
+
+    const btn = e.target.closest("button[data-action]");
+    if (!btn) return;
+    const id = btn.dataset.id;
+    const action = btn.dataset.action;
+    const qtyMap = getScenarioState(state.scenarioKey);
+    const current = qtyMap[id];
+
+    if (current === null) {
+      if (action === "inc") {
+        qtyMap[id] = 1;
+      }
+      renderDemo();
+      return;
+    }
+
+    if (action === "inc") qtyMap[id] = Math.min(99, current + 1);
+    if (action === "dec") qtyMap[id] = Math.max(0, current - 1);
+    renderDemo();
+  });
+}
+
+const LEGAL_CASES = {
+  contract: {
+    source:
+      "Договор поставки № [номер], п. 6.4: «При нарушении срока приёмки Покупатель уплачивает штраф 15% от общей цены договора за каждый факт нарушения. Поставщик вправе в одностороннем порядке изменить цену товара, уведомив за 3 календарных дня».",
+    meta: "Загружен обезличенный текст договора и внутренний чек-лист юриста из 14 пунктов.",
+    findings: [
+      {
+        tag: "Риск · п. 6.4",
+        kind: "is-risk",
+        text: "<strong>Штраф 15% от всей суммы договора</strong> за задержку приёмки несоразмерен нарушению. Предложение: снизить до 0,1% от стоимости непринятой партии за день просрочки, но не более 5%.",
+      },
+      {
+        tag: "Риск · п. 6.4",
+        kind: "is-risk",
+        text: "<strong>Одностороннее изменение цены за 3 дня</strong> создаёт непредсказуемые расходы. Предложение: фиксация цены в спецификации, изменение только по допсоглашению сторон.",
+      },
+      {
+        tag: "Черновик",
+        kind: "is-draft",
+        text: "Собрана таблица для протокола разногласий (текущая редакция / редакция Покупателя / обоснование со ссылкой на ст. 310 и ст. 333 ГК РФ).",
+      },
+    ],
+    check:
+      "На проверку юристу: актуальность редакций ст. 310 и ст. 333 ГК РФ и согласование предельного лимита неустойки с доверителем.",
+  },
+  criminal: {
+    source:
+      "Загружены обезличенные фрагменты: протокол осмотра места происшествия (л.д. 14–18), допрос свидетеля А (л.д. 42–45) и допрос свидетеля Б (л.д. 61–64). Задача: свести хронологию и выписать расхождения.",
+    meta: "Помощник работает строго по загруженным листам дела с указанием источника каждой цитаты.",
+    findings: [
+      {
+        tag: "Нестыковка · время",
+        kind: "is-risk",
+        text: "<strong>Расхождение на 45 минут:</strong> свидетель А указывает прибытие на объект в 18:10 (л.д. 43), тогда как в протоколе осмотра время фиксации следов — 17:25 (л.д. 15).",
+      },
+      {
+        tag: "Нестыковка · детали",
+        kind: "is-risk",
+        text: "<strong>Противоречие по составу присутствующих:</strong> свидетель Б называет троих участников встречи (л.д. 62), свидетель А — двоих (л.д. 44).",
+      },
+      {
+        tag: "Сводка",
+        kind: "is-draft",
+        text: "Собрана единая таблица хронологии со ссылками на листы дела и черновик перечня вопросов для ходатайства о проведении очной ставки.",
+      },
+    ],
+    check:
+      "На проверку адвокату: сверка номеров листов дела с оригиналами томов и выбор тактики заявления ходатайства по УПК РФ.",
+  },
+  claim: {
+    source:
+      "Запрос доверителя: «Подрядчик сорвал срок ремонта на 24 дня, аванс 480 000 ₽ оплачен по договору от [дата], акты не подписаны. Нужен черновик досудебной претензии и расчёт неустойки».",
+    meta: "Подставлен шаблон досудебной претензии бюро и условия договора подряда.",
+    findings: [
+      {
+        tag: "Структура",
+        kind: "is-draft",
+        text: "<strong>Собран черновик претензии</strong> с фабулой, хронологией оплат, перечнем нарушенных пунктов договора и требованием об устранении просрочки или возврате аванса.",
+      },
+      {
+        tag: "Расчёт",
+        kind: "is-draft",
+        text: "<strong>Вынесена формула неустойки</strong> по условиям договора (0,1% за день × 24 дня) с пометкой проверить, подпадает ли спор под Закон о защите прав потребителей или общие нормы ГК РФ.",
+      },
+      {
+        tag: "Пробел в файлах",
+        kind: "is-risk",
+        text: "<strong>Не приложены платёжное поручение и переписка о переносе сроков</strong> — добавлен список приложений, которые нужно запросить у доверителя до отправки.",
+      },
+    ],
+    check:
+      "На проверку юристу: квалификация отношений (ГК РФ / ЗоЗПП), точный календарный расчёт дней просрочки и реквизиты сторон.",
+  },
+};
+
+function initLegalDemo() {
+  const tabs = document.querySelectorAll(".legal-tab[data-legal-case]");
+  const sourceEl = document.getElementById("legalCaseSource");
+  const metaEl = document.getElementById("legalCaseMeta");
+  const findingsEl = document.getElementById("legalCaseFindings");
+  const checkEl = document.getElementById("legalCaseCheck");
+  if (!tabs.length || !sourceEl || !findingsEl || !checkEl) return;
+
+  function renderLegalCase(key) {
+    const data = LEGAL_CASES[key];
+    if (!data) return;
+    sourceEl.textContent = data.source;
+    if (metaEl) metaEl.textContent = data.meta;
+    findingsEl.innerHTML = data.findings
+      .map(
+        (item) => `
+          <li>
+            <span class="legal-tag ${item.kind}">${item.tag}</span>
+            <span>${item.text}</span>
+          </li>
+        `
+      )
+      .join("");
+    checkEl.lastElementChild.textContent = data.check;
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      renderLegalCase(tab.dataset.legalCase);
+    });
+  });
+}
+
+function initContacts() {
+  const linkTg = document.getElementById("linkTelegram");
+  const textTg = document.getElementById("textTelegram");
+  const linkMax = document.getElementById("linkMax");
+  const textMax = document.getElementById("textMax");
+
+  if (linkTg && textTg) {
+    linkTg.href = CONTACT_CONFIG.telegramUrl;
+    textTg.textContent = CONTACT_CONFIG.telegramHandle;
+  }
+  if (linkMax && textMax) {
+    linkMax.href = CONTACT_CONFIG.maxUrl;
+    textMax.textContent = CONTACT_CONFIG.maxLabel;
+  }
+}
+
+function updateBriefCopyForService(serviceValue) {
+  const isLegal = Boolean(serviceValue && serviceValue.startsWith("Юристам:"));
+  const isSetup = Boolean(serviceValue && serviceValue.startsWith("Базовая настройка"));
+  const businessLabel = document.getElementById("briefBusinessLabel");
+  const businessInput = document.getElementById("briefBusiness");
+  const processLabel = document.getElementById("briefProcessLabel");
+  const processInput = document.getElementById("briefProcess");
+
+  if (!businessLabel || !businessInput || !processLabel || !processInput) return;
+
+  if (isLegal) {
+    businessLabel.textContent = "Ваша специализация или формат практики";
+    businessInput.placeholder =
+      "Например: адвокат по уголовным делам (УПК), арбитраж, договорная работа, юрбюро...";
+    processLabel.textContent = "Какие задачи хотите ускорить?";
+    processInput.placeholder =
+      "Например: установить АСТРЕЮ, подобрать нейродвижок, разбирать тома дел, оформлять иски по ГОСТ...";
+  } else if (isSetup) {
+    businessLabel.textContent = "Какая у вас ОС и какие нейросети интересуют?";
+    businessInput.placeholder =
+      "Например: Windows 11 / macOS · Claude, ChatGPT, Antigravity, Kimi или Qwen...";
+    processLabel.textContent = "Для каких задач планируете использовать нейросеть?";
+    processInput.placeholder =
+      "Например: работа с документами, кодом, аналитикой, нужна помощь с выбором движка...";
+  } else {
+    businessLabel.textContent = "Что вы продаёте?";
+    businessInput.placeholder =
+      "Например: поставка стройматериалов, монтаж конструкций, опт упаковки...";
+    processLabel.textContent = "Как сейчас считаете заявки или обрабатываете обращения?";
+    processInput.placeholder =
+      "Например: заявки приходят в мессенджер, вручную смотрим прайс в Excel и переносим в бланк КП...";
+  }
+}
+
+const SERVICE_PARAM_MAP = {
+  kp: "Расчёт заявок и черновик КП — 19 000 ₽",
+  "legal-setup": "Юристам: ПО «АСТРЕЯ» (персональная установка) — 7 900 ₽",
+  "legal-practice": "Юристам: ПО «АСТРЕЯ» для кабинета / бюро — от 19 000 ₽",
+  setup: "Базовая настройка нейросети с минимальным риском блокировки — 4 900 ₽",
+  inbox: "Помощник для входящих обращений (оценка после разбора)",
+  exec: "Личный ИИ-ассистент руководителя (оценка после разбора)",
+  integrations: "Интеграции и нестандартные процессы (оценка после разбора)",
+};
+
+function initServiceSelection() {
+  const select = document.getElementById("briefService");
+  if (select) {
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get("service");
+    if (serviceParam && SERVICE_PARAM_MAP[serviceParam]) {
+      select.value = SERVICE_PARAM_MAP[serviceParam];
+    }
+    updateBriefCopyForService(select.value);
+    select.addEventListener("change", () => {
+      updateBriefCopyForService(select.value);
+    });
+    document.querySelectorAll("#heroPilotCta, #demoPilotCta").forEach((link) => {
+      link.addEventListener("click", () => {
+        select.selectedIndex = 0;
+        updateBriefCopyForService(select.value);
+      });
+    });
+  }
+
+  document.querySelectorAll(".select-service-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const value = btn.dataset.service;
+      const contactEl = document.getElementById("contact");
+      if (select && value) {
+        select.value = value;
+        updateBriefCopyForService(select.value);
+      }
+      if (contactEl) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        contactEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      }
+    });
+  });
+}
+
+function initBriefForm() {
+  const form = document.getElementById("briefForm");
+  const output = document.getElementById("briefOutput");
+  const preview = document.getElementById("briefPreviewText");
+  const copyBtn = document.getElementById("copyBriefBtn");
+  const selectBtn = document.getElementById("selectBriefBtn");
+  const telegramDraft = document.getElementById("openBriefTelegram");
+  const copyStatus = document.getElementById("copyStatus");
+
+  if (!form) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const service = document.getElementById("briefService").value;
+    const business = document.getElementById("briefBusiness").value.trim();
+    const process = document.getElementById("briefProcess").value.trim();
+    const hasFiles = document.getElementById("briefHasFiles").checked;
+
+    const isLegal = service.startsWith("Юристам:");
+    const isSetup = service.startsWith("Базовая настройка");
+    const q1 = isLegal ? "Специализация / практика" : isSetup ? "ОС и интересующие нейросети" : "Что продаём";
+    const q2 = isLegal
+      ? "Какие задачи хотим ускорить"
+      : isSetup
+      ? "Для каких задач нужна нейросеть"
+      : "Как сейчас считаем заявки / обрабатываем обращения";
+    const lines = [
+      "Здравствуйте, Никита! Хочу обсудить задачу.",
+      "",
+      `Направление: ${service}`,
+      `${q1}: ${business || "расскажу в переписке"}`,
+      `${q2}: ${process || "расскажу в переписке"}`,
+      `Пример без данных клиентов: ${hasFiles ? "есть, готов прислать" : "пока нет"}`,
+    ];
+
+    preview.value = lines.join("\n");
+    if (telegramDraft) {
+      const url = new URL(CONTACT_CONFIG.telegramUrl);
+      url.searchParams.set("text", preview.value);
+      telegramDraft.href = url.href;
+    }
+    output.classList.add("visible");
+    copyStatus.textContent = "";
+  });
+
+  function selectTextManually() {
+    preview.focus();
+    preview.select();
+    preview.setSelectionRange(0, preview.value.length);
+  }
+
+  selectBtn.addEventListener("click", () => {
+    selectTextManually();
+    copyStatus.textContent = "Текст выделен — нажмите Ctrl+C / ⌘C";
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    const text = preview.value;
+    if (!text) return;
+
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (!copied) {
+      selectTextManually();
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      copyStatus.textContent = "Сообщение скопировано ✓";
+    } else {
+      selectTextManually();
+      copyStatus.textContent = "Текст выделен — скопируйте вручную (Ctrl+C / ⌘C)";
+    }
+  });
+}
+
+function initFaq() {
+  const items = document.querySelectorAll(".faq-item");
+  if (items.length) document.documentElement.classList.add("faq-js");
+  items.forEach((item) => {
+    const btn = item.querySelector(".faq-q");
+    const panel = item.querySelector(".faq-a");
+    if (item.classList.contains("open")) {
+      panel.style.maxHeight = panel.scrollHeight + "px";
+    }
+
+    btn.addEventListener("click", () => {
+      const isOpen = item.classList.contains("open");
+      items.forEach((other) => {
+        other.classList.remove("open");
+        other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+        other.querySelector(".faq-a").style.maxHeight = "0px";
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+      }
+    });
+  });
+
+  window.addEventListener("resize", () => {
+    items.forEach((item) => {
+      if (item.classList.contains("open")) {
+        const panel = item.querySelector(".faq-a");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+      }
+    });
+  });
+}
+
+function initNav() {
+  const toggle = document.getElementById("navToggle");
+  const nav = document.getElementById("siteNav");
+  if (!toggle || !nav) return;
+
+  function closeNav() {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  }
+
+  toggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeNav);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) {
+      closeNav();
+      toggle.focus();
+    }
+  });
+}
+
+function initReveal() {
+  const nodes = document.querySelectorAll(".reveal");
+  const prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    nodes.forEach((n) => n.classList.add("in"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
+  );
+
+  nodes.forEach((n) => observer.observe(n));
+}
+
+function initShotLightbox() {
+  const lightbox = document.getElementById("shotLightbox");
+  const img = document.getElementById("shotLightboxImg");
+  const cap = document.getElementById("shotLightboxCaption");
+  const closeBtn = document.getElementById("shotLightboxClose");
+  if (!lightbox || !img) return;
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll("[data-zoom-src]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      img.src = btn.dataset.zoomSrc;
+      img.alt = btn.dataset.zoomCaption || "Экран программы АСТРЕЯ";
+      if (cap) cap.textContent = btn.dataset.zoomCaption || "";
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  closeBtn?.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initContacts();
+  initDemo();
+  initLegalDemo();
+  initShotLightbox();
+  initServiceSelection();
+  initBriefForm();
+  initFaq();
+  initNav();
+  initReveal();
+});
