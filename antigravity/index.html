@@ -34,7 +34,7 @@
     />
     <link rel="stylesheet" href="/styles.css?v=20261218agy1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/antigravity/page.css?v=4" />
+    <link rel="stylesheet" href="/antigravity/page.css?v=5" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -263,28 +263,30 @@
               </figcaption>
             </figure>
             <figure id="ag-plan" hidden>
-              <a href="/antigravity/plan.png" target="_blank" rel="noopener"
-                ><img
+              <button type="button" class="ag-preview" aria-haspopup="dialog">
+                <img
                   src="/antigravity/plan.png"
                   alt="Переписка с агентом и план работы в соседней панели Antigravity"
                   loading="lazy"
-              /></a>
+                />
+              </button>
               <figcaption>
-                <a href="/antigravity/plan.png" target="_blank" rel="noopener">Увеличить снимок ↗</a> ·
+                <button type="button" class="ag-enlarge" aria-haspopup="dialog">Увеличить снимок</button> ·
                 <a href="https://antigravity.google/docs/overview/" target="_blank" rel="noopener"
                   >Google Antigravity ↗</a
                 >
               </figcaption>
             </figure>
             <figure id="ag-browser" hidden>
-              <a href="/antigravity/browser.png" target="_blank" rel="noopener"
-                ><img
+              <button type="button" class="ag-preview" aria-haspopup="dialog">
+                <img
                   src="/antigravity/browser.png"
                   alt="Чат Antigravity и открытая справа страница встроенного браузера"
                   loading="lazy"
-              /></a>
+                />
+              </button>
               <figcaption>
-                <a href="/antigravity/browser.png" target="_blank" rel="noopener">Увеличить снимок ↗</a> ·
+                <button type="button" class="ag-enlarge" aria-haspopup="dialog">Увеличить снимок</button> ·
                 <a href="https://antigravity.google/docs/overview/" target="_blank" rel="noopener"
                   >Google Antigravity ↗</a
                 >
@@ -527,6 +529,13 @@
         </div>
       </section>
     </main>
+    <dialog id="ag-viewer" aria-label="Просмотр снимка Antigravity">
+      <div class="ag-toolbar">
+        <button type="button" id="ag-zoom" aria-pressed="false">Приблизить</button>
+        <button type="button" id="ag-close" aria-label="Закрыть просмотр" autofocus>✕</button>
+      </div>
+      <div class="ag-image"><img alt="" /></div>
+    </dialog>
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>© 2026 Никита Потанин · Частный ИИ-инженер · Санкт-Петербург</div>
@@ -544,6 +553,30 @@
 
     <script src="/app.js?v=20261218agy3"></script>
     <script>
+      const viewer = document.getElementById("ag-viewer");
+      const picture = viewer.querySelector("img");
+      const zoom = document.getElementById("ag-zoom");
+      function setZoom(enabled) {
+        viewer.classList.toggle("zoomed", enabled);
+        zoom.setAttribute("aria-pressed", String(enabled));
+        zoom.textContent = enabled ? "По размеру окна" : "Приблизить";
+        picture.parentElement.scrollTo(0, 0);
+      }
+      document.querySelectorAll(".ag-preview, .ag-enlarge").forEach((button) => {
+        button.addEventListener("click", () => {
+          const image = button.closest("figure").querySelector("img");
+          picture.alt = image.alt;
+          picture.src = image.src;
+          setZoom(false);
+          viewer.showModal();
+        });
+      });
+      zoom.addEventListener("click", () => setZoom(!viewer.classList.contains("zoomed")));
+      picture.addEventListener("click", () => zoom.click());
+      document.getElementById("ag-close").addEventListener("click", () => viewer.close());
+      viewer.addEventListener("click", (event) => {
+        if (event.target === viewer || event.target === picture.parentElement) viewer.close();
+      });
       const clip = document.querySelector(".ag-player video");
       const playButton = document.querySelector(".ag-play");
       const switcher = document.querySelector(".ag-switch");
