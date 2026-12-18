@@ -425,6 +425,7 @@ function initContacts() {
 function updateBriefCopyForService(serviceValue) {
   const isLegal = Boolean(serviceValue && serviceValue.startsWith("Юристам:"));
   const isSetup = Boolean(serviceValue && serviceValue.startsWith("Базовая настройка"));
+  const isAgy = Boolean(serviceValue && serviceValue.startsWith("Antigravity:"));
   const businessLabel = document.getElementById("briefBusinessLabel");
   const businessInput = document.getElementById("briefBusiness");
   const processLabel = document.getElementById("briefProcessLabel");
@@ -439,6 +440,13 @@ function updateBriefCopyForService(serviceValue) {
     processLabel.textContent = "Какие задачи хотите ускорить?";
     processInput.placeholder =
       "Например: установить АСТРЕЮ, подобрать нейродвижок, разбирать тома дел, оформлять иски по ГОСТ...";
+  } else if (isAgy) {
+    businessLabel.textContent = "Какая у вас ОС и какой тариф интересен?";
+    businessInput.placeholder =
+      "Например: macOS / Windows · Pro (2 900 ₽) или AI Ultra (11 000 ₽), нужна ли настройка среды...";
+    processLabel.textContent = "Какие задачи планируете решать в Antigravity?";
+    processInput.placeholder =
+      "Например: разработка и тестирование в браузере, работа с документами, агенты по расписанию...";
   } else if (isSetup) {
     businessLabel.textContent = "Какая у вас ОС и какие нейросети интересуют?";
     businessInput.placeholder =
@@ -460,6 +468,9 @@ const SERVICE_PARAM_MAP = {
   kp: "Расчёт заявок и черновик КП — 19 000 ₽",
   "legal-setup": "Юристам: ПО «АСТРЕЯ» (персональная установка) — 7 900 ₽",
   "legal-practice": "Юристам: ПО «АСТРЕЯ» для кабинета / бюро — от 19 000 ₽",
+  "antigravity-pro": "Antigravity: подписка Google AI Pro — 2 900 ₽ / мес",
+  "antigravity-ultra": "Antigravity: подписка Google AI Ultra — 11 000 ₽ / мес",
+  "antigravity-turnkey": "Antigravity: подписка + настройка среды под ключ (от 4 900 ₽)",
   setup: "Базовая настройка нейросети с минимальным риском блокировки — 4 900 ₽",
   inbox: "Помощник для входящих обращений (оценка после разбора)",
   exec: "Личный ИИ-ассистент руководителя (оценка после разбора)",
@@ -522,9 +533,12 @@ function initBriefForm() {
 
     const isLegal = service.startsWith("Юристам:");
     const isSetup = service.startsWith("Базовая настройка");
-    const q1 = isLegal ? "Специализация / практика" : isSetup ? "ОС и интересующие нейросети" : "Что продаём";
+    const isAgy = service.startsWith("Antigravity:");
+    const q1 = isLegal ? "Специализация / практика" : isAgy ? "ОС и тариф Antigravity" : isSetup ? "ОС и интересующие нейросети" : "Что продаём";
     const q2 = isLegal
       ? "Какие задачи хотим ускорить"
+      : isAgy
+      ? "Задачи в Antigravity"
       : isSetup
       ? "Для каких задач нужна нейросеть"
       : "Как сейчас считаем заявки / обрабатываем обращения";
@@ -716,6 +730,9 @@ function initLeadModal() {
     { key: "kp", label: "Расчёт заявок и черновик КП — 19 000 ₽" },
     { key: "legal-personal", label: "Юристам: ПО «АСТРЕЯ» (персональная установка) — 7 900 ₽" },
     { key: "legal-office", label: "Юристам: ПО «АСТРЕЯ» для кабинета / бюро — от 19 000 ₽" },
+    { key: "antigravity-pro", label: "Antigravity: подписка Google AI Pro — 2 900 ₽ / мес" },
+    { key: "antigravity-ultra", label: "Antigravity: подписка Google AI Ultra — 11 000 ₽ / мес" },
+    { key: "antigravity-turnkey", label: "Antigravity: подписка + настройка под ключ (от 4 900 ₽)" },
     { key: "setup", label: "Настройка нейросети / Claude Code с нуля — 4 900 ₽" },
     { key: "inbox", label: "Помощник для входящих обращений" },
     { key: "assistant", label: "Личный ИИ-ассистент / автоматизация под ключ" },
@@ -805,20 +822,25 @@ function initLeadModal() {
   });
 
   function detectService(href) {
+    const byKey = (k) => SERVICE_OPTIONS.find((o) => o.key === k)?.label;
     try {
       const url = new URL(href || window.location.href, window.location.origin);
       const q = (url.searchParams.get("service") || "").toLowerCase();
-      if (q === "setup") return SERVICE_OPTIONS[3].label;
-      if (q === "legal-personal" || q === "legal") return SERVICE_OPTIONS[1].label;
-      if (q === "legal-office") return SERVICE_OPTIONS[2].label;
-      if (q === "kp") return SERVICE_OPTIONS[0].label;
-      if (q === "inbox") return SERVICE_OPTIONS[4].label;
-      if (q === "assistant") return SERVICE_OPTIONS[5].label;
+      if (q === "setup") return byKey("setup");
+      if (q === "antigravity-pro" || q === "antigravity") return byKey("antigravity-pro");
+      if (q === "antigravity-ultra") return byKey("antigravity-ultra");
+      if (q === "antigravity-turnkey") return byKey("antigravity-turnkey");
+      if (q === "legal-personal" || q === "legal-setup" || q === "legal") return byKey("legal-personal");
+      if (q === "legal-office" || q === "legal-practice") return byKey("legal-office");
+      if (q === "kp") return byKey("kp");
+      if (q === "inbox") return byKey("inbox");
+      if (q === "assistant" || q === "exec" || q === "integrations") return byKey("assistant");
     } catch (_) {}
     const p = window.location.pathname;
-    if (p.startsWith("/setup")) return SERVICE_OPTIONS[3].label;
-    if (p.startsWith("/legal")) return SERVICE_OPTIONS[1].label;
-    return SERVICE_OPTIONS[0].label;
+    if (p.startsWith("/antigravity")) return byKey("antigravity-pro");
+    if (p.startsWith("/setup")) return byKey("setup");
+    if (p.startsWith("/legal")) return byKey("legal-personal");
+    return byKey("kp");
   }
 
   function openModal(sourceHref) {
