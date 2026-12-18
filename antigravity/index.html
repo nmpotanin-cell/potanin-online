@@ -1,515 +1,544 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Google Antigravity — подписки Pro и AI Ultra, возможности и настройка | Никита Потанин</title>
-  <meta name="description" content="Google Antigravity для работы, разработки и автоматизации: Gemini 4 Neon и Claude 5.5 в одной подписке, режим Orchestrator, встроенный браузер, субагенты и Remote Control. Подписка Pro — 2 900 ₽, AI Ultra — 11 000 ₽." />
-  <link rel="canonical" href="https://potanin.online/antigravity/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="ru_RU" />
-  <meta property="og:title" content="Google Antigravity — Pro 2 900 ₽ и AI Ultra 11 000 ₽" />
-  <meta property="og:description" content="Gemini 4 Neon, Claude Opus/Sonnet 5.5, Orchestrator, встроенный браузер и команда субагентов в одной рабочей среде. Подключение подписок Pro (2 900 ₽) и AI Ultra (11 000 ₽)." />
-  <meta property="og:image" content="https://potanin.online/assets/illus-antigravity-hero.jpg" />
-  <meta property="og:url" content="https://potanin.online/antigravity/" />
-  <meta property="og:site_name" content="Никита Потанин · ИИ-инженер" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Google Antigravity — Pro 2 900 ₽ и AI Ultra 11 000 ₽" />
-  <meta name="twitter:description" content="Gemini 4 Neon, Claude 5.5, Orchestrator, встроенный браузер и управление задачами с телефона. Прайс: Pro 2 900 ₽, AI Ultra 11 000 ₽." />
-  <meta name="twitter:image" content="https://potanin.online/assets/illus-antigravity-hero.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261218agy1" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://potanin.online/#nikita",
-      "name": "Никита Потанин",
-      "jobTitle": "ИИ-инженер",
-      "sameAs": [
-        "https://t.me/potanin_ai"
-      ]
-    },
-    {
-      "@type": "Service",
-      "@id": "https://potanin.online/antigravity/#pro",
-      "name": "Подключение подписки Google Antigravity Pro (Google AI Pro)",
-      "provider": {
-        "@id": "https://potanin.online/#nikita"
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Россия"
-      },
-      "description": "Подключение платной подписки Google AI Pro для Google Antigravity: Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, Claude Opus 5.5 и Sonnet 5.5, Orchestrator и 5-часовое обновление квот.",
-      "offers": {
-        "@type": "Offer",
-        "price": "2900",
-        "priceCurrency": "RUB"
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Antigravity — подписки Pro и Ultra 5×, возможности и настройка | Никита Потанин</title>
+    <meta
+      name="description"
+      content="Gemini 4 и Claude 5.5 в Antigravity на вашем аккаунте. Pro 2 900 ₽/мес., Ultra 5× 11 000 ₽/мес. Настройка с обучением на вашей задаче — 4 900 ₽ разово."
+    />
+    <link rel="canonical" href="https://potanin.online/antigravity/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Google Antigravity — Pro 2 900 ₽ и AI Ultra 5× 11 000 ₽" />
+    <meta
+      property="og:description"
+      content="Gemini 4 и Claude 5.5 в Antigravity на вашем аккаунте. Pro 2 900 ₽/мес., Ultra 5× 11 000 ₽/мес. Настройка с обучением на вашей задаче — 4 900 ₽ разово."
+    />
+    <meta property="og:image" content="https://potanin.online/assets/illus-antigravity-hero.jpg" />
+    <meta property="og:url" content="https://potanin.online/antigravity/" />
+    <meta property="og:site_name" content="Никита Потанин · ИИ-инженер" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Google Antigravity — Pro 2 900 ₽ и AI Ultra 5× 11 000 ₽" />
+    <meta
+      name="twitter:description"
+      content="Gemini 4 и Claude 5.5 в Antigravity на вашем аккаунте. Pro 2 900 ₽/мес., Ultra 5× 11 000 ₽/мес. Настройка с обучением на вашей задаче — 4 900 ₽ разово."
+    />
+    <meta name="twitter:image" content="https://potanin.online/assets/illus-antigravity-hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=20261218agy1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/antigravity/page.css?v=1" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://potanin.online/#nikita",
+            "name": "Никита Потанин",
+            "jobTitle": "ИИ-инженер",
+            "sameAs": ["https://t.me/potanin_ai"]
+          },
+          {
+            "@type": "Service",
+            "@id": "https://potanin.online/antigravity/#pro",
+            "name": "Google AI Pro",
+            "description": "Подписка на месяц с проверкой доступа",
+            "provider": {
+              "@id": "https://potanin.online/#nikita"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 2900,
+              "priceCurrency": "RUB",
+              "url": "https://potanin.online/antigravity/#pricing"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://potanin.online/antigravity/#ultra",
+            "name": "Google AI Ultra 5×",
+            "description": "Подписка на месяц с проверкой доступа",
+            "provider": {
+              "@id": "https://potanin.online/#nikita"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 11000,
+              "priceCurrency": "RUB",
+              "url": "https://potanin.online/antigravity/#pricing"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://potanin.online/antigravity/#setup",
+            "name": "Настройка Antigravity и обучение",
+            "description": "Разовая настройка на Windows или macOS. Подписка оплачивается отдельно.",
+            "provider": {
+              "@id": "https://potanin.online/#nikita"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 4900,
+              "priceCurrency": "RUB",
+              "url": "https://potanin.online/antigravity/#pricing"
+            }
+          }
+        ]
       }
-    },
-    {
-      "@type": "Service",
-      "@id": "https://potanin.online/antigravity/#ultra",
-      "name": "Подключение подписки Google Antigravity AI Ultra (Google AI Ultra)",
-      "provider": {
-        "@id": "https://potanin.online/#nikita"
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Россия"
-      },
-      "description": "Подключение максимального тарифа Google AI Ultra для Google Antigravity: максимальные 5-часовые и недельные квоты, приоритетный доступ к Gemini 4 Neon/Carbon, Claude Opus/Sonnet 5.5 и многоагентным сценариям.",
-      "offers": {
-        "@type": "Offer",
-        "price": "11000",
-        "priceCurrency": "RUB"
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Чем подписка Antigravity выгоднее отдельной оплаты Claude или других чатов?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "На платных тарифах Google AI Pro и AI Ultra в одном рабочем окне доступны и флагманские модели Gemini 4 (Neon, Carbon, Hydrogen), и модели Anthropic Claude (Opus 5.5 и Sonnet 5.5 thinking), а также агентное приложение со встроенным браузером, субагентами, расписаниями и удалённым управлением с телефона."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Чем тариф Pro за 2 900 ₽ отличается от AI Ultra за 11 000 ₽?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Оба платных тарифа открывают Gemini 4 Neon, Carbon, Orchestrator, Claude 5.5 (thinking) и обновление лимитов каждые 5 часов. Google AI Pro (2 900 ₽) подходит для стабильной ежедневной работы на одном рабочем месте, а Google AI Ultra (11 000 ₽) даёт максимальные 5-часовые и недельные квоты для интенсивной разработки и запуска команд субагентов."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Нужна ли дополнительная настройка на компьютере?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Вы можете подключить только подписку на свой аккаунт или заказать полную настройку среды на Windows/macOS за 4 900 ₽: чистая установка, перенос ваших правил в Skills и Rules, подключение MCP-инструментов, договор, чек и 30 дней сервисной гарантии."
-          }
-        }
-      ]
-    }
-  ]
-}
-  </script>
-</head>
-<body>
-  <a href="#main-content" class="skip-link">Перейти к содержимому</a>
-  <div class="ambient-grid" aria-hidden="true"></div>
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Перейти к содержимому</a>
+    <div class="ambient-grid" aria-hidden="true"></div>
 
-  <!-- Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/" class="brand" aria-label="Никита Потанин — на главную">
-        <span class="brand-name">Никита Потанин</span>
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span class="brand-role">ИИ-инженер</span>
-      </a>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand" aria-label="Никита Потанин — на главную">
+          <span class="brand-name">Никита Потанин</span>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-role">ИИ-инженер</span>
+        </a>
 
-      <nav class="nav" id="siteNav" aria-label="Основная навигация">
-        <a href="/">Главная</a>
-        <a href="/antigravity/" class="active" aria-current="page">Antigravity</a>
-        <a href="/legal/">Юристам</a>
-        <a href="/setup/">Настройка ИИ</a>
-        <a href="/services/">Услуги и цены</a>
-        <a href="/process/">Как работаю</a>
-        <a href="/contact/">Контакты</a>
-      </nav>
+        <nav class="nav" id="siteNav" aria-label="Основная навигация">
+          <a href="/">Главная</a>
+          <a href="/antigravity/" class="active" aria-current="page">Antigravity</a>
+          <a href="/legal/">Юристам</a>
+          <a href="/setup/">Настройка ИИ</a>
+          <a href="/services/">Услуги и цены</a>
+          <a href="/process/">Как работаю</a>
+          <a href="/contact/">Контакты</a>
+        </nav>
 
-      <a href="/contact/?service=antigravity-pro" class="btn btn-primary btn-sm header-cta">Подключить Pro</a>
+        <a href="#pricing" class="btn btn-primary btn-sm header-cta">Тарифы</a>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
-        <span></span>
-      </button>
-    </div>
-  </header>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="siteNav"
+        >
+          <span></span>
+        </button>
+      </div>
+    </header>
 
-  <main id="main-content">
-    <!-- 1. Hero -->
-    <section class="page-hero">
-      <div class="container page-hero-grid">
-        <div>
-          <nav class="breadcrumbs" aria-label="Хлебные крошки">
-            <a href="/">Главная</a>
-            <span aria-hidden="true">/</span>
-            <span>Google Antigravity</span>
-          </nav>
+    <main id="main-content">
+      <!-- 1. Hero -->
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <nav class="breadcrumbs" aria-label="Хлебные крошки">
+              <a href="/">Главная</a>
+              <span aria-hidden="true">/</span>
+              <span>Google Antigravity</span>
+            </nav>
 
-          <div class="eyebrow">Агентная платформа Google · Windows, macOS, Linux, Web</div>
-          <h1 class="hero-title">
-            Google Antigravity: <span class="serif-italic">Gemini 4 и Claude 5.5</span> в одном рабочем контуре
-          </h1>
-          <p class="hero-subtitle">
-            Полноценный цифровой напарник на вашем компьютере: сам читает проекты и документы, работает в терминале и встроенном браузере, запускает команду субагентов и присылает готовый результат на проверку.
+            <div class="eyebrow">Настройка на Windows и macOS</div>
+            <h1 class="hero-title">
+              Google Antigravity<br /><span class="serif-italic">Gemini 4 и Claude 5.5</span> в&nbsp;одной подписке
+            </h1>
+            <p class="hero-subtitle">
+              Опишите задачу своими словами. Antigravity сравнит прайсы, проверит договор или внесёт правки на сайт. Я
+              настрою программу на вашем компьютере и покажу, как проверить результат.
+            </p>
+            <div class="hero-price-line">
+              <span>Pro <strong>2 900 ₽/мес.</strong></span
+              ><span>Ultra 5× <strong>11 000 ₽/мес.</strong></span
+              ><span>Настройка с обучением отдельно · <strong>4 900 ₽ разово</strong></span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#pricing">Выбрать тариф ↓</a
+              ><a class="btn btn-ghost" href="#examples">Примеры работы</a>
+            </div>
+          </div>
+          <div class="illus-frame ratio-16-9 is-hero">
+            <img
+              src="/assets/illus-antigravity-hero.webp"
+              onerror="
+                this.onerror = null;
+                this.src = '/assets/illus-antigravity-hero.jpg';
+              "
+              alt="Архитектурная иллюстрация оркестрации агентов Google Antigravity"
+            />
+            <div class="illus-caption">
+              <span>Gemini 4 Neon · Claude 5.5 · Orchestrator</span>
+              <span class="mono">Google Antigravity</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section ag" id="examples">
+        <div class="container">
+          <div class="eyebrow">Примеры работы</div>
+          <h2 class="section-title">Как выглядит <span class="serif-italic">готовый результат</span></h2>
+
+          <div class="ag-demo">
+            <div class="ag-picks" aria-label="Выберите пример">
+              <button type="button" aria-pressed="true" aria-controls="prices">Сравнить прайсы</button>
+              <button type="button" aria-pressed="false" aria-controls="contract">Проверить договор</button>
+              <button type="button" aria-pressed="false" aria-controls="site">Исправить сайт</button>
+            </div>
+            <div id="prices">
+              <h3>«Нужно 50 кресел. У кого дешевле с доставкой?»</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Поставщик</th>
+                    <th>За штуку</th>
+                    <th>Доставка</th>
+                    <th>Итого</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>А</td>
+                    <td>4 800 ₽</td>
+                    <td>18 000 ₽</td>
+                    <td>258 000 ₽</td>
+                  </tr>
+                  <tr>
+                    <td>Б</td>
+                    <td>4 950 ₽</td>
+                    <td>0 ₽</td>
+                    <td>247 500 ₽</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                У Б каждое кресло дороже на 150 ₽, но за счёт бесплатной доставки заказ выйдет на
+                <b>10 500 ₽ дешевле</b>. Перед заказом уточните наличие и срок поставки.
+              </p>
+            </div>
+            <div id="contract">
+              <h3>«Сверь сроки оплаты в договоре и приложении»</h3>
+              <p>Пункт 4.2 договора · в течение 10 рабочих дней после подписания акта.</p>
+              <p>Приложение № 1 · в течение 5 календарных дней после подписания акта.</p>
+              <p>
+                <b>Расхождение в сроке и порядке подсчёта дней.</b> Вопрос для согласования с юристом — какой срок
+                оставить в обоих документах?
+              </p>
+            </div>
+            <div id="site">
+              <h3>«На телефоне кнопка заказа уходит за край. Исправь и проверь»</h3>
+              <p>
+                В форме шириной 320 пикселей кнопка занимала 400. Агент ограничил её шириной формы и повторно открыл
+                страницу в браузере.
+              </p>
+              <div class="ag-code">− width: 400px;<br /><b>+ width: min(400px, 100%);</b></div>
+              <p>
+                Теперь кнопка помещается целиком. Перед публикацией проверьте снимок экрана и убедитесь, что кнопка
+                открывает форму.
+              </p>
+            </div>
+          </div>
+          <p class="ag-note">
+            Учебные примеры на вымышленных данных.
+            <button type="button" id="watch-demo" hidden>▶ Смотреть демонстрацию</button>
+            <a href="https://www.youtube.com/watch?v=bSp-foRDH5M" target="_blank" rel="noopener"
+              >Видео Google об Antigravity на YouTube ↗</a
+            >
           </p>
-
-          <p class="hero-price-line">
-            Подписка Pro — <strong class="mono">2 900 ₽</strong> · AI Ultra — <strong class="mono">11 000 ₽</strong> · подключение и настройка под ключ
+        </div>
+      </section>
+      <section class="section ag" id="pricing">
+        <div class="container">
+          <div class="eyebrow">Стоимость подключения</div>
+          <h2 class="section-title">Сколько вы заплатите <span class="serif-italic">за первый месяц</span></h2>
+          <div class="ag-grid">
+            <article id="pro">
+              <small>Самостоятельный старт</small>
+              <h3>Google AI Pro</h3>
+              <strong>2 900 ₽</strong><span>в месяц</span>
+              <p>
+                Подключу подписку на ваш Google-аккаунт. Вместе проверим доступ к Gemini и Claude. Установку и настройку
+                вы берёте на себя.
+              </p>
+              <a class="btn btn-ghost" href="/contact/?service=antigravity-pro">Подключить Pro →</a>
+            </article>
+            <article id="turnkey">
+              <small>С настройкой и обучением</small>
+              <h3>Pro под ключ</h3>
+              <strong>7 800 ₽</strong><span>за первый месяц</span>
+              <p>
+                Подписка Pro за 2 900 ₽ и разовая настройка за 4 900 ₽. Вместе решим вашу первую задачу. Дальше — 2 900
+                ₽ в месяц.
+              </p>
+              <a class="btn btn-primary" href="/contact/?service=antigravity-turnkey">Начать с Никитой →</a>
+            </article>
+            <article id="ultra">
+              <small>Для интенсивной работы</small>
+              <h3>Google AI Ultra 5×</h3>
+              <strong>11 000 ₽</strong><span>в месяц</span>
+              <p>
+                Подключение и проверка доступа. Базовая квота в пять раз выше, чем у Pro. Подойдёт, если вы регулярно
+                исчерпываете лимиты Pro.
+              </p>
+              <a class="btn btn-ghost" href="/contact/?service=antigravity-ultra">Подключить Ultra 5× →</a>
+            </article>
+          </div>
+          <p class="ag-note">
+            Ultra 5× с настройкой — <b>15 900 ₽ за первый месяц</b>, затем 11 000 ₽ в месяц.
+            <a class="btn btn-ghost" href="/contact/?service=antigravity-ultra-setup">Выбрать с настройкой →</a>
           </p>
-
+          <p class="ag-note">
+            Если подписка уже есть, можно заказать
+            <a href="/contact/?service=antigravity-setup" class="btn btn-ghost btn-sm">только настройку за 4 900 ₽</a>.
+          </p>
+        </div>
+      </section>
+      <section class="section ag" id="setup">
+        <div class="container">
+          <div class="eyebrow">Лично на вашем компьютере</div>
+          <h2 class="section-title">Что входит в <span class="serif-italic">4 900 ₽</span></h2>
+          <div class="ag-grid">
+            <article>
+              <small>01 / Подготовка</small>
+              <h3>Выбираем задачу</h3>
+              <p>
+                Обсудим, с чем вы работаете. Подготовим копии файлов без личных данных. До оплаты согласуем объём работы
+                и оформим договор.
+              </p>
+            </article>
+            <article>
+              <small>02 / Настройка</small>
+              <h3>Ограничиваем доступ</h3>
+              <p>
+                Подключусь удалённо при вас. Установлю Antigravity, настрою рабочую папку, правила и подтверждение
+                команд. В аккаунт вы войдёте сами.
+              </p>
+            </article>
+            <article>
+              <small>03 / Практика</small>
+              <h3>Вы повторяете сами</h3>
+              <p>
+                Покажу, как дать задание, проверить источники и принять или отклонить правки. Вы повторите шаги на своём
+                примере. Оставлю памятку и выдам чек.
+              </p>
+            </article>
+          </div>
+          <p class="ag-note">
+            Базовая настройка обычно занимает 30–40 минут. Время на обучение зависит от задачи. В течение 30 дней
+            бесплатно перенастрою среду при соблюдении памятки. <a href="/setup/">Условия настройки →</a>
+          </p>
+        </div>
+      </section>
+      <section class="section ag">
+        <div class="container ag-person">
+          <img loading="lazy" src="/assets/nikita-editorial.webp" width="864" height="1152" alt="Никита Потанин" />
+          <div>
+            <div class="eyebrow">Частный ИИ-инженер · Санкт-Петербург</div>
+            <h2 class="section-title">Никита Потанин</h2>
+            <p>
+              Я разрабатываю инструменты для работы с документами, заявками и прайсами. В
+              <a href="/legal/">«АСТРЕЕ»</a> юрист может сверить выводы с материалами дела. В
+              <a href="/#demo">демонстрации расчёта заявки</a> менеджер проверяет позиции перед отправкой предложения.
+            </p>
+            <p>
+              На обучении разберём и вашу задачу. Например, как попросить ИИ указать источник каждой цены, чтобы вы
+              могли быстро проверить расчёт.
+            </p>
+            <a class="btn btn-primary" href="https://t.me/potanin_ai">Обсудить задачу в Telegram ↗</a>
+          </div>
+        </div>
+      </section>
+      <section class="section ag" id="features">
+        <div class="container">
+          <div class="eyebrow">Возможности Antigravity</div>
+          <h2 class="section-title">Что ещё можно <span class="serif-italic">поручить ИИ</span></h2>
+          <div class="ag-grid">
+            <article>
+              <small>Browser Use</small>
+              <h3>Проверить сайт</h3>
+              <p>Агент проходит путь от каталога до формы заказа, отмечает ошибки и прикладывает снимки экрана.</p>
+            </article>
+            <article>
+              <small>/swarm · /teamwork</small>
+              <h3>Разделить большую задачу</h3>
+              <p>Один агент собирает сведения из файлов, другой сравнивает цифры, третий проверяет итоговую таблицу.</p>
+            </article>
+            <article>
+              <small>Remote Control</small>
+              <h3>Продолжить с телефона</h3>
+              <p>
+                В браузере на телефоне можно посмотреть результат и уточнить задание. Для работы с локальными файлами
+                оставьте компьютер включённым.
+              </p>
+            </article>
+            <article>
+              <small>Skills · Rules · MCP</small>
+              <h3>Применить ваш шаблон</h3>
+              <p>
+                Сохраните структуру отчёта и правила оформления. Через MCP можно подключить дополнительные источники
+                данных.
+              </p>
+            </article>
+            <article>
+              <small>/schedule · Gemini Live</small>
+              <h3>Повторять по расписанию</h3>
+              <p>
+                Задайте регулярную проверку новых файлов или подготовку еженедельной сводки. Задания можно обсуждать
+                голосом.
+              </p>
+            </article>
+            <article>
+              <small>Permissions · Diff</small>
+              <h3>Проверить изменения</h3>
+              <p>
+                Сравните версии файла и решите, какие правки принять. Для важных действий настройте запрос
+                подтверждения.
+              </p>
+            </article>
+          </div>
+          <div id="models">
+            <h3>Как выбрать модель</h3>
+            <p>
+              Для разбора большого проекта попробуйте Gemini 4 Neon с контекстом до 512 тысяч токенов и режимом Extra.
+              Для черновиков и правок доступны Claude Sonnet 5.5 и Opus 5.5. В режиме Orchestrator одна модель планирует
+              работу, а другая, например Gemini 4 Hydrogen, выполняет отдельные шаги.
+            </p>
+            <p>
+              Для документов удобно настольное приложение. Для кода есть редактор с подсказками Tab, терминальный клиент
+              и расширения. <a href="https://antigravity.google/docs/models/">Модели в документации Google ↗</a>
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section ag" id="faq">
+        <div class="container">
+          <div class="eyebrow">Вопросы и ответы</div>
+          <h2 class="section-title">Перед подключением</h2>
+          <details>
+            <summary>Можно ли начать без навыков программирования?</summary>
+            <p>
+              Да. Чтобы сравнить прайсы или подготовить письмо, достаточно описать задачу и указать папку. Я покажу, как
+              ограничить доступ к файлам и проверить ответ.
+            </p>
+          </details>
+          <details>
+            <summary>Подойдёт ли мой аккаунт и нужен ли пароль?</summary>
+            <p>
+              До оплаты проверим, можно ли подключить выбранный тариф на ваш Google-аккаунт. Пароли и коды подтверждения
+              вводите сами. Не отправляйте их в переписку.
+            </p>
+          </details>
+          <details>
+            <summary>Как проходит подключение и сколько времени заложить?</summary>
+            <p>
+              Напишите, какая у вас система и есть ли подписка. Согласуем время и способ оплаты. После подключения
+              проверим тариф и доступ к моделям. На базовую настройку Windows или macOS ориентируйтесь на 30–40 минут.
+              Для Linux и веб-версии заранее обсудим формат помощи.
+            </p>
+          </details>
+          <details>
+            <summary>Что входит в 2 900 ₽ и как продлевать Pro?</summary>
+            <p>
+              Это месяц Google AI Pro с подключением и проверкой доступа. Порядок продления, дату следующей оплаты и
+              необходимость повторного обращения согласуем до покупки. Если нужна установка и обучение, они оплачиваются
+              один раз — 4 900 ₽.
+            </p>
+          </details>
+          <details>
+            <summary>Получаю ли я отдельную подписку Claude Pro?</summary>
+            <p>
+              Нет. В платных Pro и Ultra 5× можно выбирать модели Google и Anthropic в одном проекте Antigravity.
+              Отдельная подписка на claude.ai и самостоятельный доступ к Claude Code в стоимость не входят.
+            </p>
+          </details>
+          <details>
+            <summary>Чем платный Pro отличается от пробного?</summary>
+            <p>
+              В стандартной пробной версии набор моделей и квоты могут быть меньше. Если вам нужен Claude, перед
+              покупкой проверим, какие модели уже доступны в вашем аккаунте.
+            </p>
+          </details>
+          <details>
+            <summary>Что будет, если закончится квота?</summary>
+            <p>
+              На платных тарифах есть пятичасовые и недельные лимиты. Когда исчерпана недельная квота, через пять часов
+              доступ к модели может не восстановиться. Остаток и сроки обновления смотрите в /usage.
+              <a href="https://antigravity.google/docs/plans/">Условия Google ↗</a>
+            </p>
+          </details>
+          <details>
+            <summary>Что означает Ultra 5×?</summary>
+            <p>
+              В этом предложении базовая квота в Antigravity в пять раз выше, чем на Pro. Расход зависит от модели и
+              сложности задания. Это не гарантия пятикратного числа запросов.
+              <a href="https://support.google.com/accounts/answer/16286513">Варианты Ultra у Google ↗</a>
+            </p>
+          </details>
+          <details>
+            <summary>Может ли агент удалить файлы?</summary>
+            <p>
+              Да, если разрешить такие действия. Начинаем с копий в отдельной папке и настраиваем подтверждение команд.
+              Изоляция терминала по умолчанию выключена. На macOS и Linux её можно включить дополнительно.
+              <a href="https://antigravity.google/docs/settings/">Настройки Google ↗</a>
+            </p>
+          </details>
+          <details>
+            <summary>Можно ли работать с конфиденциальными документами?</summary>
+            <p>
+              Модели обрабатывают данные в облаке. До начала работы проверьте правила вашей организации. Для
+              демонстрации используем вымышленные или обезличенные данные. Не присылайте материалы клиентов в заявку.
+            </p>
+          </details>
+          <details>
+            <summary>Что покрывает гарантия и куда писать, если пропал доступ?</summary>
+            <p>
+              Напишите мне в Telegram или MAX и опишите ошибку без паролей и личных данных. Если сбились настройки, в
+              течение 30 дней после настройки бесплатно восстановлю их при соблюдении инструкции. Гарантия не
+              распространяется на решения Google, сбои сервиса и изменение квот.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="section ag" id="start">
+        <div class="container">
+          <div class="eyebrow">Связаться со мной</div>
+          <h2 class="section-title">Какую задачу вы хотите упростить?</h2>
+          <p>
+            Напишите, чем вы занимаетесь и какая система стоит на компьютере. Подскажу, хватит ли Pro и нужна ли
+            настройка. Файлы клиентов присылать не нужно.
+          </p>
           <div class="hero-actions">
-            <a href="#pricing" class="btn btn-primary">Выбрать тариф ↓</a>
-            <a href="#features" class="btn btn-ghost">Смотреть возможности</a>
+            <a class="btn btn-primary" href="https://t.me/potanin_ai">Написать в Telegram ↗</a
+            ><a
+              class="btn btn-ghost"
+              href="https://max.ru/u/f9LHodD0cOLuT9rNGoTNhNN-uaWO8J7-sayhrx4tjIe-8b6UZPeOKhPGd38"
+              >Написать в MAX ↗</a
+            ><a class="btn btn-ghost" href="/contact/?service=antigravity-help">Оставить заявку</a>
           </div>
         </div>
-
-        <div class="illus-frame ratio-16-9 is-hero">
-          <img
-            src="/assets/illus-antigravity-hero.webp"
-            onerror="this.onerror=null;this.src='/assets/illus-antigravity-hero.jpg';"
-            alt="Архитектурная иллюстрация оркестрации агентов Google Antigravity"
-          />
-          <div class="illus-caption">
-            <span>Gemini 4 Neon · Claude 5.5 · Orchestrator</span>
-            <span class="mono">Pro 2 900 ₽ · Ultra 11 000 ₽</span>
-          </div>
-        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 Никита Потанин · Частный ИИ-инженер · Санкт-Петербург</div>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="/">Главная</a>
+          <a href="/antigravity/">Antigravity</a>
+          <a href="/legal/">Юристам</a>
+          <a href="/setup/">Настройка ИИ</a>
+          <a href="/services/">Услуги и цены</a>
+          <a href="/process/">Как работаю</a>
+          <a href="/contact/">Контакты</a>
+        </nav>
       </div>
-    </section>
+    </footer>
 
-    <!-- 2. Models & Orchestrator USP -->
-    <section class="section" id="models">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">Главное преимущество · Модели в одной подписке</div>
-            <h2 class="section-title">
-              Два флагманских семейства <span class="serif-italic">без лишних оплат</span>
-            </h2>
-          </div>
-          <p class="section-lead">
-            Платные тарифы Pro и AI Ultra открывают сразу линейку Gemini 4, модели Anthropic Claude и интеллектуальный режим Orchestrator — переключайтесь между ними прямо внутри одного диалога.
-          </p>
-        </div>
-
-        <div class="engine-chips-grid reveal">
-          <article class="engine-card">
-            <div class="service-index">01 / GEMINI 4 NEON</div>
-            <h3>Флагман рассуждения</h3>
-            <p>Контекст до 512K токенов и четыре уровня глубины мысли — вплоть до режима <strong>Extra</strong> для сложной архитектуры, аудита и аналитики.</p>
-          </article>
-          <article class="engine-card">
-            <div class="service-index">02 / CLAUDE 5.5</div>
-            <h3>Opus 5.5 и Sonnet 5.5</h3>
-            <p>Модели Anthropic (с режимом thinking) уже включены в платные тарифы Pro и AI Ultra — отдельные аккаунты и доплаты не нужны.</p>
-          </article>
-          <article class="engine-card">
-            <div class="service-index">03 / ORCHESTRATOR</div>
-            <h3>Архитектор + Исполнитель</h3>
-            <p>Старшая модель строит план и проверяет итог, а быстрая (<strong>Gemini 4 Hydrogen</strong>) выполняет правки — быстрее и экономнее по квоте.</p>
-          </article>
-          <article class="engine-card">
-            <div class="service-index">04 / БЕЗЛИМИТНЫЙ TAB</div>
-            <h3>Подсказки в редакторе</h3>
-            <p>Автодополнение кода, <strong>Tab to Jump</strong> и автоимпорт работают без расхода основной квоты на диалоги с агентом.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Killer Features ("Плюшки") -->
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">Возможности платформы</div>
-            <h2 class="section-title">
-              Шесть функций, за которые <span class="serif-italic">ценят Antigravity</span>
-            </h2>
-          </div>
-          <p class="section-lead">
-            Инструмент сразу создавался для автономной работы с реальными проектами, сайтами, файлами и бизнес-рутиной — без бесконечного копирования текста туда-сюда.
-          </p>
-        </div>
-
-        <div class="legal-grid reveal">
-          <article class="legal-card">
-            <div class="legal-card-top">
-              <span class="service-index">01 / ВСТРОЕННЫЙ БРАУЗЕР</span>
-              <span class="service-badge">Browser Use</span>
-            </div>
-            <h3 class="legal-card-title">Сам открывает сайты, тестирует формы и делает скриншоты</h3>
-            <p class="legal-card-desc">
-              В боковой панели Antigravity App встроен живой браузер (а в CLI и IDE подключается ваш Chrome). Агент сам переходит по страницам, нажимает кнопки, проверяет мобильную вёрстку, читает ошибки консоли и ставит работу на паузу, когда нужно войти в аккаунт или подтвердить оплату.
-            </p>
-          </article>
-
-          <article class="legal-card">
-            <div class="legal-card-top">
-              <span class="service-index">02 / КОМАНДА АГЕНТОВ</span>
-              <span class="service-badge">/swarm · /teamwork</span>
-            </div>
-            <h3 class="legal-card-title">Параллельные субагенты с общим контролем результата</h3>
-            <p class="legal-card-desc">
-              Крупную задачу можно разделить на несколько агентов: один изучает документы или код, второй правит файлы, третий проверяет качество. Каждый работает в изолированном контексте, а вы видите общую сводку прогресса и итоговый отчёт на отдельной панели.
-            </p>
-          </article>
-
-          <article class="legal-card">
-            <div class="legal-card-top">
-              <span class="service-index">03 / С ТЕЛЕФОНА И В ОБЛАКЕ</span>
-              <span class="service-badge">Remote Control · Cloud</span>
-            </div>
-            <h3 class="legal-card-title">Управляйте задачами на своём ПК из любого браузера</h3>
-            <p class="legal-card-desc">
-              Функция <strong>Remote Control</strong> позволяет запустить работу дома или в офисе, а с телефона проверять артефакты, отвечать на запросы и ставить новые задачи. Для проектов в GitHub доступны и облачные <strong>Remote Agents</strong> — они работают в изоляции, даже если ноутбук закрыт.
-            </p>
-          </article>
-
-          <article class="legal-card">
-            <div class="legal-card-top">
-              <span class="service-index">04 / СВОЯ БАЗА НАВЫКОВ</span>
-              <span class="service-badge">Skills · Rules · MCP</span>
-            </div>
-            <h3 class="legal-card-title">Учится вашим правилам и подключается к сервисам</h3>
-            <p class="legal-card-desc">
-              Стандарты документов, шаблоны КП, юридические чек-листы или стиль кода оформляются в <strong>Skills</strong> и <strong>Rules</strong> — агент применяет их сам. Команда <strong>/learn</strong> сохраняет ваши правки на будущее, а каталог <strong>MCP</strong> и <strong>Marketplace</strong> подключает Google Диск, Таблицы, Figma, Notion и мини-приложения прямо в чат.
-            </p>
-          </article>
-
-          <article class="legal-card">
-            <div class="legal-card-top">
-              <span class="service-index">05 / РАСПИСАНИЕ И ГОЛОС</span>
-              <span class="service-badge">/schedule · Gemini Live</span>
-            </div>
-            <h3 class="legal-card-title">Фоновые задачи по таймеру, голос и интерактивные виджеты</h3>
-            <p class="legal-card-desc">
-              Настраивайте разовые таймеры или регулярные проверки по расписанию (<strong>/schedule</strong>, <strong>/automation</strong>), ставьте длинные цели до проверки результата (<strong>/goal</strong>), ставьте задачи голосом через <strong>Gemini Live</strong> и получайте наглядные HTML-схемы и графики (<strong>Generative UI</strong>).
-            </p>
-          </article>
-
-          <article class="legal-card">
-            <div class="legal-card-top">
-              <span class="service-index">06 / БЕЗОПАСНОСТЬ И DIFF</span>
-              <span class="service-badge">Sandbox · Artifacts</span>
-            </div>
-            <h3 class="legal-card-title">Контроль прав, песочница терминала и наглядный разбор правок</h3>
-            <p class="legal-card-desc">
-              Перед началом работ агент готовит план (<strong>Implementation Plan</strong>), shell-команды выполняются в изолированной песочнице (<strong>Terminal Sandbox</strong>), а все изменения показываются в виде удобного <strong>diff</strong> с комментариями. Вы разрешаете или запрещаете доступ к папкам, командам и сайтам правилами <em>Allow / Ask / Deny</em>.
-            </p>
-          </article>
-        </div>
-
-        <div class="cross-funnel-bar reveal">
-          <div>
-            <div class="cross-funnel-k">Все поверхности под ваш стиль работы</div>
-            <p>Работайте там, где привычнее: отдельное десктопное приложение <strong>Antigravity App</strong>, собственный редактор <strong>Antigravity IDE</strong>, терминальный клиент <strong>CLI (agy)</strong>, веб-доступ или официальные плагины для <strong>VS Code, JetBrains, Xcode, Android Studio и Zed</strong>.</p>
-          </div>
-          <a href="#pricing" class="btn btn-primary btn-sm">Смотреть тарифы ↓</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Subscription Pricing: Pro & AI Ultra -->
-    <section class="section" id="pricing">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">Тарифы и подключение</div>
-            <h2 class="section-title">
-              Выберите подходящую <span class="serif-italic">подписку Antigravity</span>
-            </h2>
-          </div>
-          <p class="section-lead">
-            Оба платных тарифа открывают топовые модели, режим Orchestrator и обновление квот каждые 5 часов. Разница — в запасе лимитов под объём ваших задач.
-          </p>
-        </div>
-
-        <div class="legal-offers-grid reveal">
-          <article class="service-card legal-offer-card is-featured">
-            <div>
-              <div class="service-top">
-                <span class="service-index">ТАРИФ 01 / ДЛЯ ЕЖЕДНЕВНОЙ РАБОТЫ</span>
-                <span class="service-badge">Оптимальный старт</span>
-              </div>
-              <h3 class="service-title">Подписка Google AI Pro</h3>
-              <p class="service-desc">
-                Сбалансированный рабочий тариф для разработчика, предпринимателя, аналитика или юриста: стабильные квоты и доступ ко всем флагманским моделям.
-              </p>
-              <ul class="service-list">
-                <li><strong>Высокая квота с обновлением каждые 5 часов</strong> + повышенный недельный лимит</li>
-                <li><strong>Gemini 4 Neon</strong> (до 512K контекста и режим <code>Extra</code>), <strong>Gemini 4 Carbon</strong> и <strong>Gemini 4 Hydrogen</strong></li>
-                <li><strong>Claude Opus 5.5 (thinking)</strong> и <strong>Claude Sonnet 5.5 (thinking)</strong> внутри этой же подписки</li>
-                <li>Режим <strong>Orchestrator</strong>, встроенный браузер, безлимитный Tab, Skills, MCP и Remote Control</li>
-              </ul>
-            </div>
-            <div class="service-foot legal-offer-foot">
-              <div>
-                <div class="service-price">2 900 ₽ <span style="font-size: 15px; color: var(--text-muted); font-weight: 400;">/ мес</span></div>
-                <div class="service-price-note">подписка Pro на ваш аккаунт · проверка доступа</div>
-              </div>
-              <a class="btn btn-primary" href="/contact/?service=antigravity-pro">
-                Подключить Pro →
-              </a>
-            </div>
-          </article>
-
-          <article class="service-card legal-offer-card">
-            <div>
-              <div class="service-top">
-                <span class="service-index">ТАРИФ 02 / МАКСИМАЛЬНЫЕ ЛИМИТЫ</span>
-                <span class="service-badge">Pro-разработка и агенты</span>
-              </div>
-              <h3 class="service-title">Подписка Google AI Ultra</h3>
-              <p class="service-desc">
-                Максимальная мощность платформы для больших проектов, многопоточных роев агентов (<code>/swarm</code>, <code>/teamwork</code>) и тяжёлых задач без оглядки на потолок.
-              </p>
-              <ul class="service-list">
-                <li><strong>Максимальная 5-часовая квота</strong> и самый высокий недельный лимит на платформе</li>
-                <li>Приоритетный доступ ко всем моделям <strong>Gemini 4</strong> и <strong>Claude 5.5 (thinking)</strong> при высокой нагрузке</li>
-                <li>Свободный запас на длинные цепочки <strong>Orchestrator</strong>, <strong>/goal</strong> и глубокое рассуждение <code>Extra</code></li>
-                <li>Полный доступ ко всем поверхностям: Desktop App, IDE, CLI, расширения, Remote Agents и браузер</li>
-              </ul>
-            </div>
-            <div class="service-foot legal-offer-foot">
-              <div>
-                <div class="service-price">11 000 ₽ <span style="font-size: 15px; color: var(--text-muted); font-weight: 400;">/ мес</span></div>
-                <div class="service-price-note">подписка AI Ultra · максимум квот</div>
-              </div>
-              <a class="btn btn-ghost" href="/contact/?service=antigravity-ultra">
-                Подключить AI Ultra →
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="cross-funnel-bar reveal" style="margin-top: 24px;">
-          <div>
-            <div class="cross-funnel-k">Нужен запуск под ключ с обучением и переносом процессов?</div>
-            <p>Помогу не только с подпиской: настрою чистую среду на Windows или macOS с минимальным риском ограничений, перенесу ваши шаблоны и инструкции в <strong>Skills / Rules</strong> и подключу нужные <strong>MCP-инструменты</strong>. Разовая настройка среды — <strong>4 900 ₽</strong> (по договору с чеком и 30 днями гарантии).</p>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a href="/setup/" class="btn btn-ghost btn-sm">Подробнее о настройке (4 900 ₽)</a>
-            <a href="/contact/?service=antigravity-turnkey" class="btn btn-primary btn-sm">Подключить под ключ →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Who benefits + FAQ -->
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">Кому подходит и частые вопросы</div>
-            <h2 class="section-title">
-              Практическая польза и <span class="serif-italic">ответы перед стартом</span>
-            </h2>
-          </div>
-          <p class="section-lead">
-            Ниже — три частых сценария применения и ответы на основные вопросы по тарифам и запуску.
-          </p>
-        </div>
-
-        <div class="pillars-grid reveal">
-          <div class="pillar-card">
-            <div class="fact-k">Разработка и сайты</div>
-            <h3 class="pillar-title">От идеи до проверенного релиза</h3>
-            <p>Пишет и правит код, запускает тесты, сам открывает сайт во встроенном браузере и прикладывает скриншот результата с <code>diff</code>.</p>
-          </div>
-          <div class="pillar-card">
-            <div class="fact-k">Бизнес и аналитика</div>
-            <h3 class="pillar-title">Таблицы, отчёты и автоматизация</h3>
-            <p>Разбирает массивы файлов, сводит прайсы и заявки, строит интерактивные графики прямо в чате и готовит расписания проверок.</p>
-          </div>
-          <div class="pillar-card">
-            <div class="fact-k">Юридическая практика</div>
-            <h3 class="pillar-title">Связка с ПО «АСТРЕЯ»</h3>
-            <p>Отлично работает как основной нейродвижок для <a href="/legal/" style="color: var(--accent); text-decoration: underline;">АСТРЕИ</a>: глубокое чтение томов на Gemini 4 Neon и выверенные формулировки на Claude 5.5.</p>
-          </div>
-        </div>
-
-        <div class="faq-list reveal" style="margin-top: 32px;">
-          <div class="faq-item open">
-            <button class="faq-q" type="button" aria-expanded="true">
-              <span>Чем Antigravity выгоднее обычной подписки ChatGPT или Claude?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              <div class="faq-a-inner">
-                В обычном веб-чате вы работаете с одной моделью и вручную копируете файлы туда и обратно. В Antigravity по одной подписке доступны и модели Google (Gemini 4 Neon, Carbon, Hydrogen), и модели Anthropic (Claude Opus 5.5 и Sonnet 5.5), а сам агент работает напрямую с вашими папками, терминалом, встроенным браузером, субагентами и расписаниями.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-q" type="button" aria-expanded="false">
-              <span>Чем платный Pro за 2 900 ₽ отличается от бесплатного или триального доступа?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              <div class="faq-a-inner">
-                На бесплатном тарифе и стандартном триале доступны только базовые лимиты с обновлением раз в неделю, а главная модель — Gemini 4 Hydrogen. Платный Google AI Pro открывает Gemini 4 Neon (512K контекст), Gemini 4 Carbon, Claude Opus/Sonnet 5.5, режим Orchestrator и обновление квот каждые 5 часов.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-q" type="button" aria-expanded="false">
-              <span>Когда стоит брать AI Ultra за 11 000 ₽ вместо Pro за 2 900 ₽?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              <div class="faq-a-inner">
-                AI Ultra нужен при высокой ежедневной нагрузке: когда вы много работаете на Gemini 4 Neon (High/Extra) и Claude Opus 5.5, регулярно запускаете команды субагентов (<code>/swarm</code>, <code>/teamwork</code>) или длинные автономные задачи на больших репозиториях и не хотите упираться в 5-часовой или недельный потолок.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-q" type="button" aria-expanded="false">
-              <span>Что нужно для подключения и на какой ОС всё работает?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              <div class="faq-a-inner">
-                Antigravity работает на Windows, macOS, Linux, а также через веб-интерфейс и Remote Control с телефона. Основные вычисления идут в облаке, поэтому сверхмощный компьютер не требуется. Напишите в Telegram или MAX — подскажу оптимальный вариант под вашу систему и задачи.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="cta-banner reveal" style="margin-top: 44px;">
-          <div>
-            <div class="eyebrow">Быстрый старт</div>
-            <h2 class="cta-banner-title">Подключим Pro или AI Ultra и настроим под ваши задачи</h2>
-            <p class="cta-banner-sub">Оставьте заявку или напишите напрямую в Telegram / MAX — помогу выбрать тариф без переплаты и запустить Antigravity в работу.</p>
-          </div>
-          <div class="cta-banner-actions">
-            <a href="/contact/?service=antigravity-pro" class="btn btn-primary">Подключить Pro (2 900 ₽) →</a>
-            <a href="/contact/?service=antigravity-ultra" class="btn btn-ghost">Подключить AI Ultra (11 000 ₽)</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>© 2026 Никита Потанин · Частный ИИ-инженер · Санкт-Петербург</div>
-      <nav class="footer-nav" aria-label="Навигация в подвале">
-        <a href="/">Главная</a>
-        <a href="/antigravity/">Antigravity</a>
-        <a href="/legal/">Юристам</a>
-        <a href="/setup/">Настройка ИИ</a>
-        <a href="/services/">Услуги и цены</a>
-        <a href="/process/">Как работаю</a>
-        <a href="/contact/">Контакты</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script src="/app.js?v=20261218agy1"></script>
-</body>
+    <script src="/app.js?v=20261218agy2"></script>
+    <script src="/antigravity/examples.js?v=1"></script>
+  </body>
 </html>
