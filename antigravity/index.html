@@ -34,7 +34,7 @@
     />
     <link rel="stylesheet" href="/styles.css?v=20261218agy1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/antigravity/page.css?v=2" />
+    <link rel="stylesheet" href="/antigravity/page.css?v=3" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -182,17 +182,28 @@
         <div class="container ag-screen">
           <div>
             <div class="eyebrow">Приложение для компьютера</div>
-            <h2 class="section-title">Знакомый <span class="serif-italic">интерфейс чата</span></h2>
-            <p>
-              Если вы работали в Claude, освоиться будет легко. Внизу окна — поле сообщения. Рядом можно выбрать модель
-              и через «+» добавить файл или целую папку.
-            </p>
-            <p>
-              У каждого проекта своя история чатов. На боковой панели можно открыть файлы и посмотреть план работы
-              агента.
-            </p>
+            <h2 class="section-title">Как устроен <span class="serif-italic">Antigravity</span></h2>
+            <div class="ag-switch" role="group" aria-label="Интерфейс Antigravity" hidden>
+              <button type="button" aria-pressed="true" aria-controls="ag-chat">Чат</button>
+              <button type="button" aria-pressed="false" aria-controls="ag-plan">План</button>
+              <button type="button" aria-pressed="false" aria-controls="ag-browser">Браузер</button>
+            </div>
+            <div aria-live="polite">
+              <p id="ag-chat-copy">
+                Если вы пользовались Claude, окно чата покажется знакомым. Введите запрос, выберите модель и нажмите
+                «+», чтобы добавить файл или папку.
+              </p>
+              <p id="ag-plan-copy" hidden>
+                План открывается рядом с чатом. Можно прочитать предложенные шаги, оставить комментарии и согласовать их
+                с агентом до начала работы.
+              </p>
+              <p id="ag-browser-copy" hidden>
+                Встроенный браузер открывается рядом с перепиской. Вы видите, по каким страницам переходит агент, и
+                можете уточнить задание прямо в чате.
+              </p>
+            </div>
           </div>
-          <figure>
+          <figure id="ag-chat">
             <div class="ag-player">
               <video
                 controls
@@ -211,6 +222,34 @@
             </div>
             <figcaption>
               <a href="/antigravity/desktop.mp4" target="_blank" rel="noopener">Открыть видео в новой вкладке ↗</a>
+            </figcaption>
+          </figure>
+          <figure id="ag-plan" hidden>
+            <a href="/antigravity/plan.png" target="_blank" rel="noopener"
+              ><img
+                src="/antigravity/plan.png"
+                alt="Переписка с агентом и план работы в соседней панели Antigravity"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              <a href="/antigravity/plan.png" target="_blank" rel="noopener">Увеличить снимок ↗</a> ·
+              <a href="https://antigravity.google/docs/overview/" target="_blank" rel="noopener"
+                >Google Antigravity ↗</a
+              >
+            </figcaption>
+          </figure>
+          <figure id="ag-browser" hidden>
+            <a href="/antigravity/browser.png" target="_blank" rel="noopener"
+              ><img
+                src="/antigravity/browser.png"
+                alt="Чат Antigravity и открытая справа страница встроенного браузера"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              <a href="/antigravity/browser.png" target="_blank" rel="noopener">Увеличить снимок ↗</a> ·
+              <a href="https://antigravity.google/docs/overview/" target="_blank" rel="noopener"
+                >Google Antigravity ↗</a
+              >
             </figcaption>
           </figure>
         </div>
@@ -281,12 +320,12 @@
           </div>
           <aside id="card">
             <small>По желанию · отдельно от подписки</small>
-            <h3>Карта для самостоятельной оплаты</h3>
+            <h3>Карта на ваше имя</h3>
             <p>
-              Помогу оформить карту на ваше имя. Она останется у вас для продления подписок и оплаты других сервисов,
-              которые её принимают.
+              При подключении помогу оформить карту. Она останется у вас, чтобы вы могли самостоятельно продлевать
+              подписки и оплачивать другие сервисы, которые её принимают.
             </p>
-            <p><b>2 900 ₽ разово</b> — комиссия банка за выпуск. За помощь в оформлении я денег не беру.</p>
+            <p>Разовая комиссия банка за выпуск карты — <b>2 900 ₽</b>.</p>
           </aside>
         </div>
       </section>
@@ -337,9 +376,9 @@
             <div class="eyebrow">Частный ИИ-инженер · Санкт-Петербург</div>
             <h2 class="section-title">Никита Потанин</h2>
             <p>
-              Я сам работаю в Antigravity и лично провожу настройку. Если вы переходите из другого приложения, начнём с
-              привычных вам функций. Покажу, где найти нужные инструменты и как сохранить свои инструкции для следующих
-              диалогов.
+              Помогаю подобрать ИИ-инструменты под ваш рабочий процесс. Если вы переходите из другого приложения, начнём
+              с привычных вам действий. Покажу, как организовать проекты в Antigravity и сохранить инструкции, чтобы не
+              повторять их в каждом чате.
             </p>
             <a class="btn btn-primary" href="https://t.me/potanin_ai">Написать в Telegram ↗</a>
           </div>
@@ -468,6 +507,21 @@
     <script>
       const clip = document.querySelector(".ag-player video");
       const playButton = document.querySelector(".ag-play");
+      const switcher = document.querySelector(".ag-switch");
+      const choices = switcher.querySelectorAll("button");
+      switcher.hidden = false;
+      for (const choice of choices) {
+        choice.addEventListener("click", () => {
+          if (choice.getAttribute("aria-pressed") === "true") return;
+          clip.pause();
+          for (const item of choices) {
+            const id = item.getAttribute("aria-controls");
+            item.setAttribute("aria-pressed", String(item === choice));
+            document.getElementById(id).hidden = item !== choice;
+            document.getElementById(id + "-copy").hidden = item !== choice;
+          }
+        });
+      }
       playButton.hidden = false;
       playButton.addEventListener("click", () =>
         clip.play().catch(() => {

@@ -233,3 +233,49 @@ details p,
 .ag-play:hover {
   background: var(--accent-hover);
 }
+.ag-switch:not([hidden]) {
+  display: inline-flex;
+  padding: 4px;
+  background: #101115;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+}
+.ag-switch button {
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 0 clamp(12px, 1.4vw, 20px);
+}
+.ag-switch button:hover {
+  color: var(--text);
+}
+.ag-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #141310;
+}
+.ag-screen figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  cursor: zoom-in;
+}
+.ag-screen figure img,
+.ag-screen video {
+  aspect-ratio: 16/9;
+  object-fit: contain;
+}
+.ag-screen [aria-live] {
+  min-height: 8.25rem;
+}
+@media (max-width: 900px) {
+  .ag-screen [aria-live] {
+    min-height: 0;
+  }
+}
