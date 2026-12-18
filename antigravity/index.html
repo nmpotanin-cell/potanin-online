@@ -34,7 +34,7 @@
     />
     <link rel="stylesheet" href="/styles.css?v=20261218agy1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/antigravity/page.css?v=3" />
+    <link rel="stylesheet" href="/antigravity/page.css?v=4" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -203,55 +203,94 @@
               </p>
             </div>
           </div>
-          <figure id="ag-chat">
-            <div class="ag-player">
-              <video
-                controls
-                playsinline
-                preload="metadata"
-                width="1664"
-                height="848"
-                poster="/antigravity/poster.jpg"
-                aria-label="Antigravity на Mac. Меню моделей, добавление файлов и ввод сообщения"
-                src="/antigravity/desktop.mp4"
-              >
-                <a href="/antigravity/desktop.mp4">Открыть видео</a></video
-              ><button type="button" class="ag-play" hidden aria-label="Воспроизвести видео об интерфейсе Antigravity">
-                ▶
+          <div class="ag-carousel" role="group" aria-roledescription="карусель" aria-label="Интерфейс Antigravity">
+            <div class="ag-arrows" hidden>
+              <button type="button" aria-label="Предыдущий слайд">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 5l-7 7 7 7" />
+                </svg>
+              </button>
+              <button type="button" aria-label="Следующий слайд">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
               </button>
             </div>
-            <figcaption>
-              <a href="/antigravity/desktop.mp4" target="_blank" rel="noopener">Открыть видео в новой вкладке ↗</a>
-            </figcaption>
-          </figure>
-          <figure id="ag-plan" hidden>
-            <a href="/antigravity/plan.png" target="_blank" rel="noopener"
-              ><img
-                src="/antigravity/plan.png"
-                alt="Переписка с агентом и план работы в соседней панели Antigravity"
-                loading="lazy"
-            /></a>
-            <figcaption>
-              <a href="/antigravity/plan.png" target="_blank" rel="noopener">Увеличить снимок ↗</a> ·
-              <a href="https://antigravity.google/docs/overview/" target="_blank" rel="noopener"
-                >Google Antigravity ↗</a
-              >
-            </figcaption>
-          </figure>
-          <figure id="ag-browser" hidden>
-            <a href="/antigravity/browser.png" target="_blank" rel="noopener"
-              ><img
-                src="/antigravity/browser.png"
-                alt="Чат Antigravity и открытая справа страница встроенного браузера"
-                loading="lazy"
-            /></a>
-            <figcaption>
-              <a href="/antigravity/browser.png" target="_blank" rel="noopener">Увеличить снимок ↗</a> ·
-              <a href="https://antigravity.google/docs/overview/" target="_blank" rel="noopener"
-                >Google Antigravity ↗</a
-              >
-            </figcaption>
-          </figure>
+            <figure id="ag-chat">
+              <div class="ag-player">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  width="1664"
+                  height="848"
+                  poster="/antigravity/poster.jpg"
+                  aria-label="Antigravity на Mac. Меню моделей, добавление файлов и ввод сообщения"
+                  src="/antigravity/desktop.mp4"
+                >
+                  <a href="/antigravity/desktop.mp4">Открыть видео</a></video
+                ><button
+                  type="button"
+                  class="ag-play"
+                  hidden
+                  aria-label="Воспроизвести видео об интерфейсе Antigravity"
+                >
+                  ▶
+                </button>
+              </div>
+              <figcaption>
+                <a href="/antigravity/desktop.mp4" target="_blank" rel="noopener">Открыть видео в новой вкладке ↗</a>
+              </figcaption>
+            </figure>
+            <figure id="ag-plan" hidden>
+              <a href="/antigravity/plan.png" target="_blank" rel="noopener"
+                ><img
+                  src="/antigravity/plan.png"
+                  alt="Переписка с агентом и план работы в соседней панели Antigravity"
+                  loading="lazy"
+              /></a>
+              <figcaption>
+                <a href="/antigravity/plan.png" target="_blank" rel="noopener">Увеличить снимок ↗</a> ·
+                <a href="https://antigravity.google/docs/overview/" target="_blank" rel="noopener"
+                  >Google Antigravity ↗</a
+                >
+              </figcaption>
+            </figure>
+            <figure id="ag-browser" hidden>
+              <a href="/antigravity/browser.png" target="_blank" rel="noopener"
+                ><img
+                  src="/antigravity/browser.png"
+                  alt="Чат Antigravity и открытая справа страница встроенного браузера"
+                  loading="lazy"
+              /></a>
+              <figcaption>
+                <a href="/antigravity/browser.png" target="_blank" rel="noopener">Увеличить снимок ↗</a> ·
+                <a href="https://antigravity.google/docs/overview/" target="_blank" rel="noopener"
+                  >Google Antigravity ↗</a
+                >
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="section ag" id="setup">
@@ -508,20 +547,33 @@
       const clip = document.querySelector(".ag-player video");
       const playButton = document.querySelector(".ag-play");
       const switcher = document.querySelector(".ag-switch");
-      const choices = switcher.querySelectorAll("button");
-      switcher.hidden = false;
-      for (const choice of choices) {
-        choice.addEventListener("click", () => {
-          if (choice.getAttribute("aria-pressed") === "true") return;
-          clip.pause();
-          for (const item of choices) {
-            const id = item.getAttribute("aria-controls");
-            item.setAttribute("aria-pressed", String(item === choice));
-            document.getElementById(id).hidden = item !== choice;
-            document.getElementById(id + "-copy").hidden = item !== choice;
-          }
+      const choices = [...switcher.querySelectorAll("button")];
+      const arrows = document.querySelector(".ag-arrows");
+      let active = 0;
+      function showSlide(index) {
+        const next = (index + choices.length) % choices.length;
+        if (next === active) return;
+        active = next;
+        clip.pause();
+        choices.forEach((item, i) => {
+          const id = item.getAttribute("aria-controls");
+          item.setAttribute("aria-pressed", String(i === active));
+          document.getElementById(id).hidden = i !== active;
+          document.getElementById(id + "-copy").hidden = i !== active;
         });
       }
+      choices.forEach((choice, i) => choice.addEventListener("click", () => showSlide(i)));
+      arrows.firstElementChild.addEventListener("click", () => showSlide(active - 1));
+      arrows.lastElementChild.addEventListener("click", () => showSlide(active + 1));
+      for (const controls of [switcher, arrows]) {
+        controls.addEventListener("keydown", (event) => {
+          if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+          event.preventDefault();
+          showSlide(active + (event.key === "ArrowLeft" ? -1 : 1));
+          if (controls === switcher) choices[active].focus();
+        });
+      }
+      switcher.hidden = arrows.hidden = false;
       playButton.hidden = false;
       playButton.addEventListener("click", () =>
         clip.play().catch(() => {
