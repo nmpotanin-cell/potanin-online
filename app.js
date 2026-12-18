@@ -441,12 +441,12 @@ function updateBriefCopyForService(serviceValue) {
     processInput.placeholder =
       "Например: установить АСТРЕЮ, подобрать нейродвижок, разбирать тома дел, оформлять иски по ГОСТ...";
   } else if (isAgy) {
-    businessLabel.textContent = "Какая у вас ОС и какой тариф интересен?";
+    businessLabel.textContent = "Какая у вас система и есть ли подписка?";
     businessInput.placeholder =
       "Например: macOS / Windows · Pro (2 900 ₽) или AI Ultra 5× (11 000 ₽), нужна ли настройка среды...";
     processLabel.textContent = "Какие задачи планируете решать в Antigravity?";
     processInput.placeholder =
-      "Например: разработка и тестирование в браузере, работа с документами, агенты по расписанию...";
+      "Например, хочу разобраться с проектами, моделями и настройкой доступа...";
   } else if (isSetup) {
     businessLabel.textContent = "Какая у вас ОС и какие нейросети интересуют?";
     businessInput.placeholder =
@@ -470,10 +470,8 @@ const SERVICE_PARAM_MAP = {
   "legal-practice": "Юристам: ПО «АСТРЕЯ» для кабинета / бюро — от 19 000 ₽",
   "antigravity-pro": "Antigravity: подписка Google AI Pro — 2 900 ₽ / мес",
   "antigravity-ultra": "Antigravity: подписка Google AI Ultra 5× — 11 000 ₽ / мес",
-  "antigravity-turnkey": "Antigravity: Pro с настройкой — 7 800 ₽ за первый месяц",
-  "antigravity-help": "Antigravity: помощь с выбором тарифа",
-  "antigravity-setup": "Antigravity: настройка без подписки — 4 900 ₽ разово",
-  "antigravity-ultra-setup": "Antigravity: Ultra 5× с настройкой — 15 900 ₽ за первый месяц",
+  "antigravity-help": "Antigravity: консультация",
+  "antigravity-setup": "Antigravity: настройка и обучение — 4 900 ₽ разово",
   setup: "Базовая настройка нейросети с минимальным риском блокировки — 4 900 ₽",
   inbox: "Помощник для входящих обращений (оценка после разбора)",
   exec: "Личный ИИ-ассистент руководителя (оценка после разбора)",
@@ -735,10 +733,8 @@ function initLeadModal() {
     { key: "legal-office", label: "Юристам: ПО «АСТРЕЯ» для кабинета / бюро — от 19 000 ₽" },
     { key: "antigravity-pro", label: "Antigravity: подписка Google AI Pro — 2 900 ₽ / мес" },
     { key: "antigravity-ultra", label: "Antigravity: подписка Google AI Ultra 5× — 11 000 ₽ / мес" },
-    { key: "antigravity-turnkey", label: "Antigravity: Pro с настройкой — 7 800 ₽ за первый месяц" },
-    { key: "antigravity-help", label: "Antigravity: помощь с выбором тарифа" },
-    { key: "antigravity-setup", label: "Antigravity: настройка без подписки — 4 900 ₽ разово" },
-    { key: "antigravity-ultra-setup", label: "Antigravity: Ultra 5× с настройкой — 15 900 ₽ за первый месяц" },
+    { key: "antigravity-help", label: "Antigravity: консультация" },
+    { key: "antigravity-setup", label: "Antigravity: настройка и обучение — 4 900 ₽ разово" },
     { key: "setup", label: "Настройка нейросети / Claude Code с нуля — 4 900 ₽" },
     { key: "inbox", label: "Помощник для входящих обращений" },
     { key: "assistant", label: "Личный ИИ-ассистент / автоматизация под ключ" },
@@ -835,10 +831,8 @@ function initLeadModal() {
       if (q === "setup") return byKey("setup");
       if (q === "antigravity-pro" || q === "antigravity") return byKey("antigravity-pro");
       if (q === "antigravity-ultra") return byKey("antigravity-ultra");
-      if (q === "antigravity-turnkey") return byKey("antigravity-turnkey");
       if (q === "antigravity-help") return byKey("antigravity-help");
       if (q === "antigravity-setup") return byKey("antigravity-setup");
-      if (q === "antigravity-ultra-setup") return byKey("antigravity-ultra-setup");
       if (q === "legal-personal" || q === "legal-setup" || q === "legal") return byKey("legal-personal");
       if (q === "legal-office" || q === "legal-practice") return byKey("legal-office");
       if (q === "kp") return byKey("kp");
@@ -846,7 +840,7 @@ function initLeadModal() {
       if (q === "assistant" || q === "exec" || q === "integrations") return byKey("assistant");
     } catch (_) {}
     const p = window.location.pathname;
-    if (p.startsWith("/antigravity")) return byKey("antigravity-pro");
+    if (p.startsWith("/antigravity")) return byKey("antigravity-setup");
     if (p.startsWith("/setup")) return byKey("setup");
     if (p.startsWith("/legal")) return byKey("legal-personal");
     return byKey("kp");
@@ -855,7 +849,7 @@ function initLeadModal() {
   const defaultMessageHint = messageInput.placeholder;
   function updateMessageHint() {
     messageInput.placeholder = serviceSel.value.startsWith("Antigravity:")
-      ? "Например, Windows 11, хочу сравнивать прайсы. Без данных клиентов."
+      ? "Например, Windows 11, хочу перейти в Antigravity. Подписка Pro уже есть."
       : defaultMessageHint;
   }
   serviceSel.addEventListener("change", updateMessageHint);
