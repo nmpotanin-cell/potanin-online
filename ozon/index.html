@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ПУЛЬС для Ozon — диагностика прибыли и ИИ-контур | Никита Потанин</title>
+  <meta name="description" content="Диагностика прибыли кабинета Ozon за 7 дней (12 900 ₽, до 100 SKU): карта маржи по каждому SKU, 3 точки утечки в рублях и план на две недели. Далее — ИИ-контур по Seller API и Performance API." />
+  <link rel="canonical" href="https://potanin.online/ozon/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="ПУЛЬС для Ozon — диагностика прибыли за 7 дней" />
+  <meta property="og:description" content="Карта прибыли по каждому SKU, 3 точки утечки в рублях и план действий за 12 900 ₽ с зачётом в стоимость внедрения. ИИ-контур: цены, остатки, отзывы, реклама, контент." />
+  <meta property="og:image" content="https://potanin.online/assets/illus-business-kp.jpg" />
+  <meta property="og:url" content="https://potanin.online/ozon/" />
+  <meta property="og:site_name" content="Никита Потанин · ИИ-инженер" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ПУЛЬС для Ozon — диагностика прибыли за 7 дней" />
+  <meta name="twitter:description" content="Карта прибыли по каждому SKU, 3 точки утечки в рублях и план действий за 12 900 ₽. Далее — ИИ-контур с подтверждением каждого действия." />
+  <meta name="twitter:image" content="https://potanin.online/assets/illus-business-kp.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=20261227ozon1" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://potanin.online/#nikita",
+      "name": "Никита Потанин",
+      "jobTitle": "ИИ-инженер",
+      "sameAs": [
+        "https://t.me/potanin_ai"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://potanin.online/ozon/#audit",
+      "name": "ПУЛЬС: диагностика прибыли Ozon за 7 дней",
+      "provider": {
+        "@id": "https://potanin.online/#nikita"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "description": "Разбор одного кабинета Ozon (до 100 SKU) через Seller API (на старте только чтение) и Performance API: карта прибыли по SKU с учётом комиссии, логистики, эквайринга, рекламы, возвратов, себестоимости и налога, 3 точки утечки в рублях, план действий на две недели и 30-минутный созвон. Стоимость засчитывается при внедрении ИИ-контура.",
+      "offers": {
+        "@type": "Offer",
+        "price": "12900",
+        "priceCurrency": "RUB"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Как подключается система к кабинету Ozon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Через официальные ключи Ozon Seller API (на этапе диагностики — только с правами на чтение) и Performance API. Логин и пароль от личного кабинета не требуются."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что нужно передать для точного расчёта прибыли?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ozon API не хранит вашу себестоимость и налоговый режим. Для расчёта нужны таблица закупочной себестоимости по SKU и ставка налога — без этих данных прибыль посчитать невозможно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужна ли подписка Ozon Premium Plus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для диагностики прибыли, расчёта остатков, цен и рекламы через API подписка Premium Plus не обязательна. Она нужна только для части расширенной аналитики и автоматических ответов на отзывы через Ozon Seller API."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Может ли ИИ сам изменить цену или потратить бюджет?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. По умолчанию автопилот выключен: система готовит расчёт и черновик действия, а изменение цены, ставки или ответа уходит в Ozon только после вашего подтверждения. Все операции записываются в журнал."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Перейти к содержимому</a>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="Никита Потанин — на главную">
+        <span class="brand-name">Никита Потанин</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-role">ИИ-инженер</span>
+      </a>
+
+      <nav class="nav" id="siteNav" aria-label="Основная навигация">
+        <a href="/subscriptions/">Подписки</a>
+
+        <div class="nav-mega-wrap" data-mega-wrap>
+          <button
+            type="button"
+            class="nav-trigger active"
+            id="solutionsToggle"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="solutionsMenu"
+          >
+            <span>Решения</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="nav-mega" id="solutionsMenu" role="region" aria-label="Раздел «Решения»">
+            <div class="nav-mega-grid">
+              <div class="nav-mega-col">
+                <div class="nav-mega-heading">Запуск и среда</div>
+                <a href="/setup/" class="nav-mega-item">
+                  <span class="nav-mega-title-row">
+                    <span class="nav-mega-title">Настройка на ПК</span>
+                    <span class="nav-mega-price">4 900 ₽</span>
+                  </span>
+                  <span class="nav-mega-desc">Чистая среда, обучение и памятка</span>
+                </a>
+                <a href="/antigravity/" class="nav-mega-item">
+                  <span class="nav-mega-title-row">
+                    <span class="nav-mega-title">Google Antigravity</span>
+                    <span class="nav-mega-price">обзор</span>
+                  </span>
+                  <span class="nav-mega-desc">Платформа, модели Gemini 4 и Claude 5.5</span>
+                </a>
+                <a href="/subscriptions/" class="nav-mega-item">
+                  <span class="nav-mega-title-row">
+                    <span class="nav-mega-title">Подписки на ИИ</span>
+                    <span class="nav-mega-price">от 2 900 ₽/мес.</span>
+                  </span>
+                  <span class="nav-mega-desc">Google AI, Claude и Codex / ChatGPT</span>
+                </a>
+              </div>
+
+              <div class="nav-mega-col">
+                <div class="nav-mega-heading">Бизнес и отрасли</div>
+                <a href="/services/" class="nav-mega-item">
+                  <span class="nav-mega-title-row">
+                    <span class="nav-mega-title">Услуги и цены</span>
+                    <span class="nav-mega-price">от 19 000 ₽</span>
+                  </span>
+                  <span class="nav-mega-desc">Расчёт заявок, помощники и CRM</span>
+                </a>
+                <a href="/legal/" class="nav-mega-item">
+                  <span class="nav-mega-title-row">
+                    <span class="nav-mega-title">ПО «АСТРЕЯ» юристам</span>
+                    <span class="nav-mega-price">от 7 900 ₽</span>
+                  </span>
+                  <span class="nav-mega-desc">Договоры, практика, ГОСТ Р 7.0.97</span>
+                </a>
+                <a href="/ozon/" class="nav-mega-item active" aria-current="page">
+                  <span class="nav-mega-title-row">
+                    <span class="nav-mega-title">ПУЛЬС для Ozon</span>
+                    <span class="nav-mega-price">12 900 ₽</span>
+                  </span>
+                  <span class="nav-mega-desc">Диагностика прибыли и ИИ-контур</span>
+                </a>
+              </div>
+            </div>
+
+            <a href="/services/#demo" class="nav-mega-footer">
+              <span>
+                <strong>Интерактивное демо расчёта КП</strong>
+                <small>Попробуйте на примере заявки и прайса</small>
+              </span>
+              <span class="nav-mega-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/process/">Как работаю</a>
+        <a href="/contact/">Контакты</a>
+        <a href="/contact/?service=ozon-audit" class="btn btn-primary btn-sm nav-mobile-cta">Разобрать кабинет</a>
+      </nav>
+
+      <a href="/contact/?service=ozon-audit" class="btn btn-primary btn-sm header-cta">Разобрать кабинет</a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero -->
+    <section class="page-hero is-compact">
+      <div class="container ozon-hero-grid">
+        <div>
+          <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="/">Главная</a>
+            <span aria-hidden="true">/</span>
+            <span>ПУЛЬС для Ozon</span>
+          </nav>
+
+          <div class="eyebrow">Решение для селлеров Ozon · Seller API и Performance API</div>
+          <h1 class="hero-title">
+            ПУЛЬС — диагностика прибыли и <span class="serif-italic">ИИ-контур для Ozon</span>
+          </h1>
+          <p class="hero-subtitle">
+            Обычные дашборды показывают выручку и графики, но не отвечают, какой товар уходит в минус и что поменять. Сначала за 7 дней разбираем реальные цифры кабинета до рубля после всех удержаний и налога. Затем, если цифры сходятся, подключаем автоматизацию рутины с вашим подтверждением каждого действия.
+          </p>
+
+          <p class="hero-price-line">
+            Диагностика прибыли: <strong class="mono">12 900 ₽</strong> · <strong class="mono">7 дней</strong> · 1 кабинет до 100 SKU
+          </p>
+
+          <div class="hero-actions">
+            <a href="/contact/?service=ozon-audit" class="btn btn-primary">Заказать разбор — 12 900 ₽ →</a>
+            <a href="#ozon-demo" class="btn btn-ghost">Попробовать расчёт ↓</a>
+          </div>
+        </div>
+
+        <aside class="ozon-ticket reveal" aria-label="Краткая карточка входного предложения">
+          <div class="ozon-ticket-top">
+            <span>Старт без крупного бюджета</span>
+            <span class="mono">01 кабинет</span>
+          </div>
+          <div class="ozon-ticket-days">7 дней</div>
+          <div class="ozon-ticket-price"><span class="mono">12 900</span> ₽</div>
+          <div class="ozon-ticket-sub">фиксированная цена · до 100 SKU</div>
+          <ul class="ozon-ticket-list">
+            <li>Карта прибыли по каждому SKU со всеми расходами</li>
+            <li>3 точки утечки маржи с расчётом в рублях</li>
+            <li>План действий на две недели (цена, реклама, поставка)</li>
+            <li>30-минутный разбор на созвоне</li>
+          </ul>
+          <div class="ozon-ticket-credit">
+            При переходе к внедрению ИИ-контура <strong>12 900 ₽ засчитываются</strong> в стоимость проекта.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Profit Map & Unit Economics Demo -->
+    <section class="section" id="ozon-demo">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Интерактивный пример · демо-данные</div>
+            <h2 class="section-title">
+              Куда уходит выручка и <span class="serif-italic">какой SKU в минусе</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Переключайте товары, меняйте цену или ставку налога и выключайте рекламу. Все суммы в примере условные и пересчитываются по одной формуле без округлений «в уме».
+          </p>
+        </div>
+
+        <div class="ozon-demo-shell reveal" id="ozonDemoShell">
+          <div class="ozon-demo-bar">
+            <div class="ozon-demo-meta">
+              <span class="demo-badge">Демо · 4 SKU · 294 заказа</span>
+              <span class="ozon-demo-caption">Цифры условные; в отчёте будут данные вашего кабинета</span>
+            </div>
+            <div class="ozon-tax-switch" role="group" aria-label="Ставка налога в примере">
+              <span class="ozon-tax-label">Налог:</span>
+              <button type="button" class="ozon-tax-btn active" data-tax="0.06" aria-pressed="true">6%</button>
+              <button type="button" class="ozon-tax-btn" data-tax="0.04" aria-pressed="false">4%</button>
+              <button type="button" class="ozon-tax-btn" data-tax="0.01" aria-pressed="false">1%</button>
+              <button type="button" class="ozon-tax-btn" data-tax="0" aria-pressed="false">0%</button>
+            </div>
+          </div>
+
+          <!-- KPI row -->
+          <div class="ozon-kpi-grid" id="ozonKpis">
+            <div class="ozon-kpi">
+              <span class="ozon-kpi-label">Выручка</span>
+              <strong class="ozon-kpi-val mono" id="ozonKpiRev">0 ₽</strong>
+              <span class="ozon-kpi-note" id="ozonKpiAvg">294 заказа</span>
+            </div>
+            <div class="ozon-kpi">
+              <span class="ozon-kpi-label">Удержания Ozon</span>
+              <strong class="ozon-kpi-val mono" id="ozonKpiHold">0 ₽</strong>
+              <span class="ozon-kpi-note">комиссия + логистика + эквайринг</span>
+            </div>
+            <div class="ozon-kpi">
+              <span class="ozon-kpi-label">Расходы продавца</span>
+              <strong class="ozon-kpi-val mono" id="ozonKpiSeller">0 ₽</strong>
+              <span class="ozon-kpi-note">реклама + возвраты + закупка + налог</span>
+            </div>
+            <div class="ozon-kpi is-accent">
+              <span class="ozon-kpi-label">Осталось после всего</span>
+              <strong class="ozon-kpi-val mono" id="ozonKpiProfit">0 ₽</strong>
+              <span class="ozon-kpi-note" id="ozonKpiMargin">0% от выручки</span>
+            </div>
+          </div>
+
+          <!-- Segmented profit strip -->
+          <div class="ozon-strip-box">
+            <div class="ozon-strip-head">
+              <span id="ozonStripTitle">Куда ушли 0 ₽</span>
+              <span id="ozonStripHint" class="mono">с каждых 100 ₽ остаётся 0 ₽</span>
+            </div>
+            <div class="ozon-strip" id="ozonStrip" role="img" aria-label="Структура выручки и расходов"></div>
+            <div class="ozon-legend" id="ozonLegend"></div>
+          </div>
+
+          <!-- SKU Table + Interactive Waterfall -->
+          <div class="ozon-split">
+            <div class="ozon-table-wrap">
+              <div class="ozon-panel-head">
+                <h3>Прибыль по SKU</h3>
+                <span class="ozon-alert-pill" id="ozonLossPill">1 SKU в минусе</span>
+              </div>
+              <p class="ozon-hint-line">Нажмите на строку, чтобы открыть разбор одного заказа.</p>
+              <div class="ozon-table-scroll">
+                <table class="ozon-table" id="ozonSkuTable">
+                  <thead>
+                    <tr>
+                      <th>Товар</th>
+                      <th>Цена</th>
+                      <th>Заказы</th>
+                      <th>Маржа</th>
+                      <th>Прибыль</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ozonSkuTbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ozon-unit-wrap" id="ozonUnitPanel">
+              <div class="ozon-panel-head">
+                <div>
+                  <div class="ozon-unit-kicker">Разбор 1 заказа</div>
+                  <h3 id="ozonUnitTitle">Коврик для йоги</h3>
+                </div>
+                <img id="ozonUnitImg" class="ozon-unit-thumb" src="/assets/ozon-mat.webp" alt="" hidden />
+              </div>
+
+              <div class="ozon-unit-summary">
+                <div>
+                  <span class="ozon-unit-label">Цена</span>
+                  <strong class="mono" id="ozonUnitPrice">1 290 ₽</strong>
+                </div>
+                <span class="ozon-unit-arrow" aria-hidden="true">→</span>
+                <div>
+                  <span class="ozon-unit-label">Осталось с заказа</span>
+                  <strong class="mono" id="ozonUnitProfit">−120 ₽</strong>
+                </div>
+                <span class="ozon-unit-margin mono" id="ozonUnitMargin">−9,3%</span>
+              </div>
+
+              <!-- What-if controls -->
+              <div class="ozon-controls">
+                <div class="ozon-control-row">
+                  <label for="ozonPriceRange">Сценарий цены <span class="mono" id="ozonPriceVal">1 290 ₽</span></label>
+                  <div class="ozon-range-wrap">
+                    <input type="range" id="ozonPriceRange" min="900" max="4500" step="10" value="1290" />
+                    <button type="button" class="ozon-mini-btn" id="ozonBeBtn">В безубыток</button>
+                  </div>
+                </div>
+                <div class="ozon-control-actions">
+                  <label class="ozon-toggle-check">
+                    <input type="checkbox" id="ozonNoAdsToggle" />
+                    <span>Отключить рекламу на этом SKU</span>
+                  </label>
+                  <button type="button" class="ozon-reset-btn" id="ozonResetSkuBtn">Сбросить</button>
+                </div>
+              </div>
+
+              <!-- Breakdown bars -->
+              <div class="ozon-wf" id="ozonWaterfall"></div>
+              <p class="ozon-wf-note" id="ozonWfNote">
+                Комиссия 15%, эквайринг 1,5% и налог пересчитываются от выбранной цены. Логистика, реклама, возвраты и закупка указаны за единицу.
+              </p>
+            </div>
+          </div>
+
+          <!-- Weekly "Why" insight -->
+          <div class="ozon-why-strip">
+            <div class="ozon-why-head">
+              <span class="service-badge">Пример разбора «почему упала прибыль»</span>
+              <span class="ozon-why-delta mono">Неделя: 18 100 ₽ → 15 700 ₽ (−2 400 ₽ / −13,3%)</span>
+            </div>
+            <div class="ozon-causes">
+              <div class="ozon-cause">
+                <div class="ozon-cause-top"><span>Возвраты «Коврика для йоги» (12,7% вместо 4,1%)</span><strong class="mono">−1 250 ₽ · 52,1%</strong></div>
+                <div class="ozon-cause-bar"><i style="width: 100%; background: #f06575;"></i></div>
+              </div>
+              <div class="ozon-cause">
+                <div class="ozon-cause-top"><span>Рост рекламной ставки на 18%</span><strong class="mono">−744 ₽ · 31,0%</strong></div>
+                <div class="ozon-cause-bar"><i style="width: 59.5%; background: #f5b971;"></i></div>
+              </div>
+              <div class="ozon-cause">
+                <div class="ozon-cause-top"><span>Скидка −7% на «Термокружку»</span><strong class="mono">−406 ₽ · 16,9%</strong></div>
+                <div class="ozon-cause-bar"><i style="width: 32.5%; background: #8da4cf;"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. What you get in the 7-day diagnostic -->
+    <section class="section" id="audit">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Этап 1 · Диагностика прибыли (7 дней · 12 900 ₽)</div>
+            <h2 class="section-title">
+              Что получите через <span class="serif-italic">7 дней</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Фиксированный результат для одного кабинета (до 100 SKU) до решения о полной автоматизации.
+          </p>
+        </div>
+
+        <div class="ozon-deliverables reveal">
+          <article class="ozon-deliv-item">
+            <span class="ozon-deliv-num mono">01</span>
+            <h3>Карта прибыли по каждому SKU</h3>
+            <p>Цена → комиссия Ozon → логистика → эквайринг → реклама → возвраты → себестоимость → налог → чистый остаток по каждому товару.</p>
+          </article>
+          <article class="ozon-deliv-item">
+            <span class="ozon-deliv-num mono">02</span>
+            <h3>3 точки утечки в рублях</h3>
+            <p>Конкретные позиции и кампании, которые съедают маржу, с точной суммой потерь за период и объяснением причины.</p>
+          </article>
+          <article class="ozon-deliv-item">
+            <span class="ozon-deliv-num mono">03</span>
+            <h3>План действий на две недели</h3>
+            <p>Список правок по ценам, рекламе и поставкам с расчётом порога безубыточности и объёма партии до дефицита.</p>
+          </article>
+          <article class="ozon-deliv-item">
+            <span class="ozon-deliv-num mono">04</span>
+            <h3>Разбор на созвоне, 30 минут</h3>
+            <p>Проходим по таблице вместе, отвечаю на вопросы и решаем, нужна ли вам автоматизация дальше. При внедрении 12 900 ₽ идут в зачёт.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Stage 2: 5-module AI contour -->
+    <section class="section" id="modules">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Этап 2 · После диагностики</div>
+            <h2 class="section-title">
+              Пять модулей <span class="serif-italic">ИИ-контура</span> под ваши правила
+            </h2>
+          </div>
+          <p class="section-lead">
+            Если диагностика показала точку роста, собираем рабочий контур под нужные модули. Стоимость внедрения оценивается после разбора кабинета.
+          </p>
+        </div>
+
+        <div class="ozon-modules-grid reveal">
+          <article class="service-card ozon-mod-card">
+            <div class="service-top">
+              <span class="service-index">01 / ЦЕНЫ</span>
+              <span class="service-badge">Контроль маржи</span>
+            </div>
+            <h3 class="service-title">Минимальная цена и пересчёт</h3>
+            <p class="service-desc">Отслеживает маржу и расходы по каждому SKU, рассчитывает порог безубыточности и предлагает корректировку цены. Меняет цену в Ozon только после вашего подтверждения.</p>
+          </article>
+
+          <article class="service-card ozon-mod-card">
+            <div class="service-top">
+              <span class="service-index">02 / ОСТАТКИ</span>
+              <span class="service-badge">FBO и FBS</span>
+            </div>
+            <h3 class="service-title">Прогноз дефицита и поставка</h3>
+            <p class="service-desc">Считает скорость продаж и дату обнуления остатков. Например, на демо: 42 шт при скорости 4,9 шт/день закончатся через 8 дней — партия 160 шт даёт 41 день запаса и снижает риск упущенной прибыли (≈ 9 290 ₽ за 4 дня простоя).</p>
+          </article>
+
+          <article class="service-card ozon-mod-card">
+            <div class="service-top">
+              <span class="service-index">03 / РЕКЛАМА</span>
+              <span class="service-badge">Performance API</span>
+            </div>
+            <h3 class="service-title">ДРР и перераспределение бюджета</h3>
+            <p class="service-desc">Сверяет расход и отдачу по кампаниям. На демо: «Поиск» (18 400 ₽ / 34 заказа = 541 ₽ за заказ, ДРР 28,1%) против «Трафаретов» (28 960 ₽ / 260 заказов = 111 ₽, ДРР 5,8%). Предлагает перенос в пределах заданного дневного лимита.</p>
+          </article>
+
+          <article class="service-card ozon-mod-card">
+            <div class="service-top">
+              <span class="service-index">04 / ОТЗЫВЫ</span>
+              <span class="service-badge">Premium Plus для API</span>
+            </div>
+            <h3 class="service-title">Приоритеты и черновики ответов</h3>
+            <p class="service-desc">Выделяет негатив и вопросы с высоким приоритетом, готовит ответ в вашем тоне и ищет повторяющиеся замечания покупателей. Автоматическая отправка через API доступна при подписке Ozon Premium Plus.</p>
+          </article>
+
+          <article class="service-card ozon-mod-card">
+            <div class="service-top">
+              <span class="service-index">05 / КОНТЕНТ</span>
+              <span class="service-badge">Проверка бренда</span>
+            </div>
+            <h3 class="service-title">Черновики карточек и SEO</h3>
+            <p class="service-desc">Собирает заголовок, описание, характеристики и поисковые фразы с проверкой на запрещённые слова и чужие товарные знаки. Выгрузка в Ozon выполняется после вашей проверки.</p>
+          </article>
+
+          <article class="service-card ozon-mod-card is-guard">
+            <div class="service-top">
+              <span class="service-index">КОНТРОЛЬ</span>
+              <span class="service-badge">Автопилот выключен</span>
+            </div>
+            <h3 class="service-title">Правила, лимиты и журнал действий</h3>
+            <ul class="service-list">
+              <li>Жёсткий пол цены — ниже безубытка система не предлагает</li>
+              <li>Лимит на изменение рекламного бюджета (например, 20% в день)</li>
+              <li>Каждое действие пишется в журнал с датой, значением «было/стало» и автором подтверждения</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Honest technical & business limits -->
+    <section class="section" id="limits">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Условия и ограничения</div>
+            <h2 class="section-title">Как это работает <span class="serif-italic">на практике</span></h2>
+          </div>
+          <p class="section-lead">
+            Прозрачно фиксирую, что умеет официальный API Ozon и какие данные нужны с вашей стороны до старта.
+          </p>
+        </div>
+
+        <div class="principles-hairline reveal">
+          <div class="principle-item">
+            <h3 class="pillar-title">Только официальные API</h3>
+            <p>Подключение идёт по Ozon Seller API (на этапе диагностики — права только на чтение) и Performance API. Доступ по логину и паролю от кабинета не требуется.</p>
+          </div>
+          <div class="principle-item">
+            <h3 class="pillar-title">Себестоимость и налог — от вас</h3>
+            <p>Ozon API не хранит закупочную цену и вашу систему налогообложения. Эти цифры передаёте вы в таблице, чтобы расчёт сходился с реальным остатком.</p>
+          </div>
+          <div class="principle-item">
+            <h3 class="pillar-title">Без ложных обещаний «отката»</h3>
+            <p>У API есть лимиты запросов, а часть операций нельзя вернуть одной кнопкой (например, отправленный ответ на отзыв). Поэтому такие решения всегда показываются до подтверждения.</p>
+          </div>
+        </div>
+
+        <div class="cross-funnel-bar reveal">
+          <div>
+            <div class="cross-funnel-k">Сценарии на этой странице — демонстрационные</div>
+            <p>Потенциал экономии и цифры возвратов показаны как пример логики расчёта, а не гарантия роста продаж. Реальные выводы строятся только после подключения вашего кабинета.</p>
+          </div>
+          <a href="/process/" class="btn btn-ghost btn-sm">Этапы и договор →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ & CTA -->
+    <section class="section" id="ozon-faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Вопросы перед стартом</div>
+            <h2 class="section-title">Частые вопросы о ПУЛЬСе</h2>
+          </div>
+          <p class="section-lead">
+            Общие условия договора и оплаты — в разделе <a href="/process/#faq" style="color: var(--accent); text-decoration: underline;">«Как работаю»</a>.
+          </p>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button class="faq-q" type="button" aria-expanded="true">
+              <span>Как подключается система к кабинету Ozon?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Через официальные ключи Ozon Seller API (на этапе диагностики — только права на чтение) и Performance API. Логин и пароль от личного кабинета передавать не нужно, а ключ вы можете отозвать в любой момент.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Что нужно от меня для старта диагностики?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Три коротких ответа перед началом: сколько SKU и какая категория товаров, таблица себестоимости и налоговый режим, плюс API-ключ на чтение. Если SKU больше 100, объём и цену согласуем заранее.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Нужна ли подписка Ozon Premium Plus?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Для диагностики прибыли, расчёта остатков, цен и анализа рекламы подписка Premium Plus не обязательна. Она требуется Ozon только для части расширенной аналитики и ответов на отзывы через Seller API.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Может ли система сама изменить цену или потратить бюджет?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Нет. По умолчанию автопилот выключен: система готовит расчёт и черновик действия с пояснением. Обновление цены, ставки или ответа уходит в Ozon только после вашего подтверждения, а каждая операция фиксируется в журнале.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-banner reveal" style="margin-top: 40px;">
+          <div>
+            <h2 class="cta-banner-title">Разобрать ваш кабинет Ozon за 7 дней?</h2>
+            <p class="cta-banner-sub">Оставьте контакт и слово «разбор» — пришлю три вопроса про SKU, себестоимость и текущую аналитику, чтобы оценить объём до оплаты.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="/contact/?service=ozon-contour" class="btn btn-ghost">Обсудить ИИ-контур</a>
+            <a href="/contact/?service=ozon-audit" class="btn btn-primary">Заказать диагностику — 12 900 ₽ →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Никита Потанин · Частный ИИ-инженер · Санкт-Петербург</div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="/">Главная</a>
+        <a href="/subscriptions/">Подписки</a>
+        <a href="/setup/">Настройка ИИ</a>
+        <a href="/antigravity/">Antigravity</a>
+        <a href="/services/">Услуги и цены</a>
+        <a href="/legal/">Юристам</a>
+        <a href="/ozon/">Ozon</a>
+        <a href="/process/">Как работаю</a>
+        <a href="/contact/">Контакты</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/app.js?v=20261227ozon1"></script>
+</body>
+</html>

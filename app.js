@@ -424,6 +424,7 @@ function initContacts() {
 
 function updateBriefCopyForService(serviceValue) {
   const isLegal = Boolean(serviceValue && serviceValue.startsWith("Юристам:"));
+  const isOzon = Boolean(serviceValue && serviceValue.startsWith("ПУЛЬС для Ozon:"));
   const isSetup = Boolean(serviceValue && serviceValue.startsWith("Базовая настройка"));
   const isAgy = Boolean(serviceValue && serviceValue.startsWith("Antigravity:"));
   const isSub = Boolean(serviceValue && serviceValue.startsWith("Подписка:"));
@@ -434,7 +435,14 @@ function updateBriefCopyForService(serviceValue) {
 
   if (!businessLabel || !businessInput || !processLabel || !processInput) return;
 
-  if (isLegal) {
+  if (isOzon) {
+    businessLabel.textContent = "Категория товаров и сколько примерно SKU?";
+    businessInput.placeholder =
+      "Например: товары для дома, 45 SKU, один кабинет FBO…";
+    processLabel.textContent = "Как сейчас считаете прибыль и что смущает?";
+    processInput.placeholder =
+      "Например: ведём Excel раз в месяц, есть дашборд, но не видно чистую маржу после рекламы и возвратов…";
+  } else if (isLegal) {
     businessLabel.textContent = "Ваша специализация или формат практики";
     businessInput.placeholder =
       "Например: адвокат по уголовным делам (УПК), арбитраж, договорная работа, юрбюро…";
@@ -474,6 +482,8 @@ function updateBriefCopyForService(serviceValue) {
 
 const SERVICE_PARAM_MAP = {
   kp: "Расчёт заявок и черновик КП — 19 000 ₽",
+  "ozon-audit": "ПУЛЬС для Ozon: диагностика прибыли 7 дней — 12 900 ₽",
+  "ozon-contour": "ПУЛЬС для Ozon: внедрение ИИ-контура (оценка после разбора)",
   "legal-setup": "Юристам: ПО «АСТРЕЯ» (персональная установка) — 7 900 ₽",
   "legal-practice": "Юристам: ПО «АСТРЕЯ» для кабинета / бюро — от 19 000 ₽",
   "antigravity-pro": "Antigravity: подписка Google AI Pro — 2 900 ₽ / мес",
@@ -546,10 +556,13 @@ function initBriefForm() {
     const hasFiles = document.getElementById("briefHasFiles").checked;
 
     const isLegal = service.startsWith("Юристам:");
+    const isOzon = service.startsWith("ПУЛЬС для Ozon:");
     const isSetup = service.startsWith("Базовая настройка");
     const isAgy = service.startsWith("Antigravity:");
     const isSub = service.startsWith("Подписка:");
-    const q1 = isLegal
+    const q1 = isOzon
+      ? "Категория и количество SKU"
+      : isLegal
       ? "Специализация / практика"
       : isAgy
       ? "ОС и тариф Antigravity"
@@ -558,7 +571,9 @@ function initBriefForm() {
       : isSetup
       ? "ОС и интересующие нейросети"
       : "Что продаём";
-    const q2 = isLegal
+    const q2 = isOzon
+      ? "Как считаем прибыль сейчас"
+      : isLegal
       ? "Какие задачи хотим ускорить"
       : isAgy
       ? "Задачи в Antigravity"
@@ -832,6 +847,8 @@ function initLeadModal() {
   const LEAD_API_URL = "https://api.potanin.online/lead.php";
   const SERVICE_OPTIONS = [
     { key: "kp", label: "Расчёт заявок и черновик КП — 19 000 ₽" },
+    { key: "ozon-audit", label: "ПУЛЬС для Ozon: диагностика прибыли 7 дней — 12 900 ₽" },
+    { key: "ozon-contour", label: "ПУЛЬС для Ozon: внедрение ИИ-контура (оценка после разбора)" },
     { key: "legal-personal", label: "Юристам: ПО «АСТРЕЯ» (персональная установка) — 7 900 ₽" },
     { key: "legal-office", label: "Юристам: ПО «АСТРЕЯ» для кабинета / бюро — от 19 000 ₽" },
     { key: "antigravity-pro", label: "Antigravity: подписка Google AI Pro — 2 900 ₽ / мес" },
@@ -949,10 +966,13 @@ function initLeadModal() {
       if (q === "legal-personal" || q === "legal-setup" || q === "legal") return byKey("legal-personal");
       if (q === "legal-office" || q === "legal-practice") return byKey("legal-office");
       if (q === "kp") return byKey("kp");
+      if (q === "ozon-audit" || q === "ozon") return byKey("ozon-audit");
+      if (q === "ozon-contour") return byKey("ozon-contour");
       if (q === "inbox") return byKey("inbox");
       if (q === "assistant" || q === "exec" || q === "integrations") return byKey("assistant");
     } catch (_) {}
     const p = window.location.pathname;
+    if (p.startsWith("/ozon")) return byKey("ozon-audit");
     if (p.startsWith("/antigravity")) return byKey("antigravity-setup");
     if (p.startsWith("/subscriptions")) return byKey("subscriptions");
     if (p.startsWith("/setup")) return byKey("setup");
@@ -962,7 +982,9 @@ function initLeadModal() {
 
   const defaultMessageHint = messageInput.placeholder;
   function updateMessageHint() {
-    if (serviceSel.value.startsWith("Antigravity:")) {
+    if (serviceSel.value.startsWith("ПУЛЬС для Ozon:")) {
+      messageInput.placeholder = "разбор — например: товары для дома, ~40 SKU, хочу понять реальную маржу после рекламы и возвратов.";
+    } else if (serviceSel.value.startsWith("Antigravity:")) {
       messageInput.placeholder = "Например: Windows 11, переход в Antigravity, подписка Pro уже есть.";
     } else if (serviceSel.value.startsWith("Подписка:")) {
       messageInput.placeholder = "Например: нужен Claude Pro или ChatGPT Plus, есть ли свой аккаунт и нужна ли карта на ваше имя.";
@@ -1054,9 +1076,255 @@ function initLeadModal() {
   });
 }
 
+function initOzonDemo() {
+  const shell = document.getElementById("ozonDemoShell");
+  if (!shell) return;
+
+  const baseSkus = [
+    { id: "org", name: "Органайзер для косметики · 3 секции", price: 1990, qty: 118, commRate: 0.15, acqRate: 0.015, logFixed: 86, ads: 159, ret: 63, cogs: 760, img: "" },
+    { id: "mug", name: "Термокружка 500 мл", price: 1790, qty: 86, commRate: 0.15, acqRate: 0.015, logFixed: 91, ads: 172, ret: 54, cogs: 863, img: "/assets/ozon-tumbler.webp" },
+    { id: "mat", name: "Коврик для йоги", price: 1290, qty: 63, commRate: 0.15, acqRate: 0.015, logFixed: 108, ads: 142, ret: 155, cogs: 715, img: "/assets/ozon-mat.webp" },
+    { id: "set", name: "Набор органайзеров · 2 шт", price: 3590, qty: 27, commRate: 0.15, acqRate: 0.015, logFixed: 131, ads: 180, ret: 89, cogs: 1495, img: "" },
+  ];
+
+  const ozState = {
+    taxRate: 0.06,
+    selectedId: "mat",
+    overrides: {},
+  };
+
+  const fmt = (n) => {
+    const sign = n < 0 ? "−" : "";
+    return sign + new Intl.NumberFormat("ru-RU").format(Math.abs(Math.round(n))) + "\u00A0₽";
+  };
+  const fmtPct = (n) => (Math.abs(n) < 0.05 ? "0,0%" : (n < 0 ? "−" : "") + Math.abs(n).toFixed(1).replace(".", ",") + "%");
+
+  function calcSku(sku) {
+    const ov = ozState.overrides[sku.id] || {};
+    const price = ov.price !== undefined ? ov.price : sku.price;
+    const noAds = Boolean(ov.noAds);
+    const comm = Math.round(price * sku.commRate);
+    const acq = Math.round(price * sku.acqRate);
+    const log = sku.logFixed + acq;
+    const ads = noAds ? 0 : sku.ads;
+    const ret = sku.ret;
+    const cogs = sku.cogs;
+    const tax = Math.round(price * ozState.taxRate);
+    const profit = price - comm - log - ads - ret - cogs - tax;
+    const fixed = sku.logFixed + ads + ret + cogs;
+    const denom = 1 - sku.commRate - sku.acqRate - ozState.taxRate;
+    const breakEven = Math.ceil(fixed / denom);
+    return { price, noAds, comm, acq, log, ads, ret, cogs, tax, profit, margin: price ? (profit / price) * 100 : 0, breakEven };
+  }
+
+  const tbody = document.getElementById("ozonSkuTbody");
+  const kpiRev = document.getElementById("ozonKpiRev");
+  const kpiAvg = document.getElementById("ozonKpiAvg");
+  const kpiHold = document.getElementById("ozonKpiHold");
+  const kpiSeller = document.getElementById("ozonKpiSeller");
+  const kpiProfit = document.getElementById("ozonKpiProfit");
+  const kpiMargin = document.getElementById("ozonKpiMargin");
+  const stripTitle = document.getElementById("ozonStripTitle");
+  const stripHint = document.getElementById("ozonStripHint");
+  const stripEl = document.getElementById("ozonStrip");
+  const legendEl = document.getElementById("ozonLegend");
+  const lossPill = document.getElementById("ozonLossPill");
+  const unitTitle = document.getElementById("ozonUnitTitle");
+  const unitImg = document.getElementById("ozonUnitImg");
+  const unitPrice = document.getElementById("ozonUnitPrice");
+  const unitProfit = document.getElementById("ozonUnitProfit");
+  const unitMargin = document.getElementById("ozonUnitMargin");
+  const priceRange = document.getElementById("ozonPriceRange");
+  const priceVal = document.getElementById("ozonPriceVal");
+  const beBtn = document.getElementById("ozonBeBtn");
+  const noAdsToggle = document.getElementById("ozonNoAdsToggle");
+  const resetBtn = document.getElementById("ozonResetSkuBtn");
+  const wfEl = document.getElementById("ozonWaterfall");
+  const wfNote = document.getElementById("ozonWfNote");
+
+  function render() {
+    const totals = { qty: 0, rev: 0, comm: 0, log: 0, ads: 0, ret: 0, cogs: 0, tax: 0, profit: 0 };
+    let lossCount = 0;
+
+    tbody.innerHTML = "";
+    baseSkus.forEach((sku) => {
+      const c = calcSku(sku);
+      const rev = c.price * sku.qty;
+      const prof = c.profit * sku.qty;
+      if (prof < 0) lossCount += 1;
+      totals.qty += sku.qty;
+      totals.rev += rev;
+      totals.comm += c.comm * sku.qty;
+      totals.log += c.log * sku.qty;
+      totals.ads += c.ads * sku.qty;
+      totals.ret += c.ret * sku.qty;
+      totals.cogs += c.cogs * sku.qty;
+      totals.tax += c.tax * sku.qty;
+      totals.profit += prof;
+
+      const tr = document.createElement("tr");
+      const isSelected = sku.id === ozState.selectedId;
+      if (isSelected) tr.classList.add("active");
+      tr.setAttribute("tabindex", "0");
+      tr.setAttribute("aria-selected", String(isSelected));
+      tr.innerHTML = `
+        <td>${sku.name}${prof < 0 ? '<span class="ozon-loss-tag">УБЫТОК</span>' : ""}</td>
+        <td class="mono">${fmt(c.price)}</td>
+        <td class="mono">${sku.qty}</td>
+        <td class="mono ${c.profit < 0 ? "is-neg" : "is-pos"}">${fmtPct(c.margin)}</td>
+        <td class="mono ${prof < 0 ? "is-neg" : "is-pos"}">${fmt(prof)}</td>
+      `;
+      const selectSku = () => {
+        ozState.selectedId = sku.id;
+        render();
+      };
+      tr.addEventListener("click", selectSku);
+      tr.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectSku();
+        }
+      });
+      tbody.appendChild(tr);
+    });
+
+    const hold = totals.comm + totals.log;
+    const seller = totals.ads + totals.ret + totals.cogs + totals.tax;
+    const overallMargin = totals.rev ? (totals.profit / totals.rev) * 100 : 0;
+
+    kpiRev.textContent = fmt(totals.rev);
+    kpiAvg.textContent = `${totals.qty} заказов · ср. чек ${fmt(totals.rev / totals.qty)}`;
+    kpiHold.textContent = fmt(hold);
+    kpiSeller.textContent = fmt(seller);
+    kpiProfit.textContent = fmt(totals.profit);
+    kpiMargin.textContent = `${fmtPct(overallMargin)} от выручки · налог ${Math.round(ozState.taxRate * 100)}%`;
+
+    stripTitle.textContent = `Куда ушли ${fmt(totals.rev)}`;
+    stripHint.textContent = `с каждых 100 ₽ остаётся ${(overallMargin).toFixed(1).replace(".", ",")} ₽`;
+
+    if (lossCount > 0) {
+      lossPill.textContent = `${lossCount} SKU в минусе`;
+      lossPill.classList.remove("is-ok");
+    } else {
+      lossPill.textContent = "Все SKU в плюсе";
+      lossPill.classList.add("is-ok");
+    }
+
+    const segs = [
+      { label: "Комиссия Ozon", val: totals.comm, color: "#4f8df5" },
+      { label: "Логистика и эквайринг", val: totals.log, color: "#6ea8fe" },
+      { label: "Реклама", val: totals.ads, color: "#9b87f5" },
+      { label: "Возвраты", val: totals.ret, color: "#f06575" },
+      { label: "Себестоимость", val: totals.cogs, color: "#6b7688" },
+      { label: `Налог ${Math.round(ozState.taxRate * 100)}%`, val: totals.tax, color: "#d6b98c" },
+      { label: "Осталось вам", val: Math.max(0, totals.profit), rawVal: totals.profit, color: totals.profit < 0 ? "#f06575" : "#34d399" },
+    ];
+    stripEl.innerHTML = segs
+      .filter((s) => s.val > 0)
+      .map((s) => `<div class="ozon-strip-seg" style="flex-grow:${s.val};background:${s.color}" title="${s.label}: ${fmt(s.rawVal !== undefined ? s.rawVal : s.val)}"></div>`)
+      .join("");
+    legendEl.innerHTML = segs
+      .map((s) => {
+        const displayVal = s.rawVal !== undefined ? s.rawVal : s.val;
+        return `<span class="ozon-legend-item"><i class="ozon-legend-dot" style="background:${s.color}"></i>${s.label} <strong class="mono">${fmtPct((displayVal / totals.rev) * 100)}</strong></span>`;
+      })
+      .join("");
+
+    // Selected SKU panel
+    const sku = baseSkus.find((s) => s.id === ozState.selectedId) || baseSkus[0];
+    const c = calcSku(sku);
+    unitTitle.textContent = sku.name;
+    if (sku.img) {
+      unitImg.src = sku.img;
+      unitImg.alt = sku.name;
+      unitImg.hidden = false;
+    } else {
+      unitImg.hidden = true;
+    }
+    unitPrice.textContent = fmt(c.price);
+    unitProfit.textContent = fmt(c.profit);
+    unitProfit.className = `mono ${c.profit < 0 ? "is-neg" : "is-pos"}`;
+    unitMargin.textContent = fmtPct(c.margin);
+    unitMargin.className = `ozon-unit-margin mono ${c.profit < 0 ? "is-neg" : ""}`;
+
+    const defaultMin = Math.max(500, Math.floor((sku.price * 0.7) / 10) * 10);
+    const defaultMax = Math.ceil((sku.price * 1.45) / 10) * 10;
+    priceRange.min = String(Math.min(defaultMin, Math.floor(c.breakEven / 10) * 10));
+    priceRange.max = String(Math.max(defaultMax, Math.ceil(c.breakEven / 10) * 10));
+    priceRange.value = String(c.price);
+    priceVal.textContent = fmt(c.price);
+    noAdsToggle.checked = c.noAds;
+    beBtn.textContent = `Безубыток (${fmt(c.breakEven)})`;
+
+    const maxBar = Math.max(c.price, Math.abs(c.profit), 1);
+    const rows = [
+      { name: "Цена продажи", val: c.price, color: "#4f8df5", txt: fmt(c.price) },
+      { name: "Комиссия Ozon (15%)", val: c.comm, color: "#5c8dff", txt: "−" + fmt(c.comm) },
+      { name: "Логистика и эквайринг", val: c.log, color: "#6ea8fe", txt: "−" + fmt(c.log) },
+      { name: "Реклама", val: c.ads, color: "#9b87f5", txt: c.ads ? "−" + fmt(c.ads) : "0\u00A0₽" },
+      { name: "Возвраты", val: c.ret, color: "#f06575", txt: "−" + fmt(c.ret) },
+      { name: "Себестоимость", val: c.cogs, color: "#6b7688", txt: "−" + fmt(c.cogs) },
+      { name: `Налог (${Math.round(ozState.taxRate * 100)}%)`, val: c.tax, color: "#d6b98c", txt: c.tax ? "−" + fmt(c.tax) : "0\u00A0₽" },
+      { name: "Осталось с заказа", val: Math.abs(c.profit), color: c.profit < 0 ? "#f06575" : "#34d399", txt: fmt(c.profit), isResult: true, isNeg: c.profit < 0 },
+    ];
+    wfEl.innerHTML = rows
+      .map((r) => {
+        const pct = Math.max(r.val > 0 ? 2 : 0, Math.min(100, (r.val / maxBar) * 100));
+        return `<div class="ozon-wf-row${r.isResult ? " is-result" : ""}${r.isNeg ? " is-neg" : ""}">
+          <span class="ozon-wf-name">${r.name}</span>
+          <span class="ozon-wf-track"><i class="ozon-wf-fill" style="width:${pct.toFixed(1)}%;background:${r.color}"></i></span>
+          <span class="ozon-wf-val">${r.txt}</span>
+        </div>`;
+      })
+      .join("");
+    wfNote.textContent = `Безубыток при текущих расходах и налоге ${Math.round(ozState.taxRate * 100)}%: ${fmt(c.breakEven)}. За ${sku.qty} заказов в примере: ${fmt(c.profit * sku.qty)}.`;
+  }
+
+  shell.querySelectorAll(".ozon-tax-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      ozState.taxRate = Number(btn.dataset.tax);
+      shell.querySelectorAll(".ozon-tax-btn").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      render();
+    });
+  });
+
+  priceRange.addEventListener("input", () => {
+    ozState.overrides[ozState.selectedId] = ozState.overrides[ozState.selectedId] || {};
+    ozState.overrides[ozState.selectedId].price = Number(priceRange.value);
+    render();
+  });
+
+  noAdsToggle.addEventListener("change", () => {
+    ozState.overrides[ozState.selectedId] = ozState.overrides[ozState.selectedId] || {};
+    ozState.overrides[ozState.selectedId].noAds = noAdsToggle.checked;
+    render();
+  });
+
+  beBtn.addEventListener("click", () => {
+    const sku = baseSkus.find((s) => s.id === ozState.selectedId);
+    if (!sku) return;
+    const c = calcSku(sku);
+    ozState.overrides[sku.id] = ozState.overrides[sku.id] || {};
+    ozState.overrides[sku.id].price = c.breakEven;
+    render();
+  });
+
+  resetBtn.addEventListener("click", () => {
+    delete ozState.overrides[ozState.selectedId];
+    render();
+  });
+
+  render();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initContacts();
   initDemo();
+  initOzonDemo();
   initLegalDemo();
   initShotLightbox();
   initServiceSelection();
