@@ -669,24 +669,103 @@ function initNav() {
   const nav = document.getElementById("siteNav");
   if (!toggle || !nav) return;
 
+  const megaWrap = nav.querySelector("[data-mega-wrap]");
+  const megaTrigger = megaWrap ? megaWrap.querySelector(".nav-trigger") : null;
+  const desktopMq = window.matchMedia ? window.matchMedia("(min-width: 981px)") : null;
+  let hoverCloseTimer = null;
+  let openedByHoverAt = 0;
+
+  function isDesktop() {
+    return desktopMq ? desktopMq.matches : window.innerWidth >= 981;
+  }
+
+  function clearHoverTimer() {
+    if (hoverCloseTimer) {
+      clearTimeout(hoverCloseTimer);
+      hoverCloseTimer = null;
+    }
+  }
+
+  function openMega(byHover = false) {
+    if (!megaWrap || !megaTrigger) return;
+    clearHoverTimer();
+    const wasOpen = megaWrap.classList.contains("mega-open");
+    megaWrap.classList.add("mega-open");
+    megaTrigger.setAttribute("aria-expanded", "true");
+    if (byHover && !wasOpen) {
+      openedByHoverAt = Date.now();
+    }
+  }
+
+  function closeMega() {
+    if (!megaWrap || !megaTrigger) return;
+    clearHoverTimer();
+    megaWrap.classList.remove("mega-open");
+    megaTrigger.setAttribute("aria-expanded", "false");
+    openedByHoverAt = 0;
+  }
+
   function closeNav() {
     nav.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
+    closeMega();
   }
 
   toggle.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(isOpen));
+    if (!isOpen) closeMega();
   });
+
+  if (megaWrap && megaTrigger) {
+    megaTrigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (isDesktop() && openedByHoverAt && Date.now() - openedByHoverAt < 350) {
+        openedByHoverAt = 0;
+        openMega(false);
+        return;
+      }
+      if (megaWrap.classList.contains("mega-open")) {
+        closeMega();
+      } else {
+        openMega(false);
+      }
+    });
+
+    megaWrap.addEventListener("pointerenter", (e) => {
+      if (!isDesktop() || e.pointerType === "touch") return;
+      openMega(true);
+    });
+
+    megaWrap.addEventListener("pointerleave", (e) => {
+      if (!isDesktop() || e.pointerType === "touch") return;
+      clearHoverTimer();
+      hoverCloseTimer = setTimeout(closeMega, 160);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (megaWrap.classList.contains("mega-open") && !megaWrap.contains(e.target)) {
+        closeMega();
+      }
+    });
+
+    if (desktopMq && desktopMq.addEventListener) {
+      desktopMq.addEventListener("change", closeMega);
+    }
+  }
 
   nav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", closeNav);
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("open")) {
+    if (e.key !== "Escape") return;
+    if (nav.classList.contains("open")) {
       closeNav();
       toggle.focus();
+    } else if (megaWrap && megaWrap.classList.contains("mega-open")) {
+      closeMega();
+      if (megaTrigger) megaTrigger.focus();
     }
   });
 }

@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261227subs2" />
+  <link rel="stylesheet" href="/styles.css?v=20261227nav1" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script type="application/ld+json">
 {
@@ -128,14 +128,82 @@
       </a>
 
       <nav class="nav" id="siteNav" aria-label="Основная навигация">
-        <a href="/" class="active" aria-current="page">Главная</a>
         <a href="/subscriptions/">Подписки</a>
-        <a href="/setup/">Настройка ИИ</a>
-        <a href="/antigravity/">Antigravity</a>
-        <a href="/services/">Услуги и цены</a>
-        <a href="/legal/">Юристам</a>
+
+        <div class="nav-mega-wrap" data-mega-wrap>
+          <button
+            type="button"
+            class="nav-trigger"
+            id="solutionsToggle"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="solutionsMenu"
+          >
+            <span>Решения</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="nav-mega" id="solutionsMenu" role="region" aria-label="Раздел «Решения»">
+            <div class="nav-mega-grid">
+              <div class="nav-mega-col">
+                <div class="nav-mega-heading">Запуск и среда</div>
+                <a href="/setup/" class="nav-mega-item">
+                  <span class="nav-mega-title-row">
+                    <span class="nav-mega-title">Настройка на ПК</span>
+                    <span class="nav-mega-price">4 900 ₽</span>
+                  </span>
+                  <span class="nav-mega-desc">Чистая среда, обучение и памятка</span>
+                </a>
+                <a href="/antigravity/" class="nav-mega-item">
+                  <span class="nav-mega-title-row">
+                    <span class="nav-mega-title">Google Antigravity</span>
+                    <span class="nav-mega-price">обзор</span>
+                  </span>
+                  <span class="nav-mega-desc">Платформа, модели Gemini 4 и Claude 5.5</span>
+                </a>
+                <a href="/subscriptions/" class="nav-mega-item">
+                  <span class="nav-mega-title-row">
+                    <span class="nav-mega-title">Подписки на ИИ</span>
+                    <span class="nav-mega-price">от 2 900 ₽/мес.</span>
+                  </span>
+                  <span class="nav-mega-desc">Google AI, Claude и Codex / ChatGPT</span>
+                </a>
+              </div>
+
+              <div class="nav-mega-col">
+                <div class="nav-mega-heading">Бизнес и отрасли</div>
+                <a href="/services/" class="nav-mega-item">
+                  <span class="nav-mega-title-row">
+                    <span class="nav-mega-title">Услуги и цены</span>
+                    <span class="nav-mega-price">от 19 000 ₽</span>
+                  </span>
+                  <span class="nav-mega-desc">Расчёт заявок, помощники и CRM</span>
+                </a>
+                <a href="/legal/" class="nav-mega-item">
+                  <span class="nav-mega-title-row">
+                    <span class="nav-mega-title">ПО «АСТРЕЯ» юристам</span>
+                    <span class="nav-mega-price">от 7 900 ₽</span>
+                  </span>
+                  <span class="nav-mega-desc">Договоры, практика, ГОСТ Р 7.0.97</span>
+                </a>
+              </div>
+            </div>
+
+            <a href="/services/#demo" class="nav-mega-footer">
+              <span>
+                <strong>Интерактивное демо расчёта КП</strong>
+                <small>Попробуйте на примере заявки и прайса</small>
+              </span>
+              <span class="nav-mega-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
         <a href="/process/">Как работаю</a>
         <a href="/contact/">Контакты</a>
+        <a href="/contact/" class="btn btn-primary btn-sm nav-mobile-cta">Обсудить задачу</a>
       </nav>
 
       <a href="/contact/" class="btn btn-primary btn-sm header-cta">Обсудить задачу</a>
@@ -400,6 +468,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=20261227ru2"></script>
+  <script src="/app.js?v=20261227nav1"></script>
 </body>
 </html>
