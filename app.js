@@ -826,7 +826,7 @@ function initShotLightbox() {
   document.querySelectorAll("[data-zoom-src]").forEach((btn) => {
     btn.addEventListener("click", () => {
       img.src = btn.dataset.zoomSrc;
-      img.alt = btn.dataset.zoomCaption || "Экран программы АСТРЕЯ";
+      img.alt = btn.dataset.zoomCaption || "Экран программы";
       if (cap) cap.textContent = btn.dataset.zoomCaption || "";
       lightbox.classList.add("open");
       lightbox.setAttribute("aria-hidden", "false");

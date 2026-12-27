@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ПУЛЬС для Ozon — диагностика прибыли и ИИ-контур | Никита Потанин</title>
-  <meta name="description" content="Диагностика прибыли кабинета Ozon за 7 дней (12 900 ₽, до 100 SKU): карта маржи по каждому SKU, 3 точки утечки в рублях и план на две недели. Далее — ИИ-контур по Seller API и Performance API." />
+  <title>ПУЛЬС — диагностика прибыли и ИИ-контур для Ozon | Никита Потанин</title>
+  <meta name="description" content="Рабочее пространство ПУЛЬС для селлеров Ozon: диагностика прибыли за 7 дней (12 900 ₽, до 100 SKU) с зачётом в стоимость внедрения и ИИ-контур из пяти модулей — цены, остатки, реклама, отзывы и контент." />
   <link rel="canonical" href="https://potanin.online/ozon/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
-  <meta property="og:title" content="ПУЛЬС для Ozon — диагностика прибыли за 7 дней" />
-  <meta property="og:description" content="Карта прибыли по каждому SKU, 3 точки утечки в рублях и план действий за 12 900 ₽ с зачётом в стоимость внедрения. ИИ-контур: цены, остатки, отзывы, реклама, контент." />
-  <meta property="og:image" content="https://potanin.online/assets/illus-business-kp.jpg" />
+  <meta property="og:title" content="ПУЛЬС — диагностика прибыли и ИИ-контур для Ozon" />
+  <meta property="og:description" content="Карта прибыли по каждому SKU, 3 точки утечки в рублях и план действий за 12 900 ₽ с зачётом в стоимость внедрения. ИИ-контур: цены, остатки, реклама, отзывы, контент." />
+  <meta property="og:image" content="https://potanin.online/assets/pulse-profit.png?v=1" />
   <meta property="og:url" content="https://potanin.online/ozon/" />
   <meta property="og:site_name" content="Никита Потанин · ИИ-инженер" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ПУЛЬС для Ozon — диагностика прибыли за 7 дней" />
+  <meta name="twitter:title" content="ПУЛЬС — диагностика прибыли и ИИ-контур для Ozon" />
   <meta name="twitter:description" content="Карта прибыли по каждому SKU, 3 точки утечки в рублях и план действий за 12 900 ₽. Далее — ИИ-контур с подтверждением каждого действия." />
-  <meta name="twitter:image" content="https://potanin.online/assets/illus-business-kp.jpg" />
+  <meta name="twitter:image" content="https://potanin.online/assets/pulse-profit.png?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261227ozon1" />
+  <link rel="stylesheet" href="/styles.css?v=20261227ozon2" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script type="application/ld+json">
 {
@@ -202,67 +202,214 @@
   </header>
 
   <main id="main-content">
-    <!-- 1. Hero -->
-    <section class="page-hero is-compact">
-      <div class="container ozon-hero-grid">
-        <div>
+    <!-- 1. Software Product Hero (same format as /legal/) -->
+    <section class="page-hero software-hero">
+      <div class="container">
+        <div class="software-hero-head">
           <nav class="breadcrumbs" aria-label="Хлебные крошки">
             <a href="/">Главная</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#industry">Отраслевые решения</a>
             <span aria-hidden="true">/</span>
             <span>ПУЛЬС для Ozon</span>
           </nav>
 
-          <div class="eyebrow">Решение для селлеров Ozon · Seller API и Performance API</div>
-          <h1 class="hero-title">
-            ПУЛЬС — диагностика прибыли и <span class="serif-italic">ИИ-контур для Ozon</span>
+          <div class="eyebrow">Отраслевое решение · Ozon Seller API и Performance API</div>
+          <h1 class="hero-title software-hero-title">
+            ПУЛЬС — диагностика прибыли и <span class="serif-italic">ИИ&#8209;контур для Ozon</span>
           </h1>
-          <p class="hero-subtitle">
-            Обычные дашборды показывают выручку и графики, но не отвечают, какой товар уходит в минус и что поменять. Сначала за 7 дней разбираем реальные цифры кабинета до рубля после всех удержаний и налога. Затем, если цифры сходятся, подключаем автоматизацию рутины с вашим подтверждением каждого действия.
+          <p class="hero-subtitle software-hero-lead">
+            Рабочее пространство для селлеров Ozon: сначала за 7 дней разбираем реальную прибыль по каждому SKU после всех удержаний, возвратов и налога. Затем, если цифры сходятся, подключаем пять модулей автоматизации с вашим подтверждением каждого действия.
           </p>
 
           <p class="hero-price-line">
-            Диагностика прибыли: <strong class="mono">12 900 ₽</strong> · <strong class="mono">7 дней</strong> · 1 кабинет до 100 SKU
+            Диагностика прибыли за 7 дней — <strong class="mono">12 900 ₽</strong> (до 100 SKU) · при внедрении ИИ-контура идёт в зачёт
           </p>
 
           <div class="hero-actions">
-            <a href="/contact/?service=ozon-audit" class="btn btn-primary">Заказать разбор — 12 900 ₽ →</a>
-            <a href="#ozon-demo" class="btn btn-ghost">Попробовать расчёт ↓</a>
+            <a href="#formats" class="btn btn-primary">Выбрать формат ↓</a>
+            <a href="#tour" class="btn btn-ghost">Обзор экранов системы</a>
           </div>
         </div>
 
-        <aside class="ozon-ticket reveal" aria-label="Краткая карточка входного предложения">
-          <div class="ozon-ticket-top">
-            <span>Старт без крупного бюджета</span>
-            <span class="mono">01 кабинет</span>
-          </div>
-          <div class="ozon-ticket-days">7 дней</div>
-          <div class="ozon-ticket-price"><span class="mono">12 900</span> ₽</div>
-          <div class="ozon-ticket-sub">фиксированная цена · до 100 SKU</div>
-          <ul class="ozon-ticket-list">
-            <li>Карта прибыли по каждому SKU со всеми расходами</li>
-            <li>3 точки утечки маржи с расчётом в рублях</li>
-            <li>План действий на две недели (цена, реклама, поставка)</li>
-            <li>30-минутный разбор на созвоне</li>
-          </ul>
-          <div class="ozon-ticket-credit">
-            При переходе к внедрению ИИ-контура <strong>12 900 ₽ засчитываются</strong> в стоимость проекта.
-          </div>
-        </aside>
+        <!-- Flagship App Screenshot -->
+        <figure class="app-shot-hero reveal">
+          <button class="app-shot-zoom" type="button" data-zoom-src="/assets/pulse-profit.png?v=1" data-zoom-caption="ПУЛЬС · Модуль «Сводка и прибыль»: карта прибыли по каждому SKU и разбор убыточной позиции на демо-данных">
+            <img
+              src="/assets/pulse-profit.webp?v=1"
+              alt="Интерфейс рабочего пространства ПУЛЬС: карта прибыли по SKU и разбор одного заказа на демо-данных"
+            />
+            <span class="shot-zoom-hint">Нажмите, чтобы увеличить ↗</span>
+          </button>
+          <figcaption class="app-shot-bar">
+            <span>Демо-данные на экранах</span>
+            <span>·</span>
+            <span>Seller API · чтение на старте</span>
+            <span>·</span>
+            <span>Performance API</span>
+            <span>·</span>
+            <span>Автопилот выключен</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 2. Interactive Profit Map & Unit Economics Demo -->
+    <!-- 2. 5-Module Visual Product Tour (same format as /legal/) -->
+    <section class="section" id="tour">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Обзор интерфейса и модулей</div>
+            <h2 class="section-title">
+              Пять модулей <span class="serif-italic">внутри ПУЛЬСа</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Ниже показан макет интерфейса на демонстрационных данных (4 SKU, 294 заказа). Нажмите на любой скриншот, чтобы рассмотреть цифры и элементы управления в полном размере.
+          </p>
+        </div>
+
+        <div class="showcase-stack">
+          <!-- Module 1: Profit Map -->
+          <article class="showcase-row reveal">
+            <div class="showcase-copy">
+              <div class="service-top">
+                <span class="service-index">01 / КАРТА ПРИБЫЛИ</span>
+                <span class="service-badge">Seller API · Демо-данные</span>
+              </div>
+              <h3 class="showcase-title">Реальная прибыль по каждому SKU и разбор убыточных позиций</h3>
+              <p class="showcase-desc">
+                Сводит данные Ozon с вашей себестоимостью и налоговым режимом: вместо общей выручки видно, какой товар зарабатывает, а какой уводит кабинет в минус.
+              </p>
+              <ul class="service-list">
+                <li><strong>Сквозная формула:</strong> цена продажи минус комиссия, логистика, эквайринг, реклама, возвраты, закупка и налог.</li>
+                <li><strong>Подсветка утечек:</strong> убыточный SKU сразу помечается в таблице с разбором одного заказа в рублях.</li>
+                <li><strong>Сценарий без риска:</strong> расчёт эффекта отключения рекламы и точного порога безубыточности на том же экране.</li>
+              </ul>
+            </div>
+            <div class="showcase-media">
+              <button class="app-shot-frame" type="button" data-zoom-src="/assets/pulse-profit.png?v=1" data-zoom-caption="Модуль «Сводка и прибыль» — выручка 566 960 ₽, чистый остаток 90 123 ₽ и разбор убыточного SKU (демо-данные)">
+                <img decoding="async" src="/assets/pulse-profit.webp?v=1" alt="Скриншот модуля «Сводка и прибыль» в системе ПУЛЬС" loading="lazy" />
+                <span class="shot-zoom-hint">Увеличить ↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Module 2: Prices & Margin Causes -->
+          <article class="showcase-row is-reversed reveal">
+            <div class="showcase-copy">
+              <div class="service-top">
+                <span class="service-index">02 / ЦЕНЫ И ПРИЧИНЫ</span>
+                <span class="service-badge">Контроль маржи · Пол цены</span>
+              </div>
+              <h3 class="showcase-title">Почему просела прибыль за неделю и запрос на правку цены</h3>
+              <p class="showcase-desc">
+                Показывает не просто график снижения, а вклад каждой причины в рублях и готовит карточку корректировки цены с жёстким полом безубыточности.
+              </p>
+              <ul class="service-list">
+                <li><strong>Разбор недели:</strong> возвраты, рост рекламных ставок и скидки разложены по сумме и доле в падении.</li>
+                <li><strong>Жёсткий пол цены:</strong> система не предлагает цену ниже порога безубыточности с учётом вашей ставки налога.</li>
+                <li><strong>Ручное подтверждение:</strong> правка «было / станет» уходит в Ozon только после нажатия кнопки и пишется в журнал.</li>
+              </ul>
+            </div>
+            <div class="showcase-media">
+              <button class="app-shot-frame" type="button" data-zoom-src="/assets/pulse-prices.png?v=1" data-zoom-caption="Модуль «Цены и маржа» — причины падения за неделю, пол безубыточности и карточка подтверждения (демо-данные)">
+                <img decoding="async" src="/assets/pulse-prices.webp?v=1" alt="Скриншот модуля «Цены и маржа» в системе ПУЛЬС" loading="lazy" />
+                <span class="shot-zoom-hint">Увеличить ↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Module 3: Stocks & Restock -->
+          <article class="showcase-row reveal">
+            <div class="showcase-copy">
+              <div class="service-top">
+                <span class="service-index">03 / ОСТАТКИ И ПОСТАВКИ</span>
+                <span class="service-badge">FBO и FBS · Прогноз до нуля</span>
+              </div>
+              <h3 class="showcase-title">Прогноз обнуления остатков и черновик партии до дефицита</h3>
+              <p class="showcase-desc">
+                Считает скорость продаж по каждому SKU, предупреждает о дате обнуления на складах и оценивает риск упущенной прибыли при простое карточки.
+              </p>
+              <ul class="service-list">
+                <li><strong>График с поставкой и без:</strong> видно, когда остаток уйдёт в ноль и сколько дней запаса даст партия.</li>
+                <li><strong>Распределение по складам FBO:</strong> разрез остатков (Коледино, Казань, Электросталь) и сумма закупки.</li>
+                <li><strong>Стоп-флаг на убыточные SKU:</strong> позиции в минусе помечаются «не докупать», пока цена не выведена в безубыток.</li>
+              </ul>
+            </div>
+            <div class="showcase-media">
+              <button class="app-shot-frame" type="button" data-zoom-src="/assets/pulse-stocks.png?v=1" data-zoom-caption="Модуль «Остатки и поставки» — прогноз дефицита, распределение FBO и расчёт партии (демо-данные)">
+                <img decoding="async" src="/assets/pulse-stocks.webp?v=1" alt="Скриншот модуля «Остатки и поставки» в системе ПУЛЬС" loading="lazy" />
+                <span class="shot-zoom-hint">Увеличить ↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Module 4: Ads & DRR -->
+          <article class="showcase-row is-reversed reveal">
+            <div class="showcase-copy">
+              <div class="service-top">
+                <span class="service-index">04 / РЕКЛАМА И ДРР</span>
+                <span class="service-badge">Performance API · Лимит 20%</span>
+              </div>
+              <h3 class="showcase-title">Сравнение кампаний по CPA и ДРР без раздувания бюджета</h3>
+              <p class="showcase-desc">
+                Сверяет расход из Performance API с реальными заказами и маржой SKU: видно, какая кампания приносит дорогие заказы, а где есть запас роста.
+              </p>
+              <ul class="service-list">
+                <li><strong>Сравнение бок о бок:</strong> на демо «Поиск» (541 ₽/заказ, ДРР 28,1%) против «Трафаретов» (111 ₽/заказ, ДРР 5,8%).</li>
+                <li><strong>Перераспределение в лимите:</strong> предложение перенести часть бюджета в пределах дневного потолка (например, 20%).</li>
+                <li><strong>Связь с юнит-экономикой:</strong> предупреждает, если кампания крутит убыточный товар.</li>
+              </ul>
+            </div>
+            <div class="showcase-media">
+              <button class="app-shot-frame" type="button" data-zoom-src="/assets/pulse-ads.png?v=1" data-zoom-caption="Модуль «Реклама и ДРР» — сравнение CPA и перенос 6 200 ₽ без роста общего бюджета (демо-данные)">
+                <img decoding="async" src="/assets/pulse-ads.webp?v=1" alt="Скриншот модуля «Реклама и ДРР» в системе ПУЛЬС" loading="lazy" />
+                <span class="shot-zoom-hint">Увеличить ↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Module 5: Reviews & Content SEO -->
+          <article class="showcase-row reveal">
+            <div class="showcase-copy">
+              <div class="service-top">
+                <span class="service-index">05 / ОТЗЫВЫ И КОНТЕНТ</span>
+                <span class="service-badge">Premium Plus для API · SEO</span>
+              </div>
+              <h3 class="showcase-title">Очередь отзывов, черновики ответов и проверка SEO-карточки</h3>
+              <p class="showcase-desc">
+                Поднимает наверх негатив и повторяющиеся причины возвратов, готовит спокойный ответ в вашем тоне и проверяет текст карточки до выгрузки.
+              </p>
+              <ul class="service-list">
+                <li><strong>Приоритеты и паттерны:</strong> повторяющееся замечание покупателей сразу связывается с правкой описания карточки.</li>
+                <li><strong>Проверка перед публикацией:</strong> контроль запрещённых слов Ozon, чужих товарных знаков, атрибутов и ключевых фраз.</li>
+                <li><strong>Честное ограничение:</strong> отправка ответа необратима, а через Seller API доступна при подписке Ozon Premium Plus.</li>
+              </ul>
+            </div>
+            <div class="showcase-media">
+              <button class="app-shot-frame" type="button" data-zoom-src="/assets/pulse-reviews.png?v=1" data-zoom-caption="Модуль «Отзывы и контент» — приоритет негатива, черновик ответа и проверка карточки 92/100 (демо-данные)">
+                <img decoding="async" src="/assets/pulse-reviews.webp?v=1" alt="Скриншот модуля «Отзывы и контент» в системе ПУЛЬС" loading="lazy" />
+                <span class="shot-zoom-hint">Увеличить ↗</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Profit Demo & Honest Guardrails (mirrors section 3 of /legal/) -->
     <section class="section" id="ozon-demo">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="eyebrow">Интерактивный пример · демо-данные</div>
+            <div class="eyebrow">Интерактивный расчёт · демо-данные</div>
             <h2 class="section-title">
-              Куда уходит выручка и <span class="serif-italic">какой SKU в минусе</span>
+              Попробуйте формулу <span class="serif-italic">прямо сейчас</span>
             </h2>
           </div>
           <p class="section-lead">
-            Переключайте товары, меняйте цену или ставку налога и выключайте рекламу. Все суммы в примере условные и пересчитываются по одной формуле без округлений «в уме».
+            Те же 4 SKU, что на скриншотах выше. Переключайте товары, меняйте цену или ставку налога и выключайте рекламу — суммы пересчитываются в браузере по одной формуле.
           </p>
         </div>
 
@@ -281,7 +428,6 @@
             </div>
           </div>
 
-          <!-- KPI row -->
           <div class="ozon-kpi-grid" id="ozonKpis">
             <div class="ozon-kpi">
               <span class="ozon-kpi-label">Выручка</span>
@@ -305,7 +451,6 @@
             </div>
           </div>
 
-          <!-- Segmented profit strip -->
           <div class="ozon-strip-box">
             <div class="ozon-strip-head">
               <span id="ozonStripTitle">Куда ушли 0 ₽</span>
@@ -315,7 +460,6 @@
             <div class="ozon-legend" id="ozonLegend"></div>
           </div>
 
-          <!-- SKU Table + Interactive Waterfall -->
           <div class="ozon-split">
             <div class="ozon-table-wrap">
               <div class="ozon-panel-head">
@@ -361,7 +505,6 @@
                 <span class="ozon-unit-margin mono" id="ozonUnitMargin">−9,3%</span>
               </div>
 
-              <!-- What-if controls -->
               <div class="ozon-controls">
                 <div class="ozon-control-row">
                   <label for="ozonPriceRange">Сценарий цены <span class="mono" id="ozonPriceVal">1 290 ₽</span></label>
@@ -379,7 +522,6 @@
                 </div>
               </div>
 
-              <!-- Breakdown bars -->
               <div class="ozon-wf" id="ozonWaterfall"></div>
               <p class="ozon-wf-note" id="ozonWfNote">
                 Комиссия 15%, эквайринг 1,5% и налог пересчитываются от выбранной цены. Логистика, реклама, возвраты и закупка указаны за единицу.
@@ -387,7 +529,6 @@
             </div>
           </div>
 
-          <!-- Weekly "Why" insight -->
           <div class="ozon-why-strip">
             <div class="ozon-why-head">
               <span class="service-badge">Пример разбора «почему упала прибыль»</span>
@@ -409,174 +550,119 @@
             </div>
           </div>
         </div>
+
+        <div class="ozon-guard-block reveal" id="limits">
+          <div class="principles-hairline">
+            <div class="principle-item">
+              <h3 class="pillar-title">Только официальные API</h3>
+              <p>Подключение идёт по Ozon Seller API (на этапе диагностики — права только на чтение) и Performance API. Доступ по логину и паролю от кабинета не требуется.</p>
+            </div>
+            <div class="principle-item">
+              <h3 class="pillar-title">Себестоимость и налог — от вас</h3>
+              <p>Ozon API не хранит закупочную цену и вашу систему налогообложения. Эти цифры передаёте вы в таблице, чтобы расчёт сходился с реальным остатком.</p>
+            </div>
+            <div class="principle-item">
+              <h3 class="pillar-title">Без ложных обещаний «отката»</h3>
+              <p>У API есть лимиты запросов, а часть операций нельзя вернуть одной кнопкой (например, отправленный ответ на отзыв). Поэтому такие решения всегда показываются до подтверждения.</p>
+            </div>
+          </div>
+
+          <div class="cross-funnel-bar">
+            <div>
+              <div class="cross-funnel-k">Сценарии и экраны на странице — демонстрационные</div>
+              <p>Потенциал экономии и цифры возвратов показаны как пример логики расчёта, а не гарантия роста продаж. Реальные выводы строятся только после подключения вашего кабинета.</p>
+            </div>
+            <a href="/process/" class="btn btn-ghost btn-sm">Этапы и договор →</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 3. What you get in the 7-day diagnostic -->
-    <section class="section" id="audit">
+    <!-- 4. Formats & Pricing (same 2-column format as /legal/) -->
+    <section class="section" id="formats">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="eyebrow">Этап 1 · Диагностика прибыли (7 дней · 12 900 ₽)</div>
+            <div class="eyebrow">Форматы и стоимость</div>
             <h2 class="section-title">
-              Что получите через <span class="serif-italic">7 дней</span>
+              Два варианта <span class="serif-italic">запуска ПУЛЬСа</span>
             </h2>
           </div>
           <p class="section-lead">
-            Фиксированный результат для одного кабинета (до 100 SKU) до решения о полной автоматизации.
+            Оформление по договору и чек. Сначала проверяем экономику на вашем реальном кабинете, затем принимаете решение об автоматизации.
           </p>
         </div>
 
-        <div class="ozon-deliverables reveal">
-          <article class="ozon-deliv-item">
-            <span class="ozon-deliv-num mono">01</span>
-            <h3>Карта прибыли по каждому SKU</h3>
-            <p>Цена → комиссия Ozon → логистика → эквайринг → реклама → возвраты → себестоимость → налог → чистый остаток по каждому товару.</p>
+        <div class="legal-offers-grid reveal">
+          <article class="service-card legal-offer-card is-featured">
+            <div>
+              <div class="service-top">
+                <span class="service-index">ЭТАП 01 / ДИАГНОСТИКА</span>
+                <span class="service-badge">7 дней · до 100 SKU</span>
+              </div>
+              <h3 class="service-title">Диагностика прибыли кабинета Ozon</h3>
+              <p class="service-desc">
+                Фиксированный разбор одного кабинета через API (только чтение), чтобы увидеть реальную маржу до крупного бюджета.
+              </p>
+              <ul class="service-list">
+                <li>Карта прибыли по каждому SKU: комиссия, логистика, эквайринг, реклама, возвраты, закупка и налог</li>
+                <li>3 точки утечки маржи с точным расчётом потерь в рублях и объяснением причины</li>
+                <li>План действий на две недели: цены, порог безубыточности, реклама и партия до дефицита</li>
+                <li>30-минутный разбор на созвоне; при переходе к внедрению 12 900 ₽ идут в зачёт</li>
+              </ul>
+            </div>
+            <div class="service-foot legal-offer-foot">
+              <div>
+                <div class="service-price">12 900 ₽</div>
+                <div class="service-price-note">разовый разбор · свыше 100 SKU по согласованию</div>
+              </div>
+              <a class="btn btn-primary" href="/contact/?service=ozon-audit">
+                Заказать разбор →
+              </a>
+            </div>
           </article>
-          <article class="ozon-deliv-item">
-            <span class="ozon-deliv-num mono">02</span>
-            <h3>3 точки утечки в рублях</h3>
-            <p>Конкретные позиции и кампании, которые съедают маржу, с точной суммой потерь за период и объяснением причины.</p>
-          </article>
-          <article class="ozon-deliv-item">
-            <span class="ozon-deliv-num mono">03</span>
-            <h3>План действий на две недели</h3>
-            <p>Список правок по ценам, рекламе и поставкам с расчётом порога безубыточности и объёма партии до дефицита.</p>
-          </article>
-          <article class="ozon-deliv-item">
-            <span class="ozon-deliv-num mono">04</span>
-            <h3>Разбор на созвоне, 30 минут</h3>
-            <p>Проходим по таблице вместе, отвечаю на вопросы и решаем, нужна ли вам автоматизация дальше. При внедрении 12 900 ₽ идут в зачёт.</p>
+
+          <article class="service-card legal-offer-card">
+            <div>
+              <div class="service-top">
+                <span class="service-index">ЭТАП 02 / ИИ-КОНТУР</span>
+                <span class="service-badge">Под ваши правила</span>
+              </div>
+              <h3 class="service-title">Внедрение ИИ-контура ПУЛЬС</h3>
+              <p class="service-desc">
+                Сборка рабочего контура из нужных вам модулей после диагностики, если расчёт подтвердил точку роста.
+              </p>
+              <ul class="service-list">
+                <li>Подключение модулей на выбор: цены и маржа, остатки FBO/FBS, реклама, отзывы, SEO-карточки</li>
+                <li>Автопилот выключен: правки уходят в Ozon только после вашего подтверждения</li>
+                <li>Жёсткие лимиты (пол цены не ниже безубытка, дневной потолок на рекламу)</li>
+                <li>Полный журнал операций с датой, значениями «было / стало» и автором подтверждения</li>
+              </ul>
+            </div>
+            <div class="service-foot legal-offer-foot">
+              <div>
+                <div class="service-price">по оценке</div>
+                <div class="service-price-note">после диагностики · 12 900 ₽ засчитываются</div>
+              </div>
+              <a class="btn btn-ghost" href="/contact/?service=ozon-contour">
+                Обсудить ИИ-контур →
+              </a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. Stage 2: 5-module AI contour -->
-    <section class="section" id="modules">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">Этап 2 · После диагностики</div>
-            <h2 class="section-title">
-              Пять модулей <span class="serif-italic">ИИ-контура</span> под ваши правила
-            </h2>
-          </div>
-          <p class="section-lead">
-            Если диагностика показала точку роста, собираем рабочий контур под нужные модули. Стоимость внедрения оценивается после разбора кабинета.
-          </p>
-        </div>
-
-        <div class="ozon-modules-grid reveal">
-          <article class="service-card ozon-mod-card">
-            <div class="service-top">
-              <span class="service-index">01 / ЦЕНЫ</span>
-              <span class="service-badge">Контроль маржи</span>
-            </div>
-            <h3 class="service-title">Минимальная цена и пересчёт</h3>
-            <p class="service-desc">Отслеживает маржу и расходы по каждому SKU, рассчитывает порог безубыточности и предлагает корректировку цены. Меняет цену в Ozon только после вашего подтверждения.</p>
-          </article>
-
-          <article class="service-card ozon-mod-card">
-            <div class="service-top">
-              <span class="service-index">02 / ОСТАТКИ</span>
-              <span class="service-badge">FBO и FBS</span>
-            </div>
-            <h3 class="service-title">Прогноз дефицита и поставка</h3>
-            <p class="service-desc">Считает скорость продаж и дату обнуления остатков. Например, на демо: 42 шт при скорости 4,9 шт/день закончатся через 8 дней — партия 160 шт даёт 41 день запаса и снижает риск упущенной прибыли (≈ 9 290 ₽ за 4 дня простоя).</p>
-          </article>
-
-          <article class="service-card ozon-mod-card">
-            <div class="service-top">
-              <span class="service-index">03 / РЕКЛАМА</span>
-              <span class="service-badge">Performance API</span>
-            </div>
-            <h3 class="service-title">ДРР и перераспределение бюджета</h3>
-            <p class="service-desc">Сверяет расход и отдачу по кампаниям. На демо: «Поиск» (18 400 ₽ / 34 заказа = 541 ₽ за заказ, ДРР 28,1%) против «Трафаретов» (28 960 ₽ / 260 заказов = 111 ₽, ДРР 5,8%). Предлагает перенос в пределах заданного дневного лимита.</p>
-          </article>
-
-          <article class="service-card ozon-mod-card">
-            <div class="service-top">
-              <span class="service-index">04 / ОТЗЫВЫ</span>
-              <span class="service-badge">Premium Plus для API</span>
-            </div>
-            <h3 class="service-title">Приоритеты и черновики ответов</h3>
-            <p class="service-desc">Выделяет негатив и вопросы с высоким приоритетом, готовит ответ в вашем тоне и ищет повторяющиеся замечания покупателей. Автоматическая отправка через API доступна при подписке Ozon Premium Plus.</p>
-          </article>
-
-          <article class="service-card ozon-mod-card">
-            <div class="service-top">
-              <span class="service-index">05 / КОНТЕНТ</span>
-              <span class="service-badge">Проверка бренда</span>
-            </div>
-            <h3 class="service-title">Черновики карточек и SEO</h3>
-            <p class="service-desc">Собирает заголовок, описание, характеристики и поисковые фразы с проверкой на запрещённые слова и чужие товарные знаки. Выгрузка в Ozon выполняется после вашей проверки.</p>
-          </article>
-
-          <article class="service-card ozon-mod-card is-guard">
-            <div class="service-top">
-              <span class="service-index">КОНТРОЛЬ</span>
-              <span class="service-badge">Автопилот выключен</span>
-            </div>
-            <h3 class="service-title">Правила, лимиты и журнал действий</h3>
-            <ul class="service-list">
-              <li>Жёсткий пол цены — ниже безубытка система не предлагает</li>
-              <li>Лимит на изменение рекламного бюджета (например, 20% в день)</li>
-              <li>Каждое действие пишется в журнал с датой, значением «было/стало» и автором подтверждения</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Honest technical & business limits -->
-    <section class="section" id="limits">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">Условия и ограничения</div>
-            <h2 class="section-title">Как это работает <span class="serif-italic">на практике</span></h2>
-          </div>
-          <p class="section-lead">
-            Прозрачно фиксирую, что умеет официальный API Ozon и какие данные нужны с вашей стороны до старта.
-          </p>
-        </div>
-
-        <div class="principles-hairline reveal">
-          <div class="principle-item">
-            <h3 class="pillar-title">Только официальные API</h3>
-            <p>Подключение идёт по Ozon Seller API (на этапе диагностики — права только на чтение) и Performance API. Доступ по логину и паролю от кабинета не требуется.</p>
-          </div>
-          <div class="principle-item">
-            <h3 class="pillar-title">Себестоимость и налог — от вас</h3>
-            <p>Ozon API не хранит закупочную цену и вашу систему налогообложения. Эти цифры передаёте вы в таблице, чтобы расчёт сходился с реальным остатком.</p>
-          </div>
-          <div class="principle-item">
-            <h3 class="pillar-title">Без ложных обещаний «отката»</h3>
-            <p>У API есть лимиты запросов, а часть операций нельзя вернуть одной кнопкой (например, отправленный ответ на отзыв). Поэтому такие решения всегда показываются до подтверждения.</p>
-          </div>
-        </div>
-
-        <div class="cross-funnel-bar reveal">
-          <div>
-            <div class="cross-funnel-k">Сценарии на этой странице — демонстрационные</div>
-            <p>Потенциал экономии и цифры возвратов показаны как пример логики расчёта, а не гарантия роста продаж. Реальные выводы строятся только после подключения вашего кабинета.</p>
-          </div>
-          <a href="/process/" class="btn btn-ghost btn-sm">Этапы и договор →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. FAQ & CTA -->
+    <!-- 5. Product FAQ (same format as /legal/) -->
     <section class="section" id="ozon-faq">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="eyebrow">Вопросы перед стартом</div>
-            <h2 class="section-title">Частые вопросы о ПУЛЬСе</h2>
+            <div class="eyebrow">Частые вопросы о ПУЛЬСе</div>
+            <h2 class="section-title">Вопросы перед стартом</h2>
           </div>
           <p class="section-lead">
-            Общие условия договора и оплаты — в разделе <a href="/process/#faq" style="color: var(--accent); text-decoration: underline;">«Как работаю»</a>.
+            Общие вопросы по этапам работы и оплате — в разделе <a href="/process/#faq" style="color: var(--accent); text-decoration: underline;">«Как работаю и FAQ»</a>.
           </p>
         </div>
 
@@ -629,20 +715,18 @@
             </div>
           </div>
         </div>
-
-        <div class="cta-banner reveal" style="margin-top: 40px;">
-          <div>
-            <h2 class="cta-banner-title">Разобрать ваш кабинет Ozon за 7 дней?</h2>
-            <p class="cta-banner-sub">Оставьте контакт и слово «разбор» — пришлю три вопроса про SKU, себестоимость и текущую аналитику, чтобы оценить объём до оплаты.</p>
-          </div>
-          <div class="cta-banner-actions">
-            <a href="/contact/?service=ozon-contour" class="btn btn-ghost">Обсудить ИИ-контур</a>
-            <a href="/contact/?service=ozon-audit" class="btn btn-primary">Заказать диагностику — 12 900 ₽ →</a>
-          </div>
-        </div>
       </div>
     </section>
   </main>
+
+  <!-- Fullscreen Lightbox for Screenshots (same as /legal/) -->
+  <div class="shot-lightbox" id="shotLightbox" aria-hidden="true" role="dialog" aria-label="Увеличенный просмотр экрана системы ПУЛЬС">
+    <button class="shot-lightbox-close" id="shotLightboxClose" type="button" aria-label="Закрыть просмотр">✕</button>
+    <figure class="shot-lightbox-figure">
+      <img decoding="async" id="shotLightboxImg" src="" alt="" />
+      <figcaption id="shotLightboxCaption"></figcaption>
+    </figure>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -661,6 +745,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=20261227ozon1"></script>
+  <script src="/app.js?v=20261227ozon2"></script>
 </body>
 </html>

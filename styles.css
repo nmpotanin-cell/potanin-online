@@ -4587,3 +4587,100 @@ html:not(.faq-js) .faq-icon { display: none; }
     gap: 8px;
   }
 }
+
+/* ==========================================================================
+   Unified Industry Solutions Grids (Home & /services/)
+   ========================================================================== */
+
+.hub-grid.is-three-cols {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hub-grid.is-three-cols .hub-body {
+  padding: 20px 22px 22px;
+}
+
+.hub-grid.is-three-cols .hub-title {
+  font-size: 20px;
+}
+
+.industry-spotlights-head {
+  margin-top: 44px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+}
+
+.industry-spotlights-head .subsection-title {
+  margin-bottom: 0;
+}
+
+.industry-spotlights-note {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.industry-spotlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+@media (max-width: 1080px) {
+  .hub-grid.is-three-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .hub-grid.is-three-cols,
+  .industry-spotlights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ozon-guard-block {
+  margin-top: 28px;
+}
+
+.ozon-guard-block .principles-hairline {
+  margin-bottom: 24px;
+}
+
+.software-hero-head .breadcrumbs {
+  display: flex;
+  width: fit-content;
+  margin-bottom: 16px;
+}
+
+.illus-frame.is-app-preview .illus-badge {
+  top: auto;
+  left: auto;
+  right: 12px;
+  bottom: 12px;
+}
+
+.hub-grid.is-three-cols .hub-foot {
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+
+.hub-grid.is-three-cols .service-price {
+  font-size: clamp(18px, 1.45vw, 22px);
+  white-space: nowrap;
+}
+
+.hub-grid.is-three-cols .btn-sm {
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .hub-grid.is-three-cols .hub-foot {
+    flex-wrap: wrap;
+  }
+}
