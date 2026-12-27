@@ -29,7 +29,7 @@ const DEMO_SCENARIOS = {
   wholesale: {
     kpTitle: "Коммерческое предложение № Д-219",
     rawText:
-      "«Нужна партия на склад: короб упаковочный М (паллета) — 3 шт., лента усиленная (короб) — 5 шт. и поддон возвратный — 3 шт. Соберите счёт-КП на организацию».",
+      "«Нужна партия на склад: короб упаковочный М (паллета) — 3 шт., лента усиленная (короб) — 5 шт. и поддон складской — 3 шт. Соберите счёт-КП на организацию».",
     rawVoice:
       "«Привет, скиньте расчёт на склад: упаковочный короб М три паллеты, усиленной ленты пять коробов и три поддона к ним. На бланке, как обычно».",
     items: [
@@ -777,7 +777,7 @@ function initLeadModal() {
     <div class="lead-modal" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
       <button type="button" class="lead-modal-close" id="leadModalClose" aria-label="Закрыть окно">×</button>
       <div id="leadFormView">
-        <div class="lead-modal-badge">Быстрая заявка · ответ за 15–30 мин</div>
+        <div class="lead-modal-badge">Быстрая заявка</div>
         <h2 class="lead-modal-title" id="leadModalTitle">Обсудить задачу</h2>
         <p class="lead-modal-sub">Оставьте контакт и пару слов о задаче — отвечу лично и скажу, как её лучше решить.</p>
         <form id="leadModalForm" novalidate>
