@@ -746,6 +746,11 @@ function initLeadModal() {
     { key: "legal-office", label: "Юристам: ПО «АСТРЕЯ» для кабинета / бюро — от 19 000 ₽" },
     { key: "antigravity-pro", label: "Antigravity: подписка Google AI Pro — 2 900 ₽ / мес" },
     { key: "antigravity-ultra", label: "Antigravity: подписка Google AI Ultra 5× — 11 000 ₽ / мес" },
+    { key: "claude-pro", label: "Подписка: Claude Pro ($20) — 2 900 ₽ / мес" },
+    { key: "claude-max", label: "Подписка: Claude Max ($100) — 11 000 ₽ / мес" },
+    { key: "codex-20", label: "Подписка: ChatGPT Plus / Codex ($20) — 2 900 ₽ / мес" },
+    { key: "codex-100", label: "Подписка: ChatGPT Pro / Codex ($100) — 11 000 ₽ / мес" },
+    { key: "subscriptions", label: "Подписка: подбор сервиса и тарифа" },
     { key: "antigravity-help", label: "Antigravity: консультация" },
     { key: "antigravity-setup", label: "Antigravity: настройка и обучение — 4 900 ₽ разово" },
     { key: "setup", label: "Настройка нейросети / Claude Code с нуля — 4 900 ₽" },
@@ -844,6 +849,11 @@ function initLeadModal() {
       if (q === "setup") return byKey("setup");
       if (q === "antigravity-pro" || q === "antigravity") return byKey("antigravity-pro");
       if (q === "antigravity-ultra") return byKey("antigravity-ultra");
+      if (q === "claude-pro") return byKey("claude-pro");
+      if (q === "claude-max") return byKey("claude-max");
+      if (q === "codex-20") return byKey("codex-20");
+      if (q === "codex-100") return byKey("codex-100");
+      if (q === "subscriptions") return byKey("subscriptions");
       if (q === "antigravity-help") return byKey("antigravity-help");
       if (q === "antigravity-setup") return byKey("antigravity-setup");
       if (q === "legal-personal" || q === "legal-setup" || q === "legal") return byKey("legal-personal");
@@ -854,6 +864,7 @@ function initLeadModal() {
     } catch (_) {}
     const p = window.location.pathname;
     if (p.startsWith("/antigravity")) return byKey("antigravity-setup");
+    if (p.startsWith("/subscriptions")) return byKey("subscriptions");
     if (p.startsWith("/setup")) return byKey("setup");
     if (p.startsWith("/legal")) return byKey("legal-personal");
     return byKey("kp");
@@ -861,9 +872,13 @@ function initLeadModal() {
 
   const defaultMessageHint = messageInput.placeholder;
   function updateMessageHint() {
-    messageInput.placeholder = serviceSel.value.startsWith("Antigravity:")
-      ? "Например, Windows 11, хочу перейти в Antigravity. Подписка Pro уже есть."
-      : defaultMessageHint;
+    if (serviceSel.value.startsWith("Antigravity:")) {
+      messageInput.placeholder = "Например, Windows 11, хочу перейти в Antigravity. Подписка Pro уже есть.";
+    } else if (serviceSel.value.startsWith("Подписка:")) {
+      messageInput.placeholder = "Например: нужен Claude Pro или ChatGPT Plus, есть ли свой аккаунт и нужна ли карта на ваше имя.";
+    } else {
+      messageInput.placeholder = defaultMessageHint;
+    }
   }
   serviceSel.addEventListener("change", updateMessageHint);
 
