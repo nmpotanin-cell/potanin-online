@@ -3696,7 +3696,7 @@ html:not(.faq-js) .faq-icon { display: none; }
 }
 
 .nav-mega-footer {
-  margin-top: 14px;
+  margin-top: 10px;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -3715,18 +3715,74 @@ html:not(.faq-js) .faq-icon { display: none; }
   background: rgba(214, 185, 140, 0.1);
 }
 
+.nav-mega-footer.active {
+  background: var(--accent-soft);
+  border-color: var(--border-accent);
+}
+
+.nav-mega-footer-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.nav-mega-footer-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .nav-mega-footer strong {
   display: block;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--text);
+}
+
+.nav-mega-footer.active strong {
+  color: var(--accent);
 }
 
 .nav-mega-footer small {
   display: block;
   font-size: 12px;
   color: var(--text-secondary);
-  margin-top: 1px;
+  margin-top: 2px;
+}
+
+.nav-mega-divider-label {
+  margin-top: 14px;
+  padding: 0 2px 6px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nav-mega-utils {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav-mega-util-link {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+
+.nav-mega-util-link:hover,
+.nav-mega-util-link.active {
+  color: var(--accent);
 }
 
 .nav-mega-arrow {
@@ -3795,7 +3851,18 @@ html:not(.faq-js) .faq-icon { display: none; }
   }
 
   .nav-mega-footer {
-    margin-top: 10px;
+    margin-top: 8px;
+  }
+
+  .nav-mega-footer-top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .nav-mega-utils {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 }
 
@@ -4651,6 +4718,7 @@ html:not(.faq-js) .faq-icon { display: none; }
   margin-bottom: 24px;
 }
 
+.page-hero .breadcrumbs,
 .software-hero-head .breadcrumbs {
   display: flex;
   width: fit-content;
