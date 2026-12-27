@@ -423,8 +423,8 @@ function initContacts() {
 }
 
 function updateBriefCopyForService(serviceValue) {
-  const isLegal = Boolean(serviceValue && serviceValue.startsWith("Юристам:"));
-  const isOzon = Boolean(serviceValue && serviceValue.startsWith("ПУЛЬС для Ozon:"));
+  const isLegal = Boolean(serviceValue && serviceValue.startsWith("«АСТРЕЯ» для юристов:"));
+  const isOzon = Boolean(serviceValue && serviceValue.startsWith("«ПУЛЬС» для Ozon:"));
   const isSetup = Boolean(serviceValue && serviceValue.startsWith("Базовая настройка"));
   const isAgy = Boolean(serviceValue && serviceValue.startsWith("Antigravity:"));
   const isSub = Boolean(serviceValue && serviceValue.startsWith("Подписка:"));
@@ -482,10 +482,10 @@ function updateBriefCopyForService(serviceValue) {
 
 const SERVICE_PARAM_MAP = {
   kp: "Расчёт заявок и черновик КП — 19 000 ₽",
-  "ozon-audit": "ПУЛЬС для Ozon: диагностика прибыли 7 дней — 12 900 ₽",
-  "ozon-contour": "ПУЛЬС для Ozon: внедрение ИИ-контура (оценка после разбора)",
-  "legal-setup": "Юристам: ПО «АСТРЕЯ» (персональная установка) — 7 900 ₽",
-  "legal-practice": "Юристам: ПО «АСТРЕЯ» для кабинета / бюро — от 19 000 ₽",
+  "ozon-audit": "«ПУЛЬС» для Ozon: диагностика прибыли 7 дней — 12 900 ₽",
+  "ozon-contour": "«ПУЛЬС» для Ozon: внедрение ИИ-контура (оценка после разбора)",
+  "legal-setup": "«АСТРЕЯ» для юристов: персональная установка — 7 900 ₽",
+  "legal-practice": "«АСТРЕЯ» для юристов: для кабинета / бюро — от 19 000 ₽",
   "antigravity-pro": "Antigravity: подписка Google AI Pro — 2 900 ₽ / мес",
   "antigravity-ultra": "Antigravity: подписка Google AI Ultra 5× — 11 000 ₽ / мес",
   "claude-pro": "Подписка: Claude Pro ($20) — 2 900 ₽ / мес",
@@ -555,8 +555,8 @@ function initBriefForm() {
     const process = document.getElementById("briefProcess").value.trim();
     const hasFiles = document.getElementById("briefHasFiles").checked;
 
-    const isLegal = service.startsWith("Юристам:");
-    const isOzon = service.startsWith("ПУЛЬС для Ozon:");
+    const isLegal = service.startsWith("«АСТРЕЯ» для юристов:");
+    const isOzon = service.startsWith("«ПУЛЬС» для Ozon:");
     const isSetup = service.startsWith("Базовая настройка");
     const isAgy = service.startsWith("Antigravity:");
     const isSub = service.startsWith("Подписка:");
@@ -847,10 +847,10 @@ function initLeadModal() {
   const LEAD_API_URL = "https://api.potanin.online/lead.php";
   const SERVICE_OPTIONS = [
     { key: "kp", label: "Расчёт заявок и черновик КП — 19 000 ₽" },
-    { key: "ozon-audit", label: "ПУЛЬС для Ozon: диагностика прибыли 7 дней — 12 900 ₽" },
-    { key: "ozon-contour", label: "ПУЛЬС для Ozon: внедрение ИИ-контура (оценка после разбора)" },
-    { key: "legal-personal", label: "Юристам: ПО «АСТРЕЯ» (персональная установка) — 7 900 ₽" },
-    { key: "legal-office", label: "Юристам: ПО «АСТРЕЯ» для кабинета / бюро — от 19 000 ₽" },
+    { key: "ozon-audit", label: "«ПУЛЬС» для Ozon: диагностика прибыли 7 дней — 12 900 ₽" },
+    { key: "ozon-contour", label: "«ПУЛЬС» для Ozon: внедрение ИИ-контура (оценка после разбора)" },
+    { key: "legal-personal", label: "«АСТРЕЯ» для юристов: персональная установка — 7 900 ₽" },
+    { key: "legal-office", label: "«АСТРЕЯ» для юристов: для кабинета / бюро — от 19 000 ₽" },
     { key: "antigravity-pro", label: "Antigravity: подписка Google AI Pro — 2 900 ₽ / мес" },
     { key: "antigravity-ultra", label: "Antigravity: подписка Google AI Ultra 5× — 11 000 ₽ / мес" },
     { key: "claude-pro", label: "Подписка: Claude Pro ($20) — 2 900 ₽ / мес" },
@@ -982,7 +982,7 @@ function initLeadModal() {
 
   const defaultMessageHint = messageInput.placeholder;
   function updateMessageHint() {
-    if (serviceSel.value.startsWith("ПУЛЬС для Ozon:")) {
+    if (serviceSel.value.startsWith("«ПУЛЬС» для Ozon:")) {
       messageInput.placeholder = "разбор — например: товары для дома, ~40 SKU, хочу понять реальную маржу после рекламы и возвратов.";
     } else if (serviceSel.value.startsWith("Antigravity:")) {
       messageInput.placeholder = "Например: Windows 11, переход в Antigravity, подписка Pro уже есть.";
