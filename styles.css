@@ -395,7 +395,7 @@ img {
 .hero {
   position: relative;
   z-index: 1;
-  padding: 36px 0 56px;
+  padding: 36px 0 36px;
 }
 
 .hero-grid {
@@ -4750,5 +4750,238 @@ html:not(.faq-js) .faq-icon { display: none; }
 @media (max-width: 1080px) {
   .hub-grid.is-three-cols .hub-foot {
     flex-wrap: wrap;
+  }
+}
+
+/* ==========================================================================
+   Discount & Old Price Formatting
+   ========================================================================== */
+
+.price-old {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(146, 153, 168, 0.85);
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+.section-title .price-old {
+  font-size: 0.62em;
+  vertical-align: middle;
+  text-decoration-thickness: 2px;
+  margin-right: 8px;
+}
+
+.hero-price-line .price-old {
+  font-size: 0.9em;
+  margin-right: 2px;
+}
+
+.nav-mega-util-link .price-old {
+  font-size: 0.9em;
+  margin-right: 2px;
+}
+
+.discount-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--ok);
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-border);
+  white-space: nowrap;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.section-title .discount-pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  margin-left: 8px;
+  transform: translateY(-4px);
+}
+
+.price-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.hero-promo-line {
+  flex-basis: 100%;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px solid rgba(214, 185, 140, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.hero-promo-link {
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+
+.hero-promo-link:hover {
+  color: var(--accent-hover);
+}
+
+.hero-promo-link:hover .hero-promo-arrow {
+  transform: translateX(2px);
+}
+
+.hero-promo-arrow {
+  display: inline-block;
+  transition: transform 0.16s ease;
+}
+
+/* ==========================================================================
+   Homepage Antigravity Promo Banner
+   ========================================================================== */
+
+.promo-strip-section {
+  position: relative;
+  z-index: 1;
+  padding: 0 0 40px;
+}
+
+.promo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 24px 30px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-accent);
+  background:
+    radial-gradient(ellipse 60% 130% at 8% 50%, rgba(214, 185, 140, 0.11), transparent 70%),
+    linear-gradient(135deg, rgba(214, 185, 140, 0.08) 0%, var(--bg-elevated) 62%);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
+}
+
+.promo-banner-body {
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+.promo-banner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.promo-banner-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.promo-banner-meta .discount-pill {
+  margin-left: 0;
+}
+
+.promo-banner-title {
+  font-size: clamp(21px, 2.3vw, 27px);
+  line-height: 1.22;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.promo-banner-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  white-space: nowrap;
+  margin-left: 4px;
+}
+
+.promo-banner-price .price-old {
+  font-size: 0.72em;
+  margin-right: 0;
+}
+
+.promo-banner-price .serif-italic {
+  font-size: 1.16em;
+  font-weight: 600;
+}
+
+.promo-banner-price-note {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.promo-banner-text {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--text-secondary);
+  max-width: 680px;
+}
+
+.promo-banner-note {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.promo-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .promo-strip-section {
+    padding: 0 0 32px;
+  }
+
+  .promo-banner {
+    padding: 20px 18px;
+    gap: 18px;
+  }
+
+  .promo-banner-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .promo-banner-actions .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 }

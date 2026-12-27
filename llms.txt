@@ -14,7 +14,7 @@
 - Google Antigravity и подписки (`/antigravity/`): обзор платформы и тарифов:
   - Модели в одной подписке: Gemini 4 Neon (до 512K контекста и режим Extra), Gemini 4 Carbon, Gemini 4 Hydrogen, Claude Opus 5.5 и Sonnet 5.5 (thinking), режим Orchestrator.
   - Возможности: встроенный браузер (Browser Use), параллельные субагенты (/swarm, /teamwork), Remote Control и Remote Agents, Skills/Rules/MCP/Marketplace, фоновые расписания (/schedule, /automation), Gemini Live, Generative UI.
-  - Установка и обучение: 4 900 ₽ разово. Отдельно Google AI Pro: 2 900 ₽/мес., Ultra 5×: 11 000 ₽/мес. По желанию помощь с картой без наценки: банк берёт 2 900 ₽ за выпуск.
+  - Установка и обучение (только для Google Antigravity, акция до 31 декабря 2026): 2 900 ₽ разово вместо 4 900 ₽ (−2 000 ₽). Отдельно Google AI Pro: 2 900 ₽/мес., Ultra 5×: 11 000 ₽/мес. По желанию помощь с картой без наценки: банк берёт 2 900 ₽ за выпуск.
 - Автоматизация для бизнеса (`/services/`):
   - Расчёт заявок и черновик КП (19 000 ₽) с интерактивным демо (`#demo`), помощник для входящих обращений (Авито, MAX, Telegram), личный ассистент руководителя, интеграции с CRM/1С/API.
 - «АСТРЕЯ» для юристов и адвокатов (`/legal/`, Windows и macOS):
