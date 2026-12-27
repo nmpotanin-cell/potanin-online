@@ -165,7 +165,7 @@ function renderDemo() {
   if (scenario.missingItemId && !hasMissing) {
     const resetWrap = document.createElement("div");
     resetWrap.className = "reset-missing-wrap";
-    resetWrap.innerHTML = `<button type="button" class="reset-missing-btn" data-reset-missing="${scenario.missingItemId}">Вернуть состояние без количества</button>`;
+    resetWrap.innerHTML = `<button type="button" class="reset-missing-btn" data-reset-missing="${scenario.missingItemId}">Сбросить количество</button>`;
     calcList.appendChild(resetWrap);
   }
 
@@ -177,13 +177,13 @@ function renderDemo() {
     verifyBox.classList.add("is-pending");
     verifyBox.firstElementChild.textContent = "!";
     verifyText.textContent =
-      "Не указано количество. Уточните, сколько единиц нужно — до этого итоговая сумма и черновик не формируются.";
+      "Не указано количество. Уточните, сколько единиц нужно — до этого итог и черновик КП не формируются.";
 
     kpTotalRow.classList.add("is-hidden");
     const pendingBox = document.createElement("div");
     pendingBox.className = "kp-pending-box";
     pendingBox.innerHTML =
-      "<strong>Черновик КП ожидает уточнения.</strong><br/>Не указано количество. Уточните, сколько единиц нужно в шаге 02, чтобы рассчитать итог и показать предпросмотр КП.";
+      "<strong>Черновик КП ожидает уточнения.</strong><br/>Не указано количество. Уточните, сколько единиц нужно на шаге 02, чтобы рассчитать итог и показать предпросмотр КП.";
     kpLines.appendChild(pendingBox);
   } else {
     totalBar.classList.remove("is-pending");
@@ -193,7 +193,7 @@ function renderDemo() {
     verifyBox.classList.remove("is-pending");
     verifyBox.firstElementChild.textContent = "✓";
     verifyText.textContent =
-      "Во внедрении вы проверяете эти позиции и количества до сборки документа";
+      "В рабочей версии вы проверяете позиции и количество до сборки документа";
 
     kpTotalRow.classList.remove("is-hidden");
 
@@ -306,7 +306,7 @@ const LEGAL_CASES = {
       {
         tag: "Риск · п. 6.4",
         kind: "is-risk",
-        text: "<strong>Одностороннее изменение цены за 3 дня</strong> создаёт непредсказуемые расходы. Предложение: фиксация цены в спецификации, изменение только по допсоглашению сторон.",
+        text: "<strong>Одностороннее изменение цены за 3 дня</strong> создаёт непредсказуемые расходы. Предложение: зафиксировать цену в спецификации, менять её только по допсоглашению сторон.",
       },
       {
         tag: "Черновик",
@@ -315,36 +315,36 @@ const LEGAL_CASES = {
       },
     ],
     check:
-      "На проверку юристу: актуальность редакций ст. 310 и ст. 333 ГК РФ и согласование предельного лимита неустойки с доверителем.",
+      "На проверку юристу: актуальность редакций ст. 310 и ст. 333 ГК РФ и согласование лимита неустойки с доверителем.",
   },
   criminal: {
     source:
-      "Загружены обезличенные фрагменты: протокол осмотра места происшествия (л.д. 14–18), допрос свидетеля А (л.д. 42–45) и допрос свидетеля Б (л.д. 61–64). Задача: свести хронологию и выписать расхождения.",
+      "Загружены обезличенные фрагменты: протокол осмотра места происшествия (л. д. 14–18), допрос свидетеля А (л. д. 42–45) и допрос свидетеля Б (л. д. 61–64). Задача: свести хронологию и выписать расхождения.",
     meta: "Помощник работает строго по загруженным листам дела с указанием источника каждой цитаты.",
     findings: [
       {
         tag: "Нестыковка · время",
         kind: "is-risk",
-        text: "<strong>Расхождение на 45 минут:</strong> свидетель А указывает прибытие на объект в 18:10 (л.д. 43), тогда как в протоколе осмотра время фиксации следов — 17:25 (л.д. 15).",
+        text: "<strong>Расхождение на 45 минут:</strong> свидетель А указывает прибытие на объект в 18:10 (л. д. 43), тогда как в протоколе осмотра время фиксации следов — 17:25 (л. д. 15).",
       },
       {
         tag: "Нестыковка · детали",
         kind: "is-risk",
-        text: "<strong>Противоречие по составу присутствующих:</strong> свидетель Б называет троих участников встречи (л.д. 62), свидетель А — двоих (л.д. 44).",
+        text: "<strong>Противоречие по составу присутствующих:</strong> свидетель Б называет троих участников встречи (л. д. 62), свидетель А — двоих (л. д. 44).",
       },
       {
         tag: "Сводка",
         kind: "is-draft",
-        text: "Собрана единая таблица хронологии со ссылками на листы дела и черновик перечня вопросов для ходатайства о проведении очной ставки.",
+        text: "Собрана таблица хронологии со ссылками на листы дела и черновик вопросов для ходатайства об очной ставке.",
       },
     ],
     check:
-      "На проверку адвокату: сверка номеров листов дела с оригиналами томов и выбор тактики заявления ходатайства по УПК РФ.",
+      "На проверку адвокату: сверка номеров листов дела с оригиналами томов и решение о заявлении ходатайства по УПК РФ.",
   },
   claim: {
     source:
       "Запрос доверителя: «Подрядчик сорвал срок ремонта на 24 дня, аванс 480 000 ₽ оплачен по договору от [дата], акты не подписаны. Нужен черновик досудебной претензии и расчёт неустойки».",
-    meta: "Подставлен шаблон досудебной претензии бюро и условия договора подряда.",
+    meta: "Подставлены шаблон досудебной претензии бюро и условия договора подряда.",
     findings: [
       {
         tag: "Структура",
@@ -437,38 +437,38 @@ function updateBriefCopyForService(serviceValue) {
   if (isLegal) {
     businessLabel.textContent = "Ваша специализация или формат практики";
     businessInput.placeholder =
-      "Например: адвокат по уголовным делам (УПК), арбитраж, договорная работа, юрбюро...";
+      "Например: адвокат по уголовным делам (УПК), арбитраж, договорная работа, юрбюро…";
     processLabel.textContent = "Какие задачи хотите ускорить?";
     processInput.placeholder =
-      "Например: установить АСТРЕЮ, подобрать нейродвижок, разбирать тома дел, оформлять иски по ГОСТ...";
+      "Например: установить АСТРЕЮ, подобрать нейродвижок, разбирать тома дел, оформлять иски по ГОСТ…";
   } else if (isAgy) {
     businessLabel.textContent = "Какая у вас система и есть ли подписка?";
     businessInput.placeholder =
-      "Например: macOS / Windows · Pro (2 900 ₽) или AI Ultra 5× (11 000 ₽), нужна ли настройка среды...";
+      "Например: macOS / Windows · Pro (2 900 ₽) или AI Ultra 5× (11 000 ₽), нужна ли настройка среды…";
     processLabel.textContent = "Какие задачи планируете решать в Antigravity?";
     processInput.placeholder =
-      "Например, хочу разобраться с проектами, моделями и настройкой доступа...";
+      "Например: проекты, выбор моделей, настройка доступа…";
   } else if (isSub) {
     businessLabel.textContent = "Какой сервис и тариф интересуют?";
     businessInput.placeholder =
-      "Например: Claude Pro / Max, ChatGPT Plus / Pro (Codex) или Google AI, нужна ли карта на ваше имя...";
+      "Например: Claude Pro / Max, ChatGPT Plus / Pro (Codex) или Google AI, нужна ли карта на ваше имя…";
     processLabel.textContent = "Для каких задач нужна подписка?";
     processInput.placeholder =
-      "Например: код, документы, аналитика, нужна ли также настройка на Windows или macOS...";
+      "Например: код, документы, аналитика, нужна ли также настройка на Windows или macOS…";
   } else if (isSetup) {
     businessLabel.textContent = "Какая у вас ОС и какие нейросети интересуют?";
     businessInput.placeholder =
-      "Например: Windows 11 / macOS · Claude, ChatGPT, Antigravity, Kimi или Qwen...";
+      "Например: Windows 11 / macOS · Claude, ChatGPT, Antigravity, Kimi или Qwen…";
     processLabel.textContent = "Для каких задач планируете использовать нейросеть?";
     processInput.placeholder =
-      "Например: работа с документами, кодом, аналитикой, нужна помощь с выбором движка...";
+      "Например: работа с документами, кодом, аналитикой, нужна помощь с выбором движка…";
   } else {
     businessLabel.textContent = "Что вы продаёте?";
     businessInput.placeholder =
-      "Например: поставка стройматериалов, монтаж конструкций, опт упаковки...";
+      "Например: поставка стройматериалов, монтаж конструкций, опт упаковки…";
     processLabel.textContent = "Как сейчас считаете заявки или обрабатываете обращения?";
     processInput.placeholder =
-      "Например: заявки приходят в мессенджер, вручную смотрим прайс в Excel и переносим в бланк КП...";
+      "Например: заявки приходят в мессенджер, вручную смотрим прайс в Excel и переносим в бланк КП…";
   }
 }
 
@@ -548,11 +548,22 @@ function initBriefForm() {
     const isLegal = service.startsWith("Юристам:");
     const isSetup = service.startsWith("Базовая настройка");
     const isAgy = service.startsWith("Antigravity:");
-    const q1 = isLegal ? "Специализация / практика" : isAgy ? "ОС и тариф Antigravity" : isSetup ? "ОС и интересующие нейросети" : "Что продаём";
+    const isSub = service.startsWith("Подписка:");
+    const q1 = isLegal
+      ? "Специализация / практика"
+      : isAgy
+      ? "ОС и тариф Antigravity"
+      : isSub
+      ? "Сервис и тариф"
+      : isSetup
+      ? "ОС и интересующие нейросети"
+      : "Что продаём";
     const q2 = isLegal
       ? "Какие задачи хотим ускорить"
       : isAgy
       ? "Задачи в Antigravity"
+      : isSub
+      ? "Для каких задач нужна подписка"
       : isSetup
       ? "Для каких задач нужна нейросеть"
       : "Как сейчас считаем заявки / обрабатываем обращения";
@@ -562,7 +573,7 @@ function initBriefForm() {
       `Направление: ${service}`,
       `${q1}: ${business || "расскажу в переписке"}`,
       `${q2}: ${process || "расскажу в переписке"}`,
-      `Пример без данных клиентов: ${hasFiles ? "есть, готов прислать" : "пока нет"}`,
+      `Пример без данных клиентов: ${hasFiles ? "есть, могу прислать" : "пока нет"}`,
     ];
 
     preview.value = lines.join("\n");
@@ -766,9 +777,9 @@ function initLeadModal() {
     <div class="lead-modal" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
       <button type="button" class="lead-modal-close" id="leadModalClose" aria-label="Закрыть окно">×</button>
       <div id="leadFormView">
-        <div class="lead-modal-badge">Быстрая заявка · ответ за 15-30 мин</div>
+        <div class="lead-modal-badge">Быстрая заявка · ответ за 15–30 мин</div>
         <h2 class="lead-modal-title" id="leadModalTitle">Обсудить задачу</h2>
-        <p class="lead-modal-sub">Оставьте контакт и пару слов о задаче - отвечу лично и сразу скажу, как лучше реализовать.</p>
+        <p class="lead-modal-sub">Оставьте контакт и пару слов о задаче — отвечу лично и скажу, как её лучше решить.</p>
         <form id="leadModalForm" novalidate>
           <input type="text" name="website" class="lead-hp" tabindex="-1" autocomplete="off" />
           <div class="form-group">
@@ -792,17 +803,17 @@ function initLeadModal() {
           </div>
           <div class="form-group">
             <label class="form-label" for="leadMessage">Коротко о задаче <span style="color:var(--text-muted);font-weight:400;">(необязательно)</span></label>
-            <textarea class="form-textarea" id="leadMessage" name="message" maxlength="1500" placeholder="Например: нужен ИИ-агент под расчёт заявок из прайса или настройка Claude Code на MacBook..."></textarea>
+            <textarea class="form-textarea" id="leadMessage" name="message" maxlength="1500" placeholder="Например: нужен ИИ-агент под расчёт заявок из прайса или настройка Claude Code на MacBook…"></textarea>
           </div>
           <div class="lead-error" id="leadError" role="alert"></div>
           <button type="submit" class="btn btn-primary" id="leadSubmitBtn" style="width:100%;">Отправить заявку →</button>
-          <p class="lead-modal-foot">Заявка улетает напрямую мне в Telegram. Без спама и менеджеров.</p>
+          <p class="lead-modal-foot">Заявка придёт напрямую мне в Telegram. Без спама и менеджеров.</p>
         </form>
       </div>
       <div class="lead-success" id="leadSuccessView">
         <div class="lead-success-icon">✓</div>
         <h3>Заявка отправлена</h3>
-        <p>Уведомление уже у меня в Telegram. Отвечу вам в выбранный мессенджер в ближайшее время.</p>
+        <p>Уведомление уже у меня в Telegram. Свяжусь с вами выбранным способом в ближайшее время.</p>
         <div class="lead-success-actions">
           <button type="button" class="btn btn-primary" id="leadDoneBtn">Вернуться на сайт</button>
           <a href="https://t.me/potanin_ai" target="_blank" rel="noopener" class="btn btn-ghost">Написать сразу в Telegram ↗</a>
@@ -873,7 +884,7 @@ function initLeadModal() {
   const defaultMessageHint = messageInput.placeholder;
   function updateMessageHint() {
     if (serviceSel.value.startsWith("Antigravity:")) {
-      messageInput.placeholder = "Например, Windows 11, хочу перейти в Antigravity. Подписка Pro уже есть.";
+      messageInput.placeholder = "Например: Windows 11, переход в Antigravity, подписка Pro уже есть.";
     } else if (serviceSel.value.startsWith("Подписка:")) {
       messageInput.placeholder = "Например: нужен Claude Pro или ChatGPT Plus, есть ли свой аккаунт и нужна ли карта на ваше имя.";
     } else {
@@ -931,7 +942,7 @@ function initLeadModal() {
 
     const origText = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = "Отправляю...";
+    submitBtn.textContent = "Отправляю…";
 
     try {
       const resp = await fetch(LEAD_API_URL, {
@@ -955,7 +966,7 @@ function initLeadModal() {
       formView.style.display = "none";
       successView.classList.add("visible");
     } catch (err) {
-      errorBox.textContent = err.message || "Ошибка отправки. Напишите в Telegram @potanin_ai.";
+      errorBox.textContent = err.message || "Не удалось отправить заявку. Напишите в Telegram @potanin_ai.";
       errorBox.classList.add("visible");
     } finally {
       submitBtn.disabled = false;
