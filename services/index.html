@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261218agy1" />
+  <link rel="stylesheet" href="/styles.css?v=20261227subs2" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
@@ -38,10 +38,11 @@
 
       <nav class="nav" id="siteNav" aria-label="Основная навигация">
         <a href="/">Главная</a>
-        <a href="/antigravity/">Antigravity</a>
-        <a href="/legal/">Юристам</a>
+        <a href="/subscriptions/">Подписки</a>
         <a href="/setup/">Настройка ИИ</a>
+        <a href="/antigravity/">Antigravity</a>
         <a href="/services/" class="active" aria-current="page">Услуги и цены</a>
+        <a href="/legal/">Юристам</a>
         <a href="/process/">Как работаю</a>
         <a href="/contact/">Контакты</a>
       </nav>
@@ -74,8 +75,8 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#pilot" class="btn btn-primary">Расчёт заявок и КП — 19 000 ₽</a>
-            <a href="/legal/" class="btn btn-ghost">Раздел для юристов →</a>
+            <a href="#pilot" class="btn btn-primary">Расчёт заявок и КП - 19 000 ₽</a>
+            <a href="#demo" class="btn btn-ghost">Попробовать демо КП</a>
           </div>
         </div>
 
@@ -135,6 +136,142 @@
           </dl>
           <p>Дополнения не обязательны. Точную цену согласуем до начала работ. Если нужны платные тарифы площадок или сервисов, их стоимость не входит в эти цены.</p>
         </section>
+
+        <!-- Interactive KP Demo -->
+        <div class="reveal" id="demo" style="margin-top: 56px;">
+          <div class="section-head" style="margin-bottom: 28px;">
+            <div>
+              <h2 class="section-title">
+                Заявка → расчёт по прайсу → <span class="serif-italic">черновик КП</span>
+              </h2>
+            </div>
+            <p class="section-lead">
+              Измените количество и посмотрите, как меняется черновик КП. Все суммы в демо условные: это пример заказа, а не цена моих услуг.
+            </p>
+          </div>
+
+          <div class="demo-shell">
+            <div class="demo-toolbar">
+              <div class="demo-toolbar-top">
+                <span class="demo-badge">Демо · условные суммы</span>
+                <div class="mode-switch" role="group" aria-label="Формат примера заявки">
+                  <button class="mode-btn active" type="button" data-mode="text" aria-pressed="true">Текст заявки</button>
+                  <button class="mode-btn" type="button" data-mode="voice" aria-pressed="false">Пример расшифровки голосового</button>
+                </div>
+              </div>
+
+              <div class="demo-tabs" role="tablist" aria-label="Примеры сценариев">
+                <button class="demo-tab active" type="button" data-scenario="montage" role="tab" aria-selected="true">01. Поставка и монтаж</button>
+                <button class="demo-tab" type="button" data-scenario="wholesale" role="tab" aria-selected="false">02. Оптовый заказ</button>
+                <button class="demo-tab" type="button" data-scenario="rent" role="tab" aria-selected="false">03. Техника и логистика</button>
+                <button class="demo-tab" type="button" data-scenario="incomplete" role="tab" aria-selected="false">04. Неполная заявка</button>
+              </div>
+            </div>
+
+            <div class="demo-split-note">
+              <strong>В демо черновик обновляется сразу.</strong> В вашей системе документ формируется после того, как вы проверите позиции.
+            </div>
+
+            <div class="demo-grid">
+              <!-- Step 1 -->
+              <div class="demo-col">
+                <div>
+                  <div class="demo-step-head">
+                    <div>
+                      <div class="demo-step-num">Шаг 01 · Входящее</div>
+                      <div class="demo-step-title">Заявка от клиента</div>
+                    </div>
+                  </div>
+
+                  <div class="voice-chip" id="demoVoiceChip" aria-live="polite">
+                    <span>Пример расшифровки голосового сообщения</span>
+                  </div>
+
+                  <div class="msg-bubble" id="demoRawMessage"></div>
+                </div>
+
+                <div class="demo-note">
+                  Если в заявке не хватает количества, размеров или условий доставки, помощник запрашивает уточнение и не подставляет числа сам.
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="demo-col">
+                <div>
+                  <div class="demo-step-head">
+                    <div>
+                      <div class="demo-step-num">Шаг 02 · Разбор и расчёт</div>
+                      <div class="demo-step-title">Проверка позиций по прайсу</div>
+                    </div>
+                  </div>
+
+                  <div class="missing-alert" id="demoMissingAlert" role="status" aria-live="polite"></div>
+
+                  <div class="calc-list" id="demoCalcList"></div>
+
+                  <div class="calc-total-bar" id="demoTotalBar">
+                    <span class="calc-total-label" id="demoTotalLabel">Сумма заказа в примере</span>
+                    <span class="calc-total-val" id="demoTotalVal">0 у. е.</span>
+                  </div>
+
+                  <div class="verify-box" id="demoVerifyBox">
+                    <span>✓</span>
+                    <span id="demoVerifyText">Во внедрении вы проверяете эти позиции и количества до сборки документа</span>
+                  </div>
+                </div>
+
+                <div class="demo-note" id="demoStep2Note">
+                  Нажимайте «−» и «+», чтобы проверить пересчёт. Цены берутся из прайса, итог считает программа по заданным правилам.
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="demo-col">
+                <div>
+                  <div class="demo-step-head">
+                    <div>
+                      <div class="demo-step-num">Шаг 03 · Результат</div>
+                      <div class="demo-step-title">Предпросмотр черновика КП</div>
+                    </div>
+                  </div>
+
+                  <div class="kp-sheet" id="demoKpSheet">
+                    <div class="kp-top">
+                      <div>
+                        <div class="kp-brand">ООО «Пример»</div>
+                        <div class="kp-sub">Предпросмотр черновика КП</div>
+                      </div>
+                      <span class="kp-stamp">Образец · не к оплате</span>
+                    </div>
+                    <div class="kp-heading" id="demoKpTitle">Коммерческое предложение</div>
+                    <div class="kp-lines" id="demoKpLines"></div>
+                    <div class="kp-total" id="demoKpTotalRow">
+                      <span>Сумма заказа в примере</span>
+                      <span id="demoKpTotal">0 у. е.</span>
+                    </div>
+                    <div class="kp-footer" id="demoKpFooter">
+                      <span>Суммы в условных единицах</span>
+                      <span>Макет без скачивания</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="safety-lock">
+                  <span>🔒</span>
+                  <span>Это предпросмотр. Ничего не отправляется.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-followup">
+            <div>
+              <h3>Нужен такой же расчёт на вашем прайсе?</h3>
+              <p>Первый разбор задачи бесплатный. Подробные этапы и условия договора собраны в разделе <a href="/process/"><strong>«Как работаю»</strong></a>.</p>
+            </div>
+            <a class="btn btn-primary" href="/contact/?service=kp">Проверить на вашем прайсе <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
 
         <!-- Legal Niche Spotlight -->
         <article class="niche-spotlight reveal">
@@ -288,16 +425,17 @@
       <div>© 2026 Никита Потанин · Частный ИИ-инженер · Санкт-Петербург</div>
       <nav class="footer-nav" aria-label="Навигация в подвале">
         <a href="/">Главная</a>
-        <a href="/antigravity/">Antigravity</a>
-        <a href="/legal/">Юристам</a>
+        <a href="/subscriptions/">Подписки</a>
         <a href="/setup/">Настройка ИИ</a>
+        <a href="/antigravity/">Antigravity</a>
         <a href="/services/">Услуги и цены</a>
+        <a href="/legal/">Юристам</a>
         <a href="/process/">Как работаю</a>
         <a href="/contact/">Контакты</a>
       </nav>
     </div>
   </footer>
 
-  <script src="/app.js?v=20261218agy3"></script>
+  <script src="/app.js?v=20261227subs1"></script>
 </body>
 </html>

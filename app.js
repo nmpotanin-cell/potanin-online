@@ -426,6 +426,7 @@ function updateBriefCopyForService(serviceValue) {
   const isLegal = Boolean(serviceValue && serviceValue.startsWith("Юристам:"));
   const isSetup = Boolean(serviceValue && serviceValue.startsWith("Базовая настройка"));
   const isAgy = Boolean(serviceValue && serviceValue.startsWith("Antigravity:"));
+  const isSub = Boolean(serviceValue && serviceValue.startsWith("Подписка:"));
   const businessLabel = document.getElementById("briefBusinessLabel");
   const businessInput = document.getElementById("briefBusiness");
   const processLabel = document.getElementById("briefProcessLabel");
@@ -447,6 +448,13 @@ function updateBriefCopyForService(serviceValue) {
     processLabel.textContent = "Какие задачи планируете решать в Antigravity?";
     processInput.placeholder =
       "Например, хочу разобраться с проектами, моделями и настройкой доступа...";
+  } else if (isSub) {
+    businessLabel.textContent = "Какой сервис и тариф интересуют?";
+    businessInput.placeholder =
+      "Например: Claude Pro / Max, ChatGPT Plus / Pro (Codex) или Google AI, нужна ли карта на ваше имя...";
+    processLabel.textContent = "Для каких задач нужна подписка?";
+    processInput.placeholder =
+      "Например: код, документы, аналитика, нужна ли также настройка на Windows или macOS...";
   } else if (isSetup) {
     businessLabel.textContent = "Какая у вас ОС и какие нейросети интересуют?";
     businessInput.placeholder =
@@ -470,6 +478,11 @@ const SERVICE_PARAM_MAP = {
   "legal-practice": "Юристам: ПО «АСТРЕЯ» для кабинета / бюро — от 19 000 ₽",
   "antigravity-pro": "Antigravity: подписка Google AI Pro — 2 900 ₽ / мес",
   "antigravity-ultra": "Antigravity: подписка Google AI Ultra 5× — 11 000 ₽ / мес",
+  "claude-pro": "Подписка: Claude Pro ($20) — 2 900 ₽ / мес",
+  "claude-max": "Подписка: Claude Max ($100) — 11 000 ₽ / мес",
+  "codex-20": "Подписка: ChatGPT Plus / Codex ($20) — 2 900 ₽ / мес",
+  "codex-100": "Подписка: ChatGPT Pro / Codex ($100) — 11 000 ₽ / мес",
+  subscriptions: "Подписка: подбор сервиса и тарифа",
   "antigravity-help": "Antigravity: консультация",
   "antigravity-setup": "Antigravity: настройка и обучение — 4 900 ₽ разово",
   setup: "Базовая настройка нейросети с минимальным риском блокировки — 4 900 ₽",
